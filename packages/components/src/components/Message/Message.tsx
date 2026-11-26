@@ -1,16 +1,21 @@
 import { type CSSProperties, type PropsWithChildren } from "react";
 import clsx from "clsx";
 import styles from "./Message.module.scss";
-import type {
-  PropsWithClassName,
-  PropsWithElementType,
+import {
+  type AlphaColor,
+  isAlphaColor,
+  type PropsWithClassName,
+  type PropsWithElementType,
 } from "@/lib/types/props";
 import {
   dynamic,
   type PropsContext,
   PropsContextProvider,
 } from "@/lib/propsContext";
-import { contentColored } from "@/lib/propsContext/contentColor";
+import {
+  contentColored,
+  contentColorEntries,
+} from "@/lib/propsContext/contentColor";
 import { IconContextMenu } from "@/components/Icon/components/icons";
 import {
   flowComponent,
@@ -21,6 +26,7 @@ import locales from "./locales/*.locale.json";
 import { useLocalizedStringFormatter } from "@/components/TranslationProvider";
 import * as Aria from "react-aria-components";
 import { SkeletonRawText } from "@/components/SkeletonMode/components/SkeletonRawText";
+import { useWarnDeprecation } from "@/components/DeprecationWarningProvider";
 
 export interface MessageProps
   extends
@@ -31,7 +37,14 @@ export interface MessageProps
   /** Determines the color and orientation of the message. @default "responder" */
   type?: "responder" | "sender";
   /** A custom background color of the message as a CSS color value. */
-  color?: string;
+  backgroundColor?: string;
+  /**
+   * The color of the message content. A CSS color value is deprecated: it sets
+   * the background color, use `backgroundColor` for it.
+   *
+   * @default "default"
+   */
+  color?: "default" | AlphaColor | (string & {});
 }
 
 /** @flr-generate all */
@@ -40,17 +53,42 @@ export const Message = flowComponent("Message", (props) => {
     type = "responder",
     children,
     className,
-    color,
+    color: colorFromProps,
+    backgroundColor: backgroundColorFromProps,
     elementType = "article",
     ref,
   } = props;
 
+  const warnDeprecation = useWarnDeprecation();
+
+  // backwards compatibility
+  const isLegacyBackgroundColor =
+    colorFromProps !== undefined &&
+    colorFromProps !== "default" &&
+    !isAlphaColor(colorFromProps);
+  if (isLegacyBackgroundColor) {
+    warnDeprecation(
+      "A CSS color in the 'color' prop of Message is deprecated and will be removed in a future release. Use 'backgroundColor' instead.",
+    );
+  }
+
+  const backgroundColor =
+    backgroundColorFromProps ??
+    (isLegacyBackgroundColor ? colorFromProps : undefined);
+  const contentColor =
+    colorFromProps && isAlphaColor(colorFromProps) ? colorFromProps : undefined;
+
   const Element = elementType;
 
-  const rootClassName = clsx(styles.message, styles[type], className);
+  const rootClassName = clsx(
+    styles.message,
+    styles[type],
+    contentColor && styles[`content-${contentColor}`],
+    className,
+  );
 
-  const style: CSSProperties | undefined = color
-    ? { "--message-background": color }
+  const style: CSSProperties | undefined = backgroundColor
+    ? { "--message-background": backgroundColor }
     : undefined;
 
   const formatter = useLocalizedStringFormatter(locales, "Message");
@@ -61,11 +99,24 @@ export const Message = flowComponent("Message", (props) => {
     Avatar: { Initials: { "aria-hidden": true } },
   };
 
-  const contentColorProps = type === "sender" ? contentColored("dark") : {};
+  const contentColorProps = contentColor
+    ? contentColored(contentColor)
+    : type === "sender"
+      ? contentColored("dark")
+      : {};
+
+  const textColorProps: PropsContext = contentColor
+    ? {
+        ...contentColorEntries(contentColor),
+        Text: { ...contentColorProps.Text, color: contentColor },
+      }
+    : {};
 
   const propsContext: PropsContext = {
     Content: {
       ...contentColorProps,
+      ...textColorProps,
+      ...textColorProps.Content,
       className: styles.content,
       children: dynamic((props) => {
         return (

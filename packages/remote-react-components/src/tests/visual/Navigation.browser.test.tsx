@@ -1,5 +1,11 @@
-import { testEnvironments } from "@/tests/lib/environments";
+import { crossVersion, testEnvironments } from "@/tests/lib/environments";
 import { test } from "vitest";
+import { alphaColorAccentBoxBackground } from "@/tests/lib/alphaColorAccentBoxBackground";
+import {
+  alphaColors,
+  isAlphaColor,
+} from "@mittwald/flow-react-components/internal";
+import { firstLetterToUppercase } from "@/tests/lib/firstLetterToUppercase";
 import { page } from "vitest/browser";
 
 test.each(testEnvironments)(
@@ -100,5 +106,39 @@ test.each(testEnvironments)(
     );
 
     await testScreenshot("Navigation - narrow container");
+  },
+);
+
+const colors = ["default", ...alphaColors] as const;
+
+// The color prop ships after 1.9.0-next.1.
+test.skipIf(crossVersion({ below: "1.9.0-next.2" })).each(testEnvironments)(
+  "Navigation colors (%s)",
+  async ({
+    testScreenshot,
+    render,
+    components: { ColumnLayout, Wrap, AccentBox, Navigation, Link },
+  }) => {
+    await render(
+      <ColumnLayout
+        l={[1, 1, 1, 1, 1]}
+        m={[1, 1, 1, 1, 1]}
+        s={[1, 1, 1, 1, 1]}
+        columnGap="xl"
+      >
+        {colors.map((color) => (
+          <Wrap if={isAlphaColor(color)} key={color}>
+            <AccentBox backgroundColor={alphaColorAccentBoxBackground(color)}>
+              <Navigation color={color}>
+                <Link>{firstLetterToUppercase(color)}</Link>
+                <Link aria-current="page">Current</Link>
+              </Navigation>
+            </AccentBox>
+          </Wrap>
+        ))}
+      </ColumnLayout>,
+    );
+
+    await testScreenshot("Navigation colors");
   },
 );

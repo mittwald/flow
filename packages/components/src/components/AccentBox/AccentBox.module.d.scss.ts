@@ -15,5 +15,9 @@ declare const classNames: {
   readonly sage: "sage";
   readonly salmon: "salmon";
   readonly icon: "icon";
+  readonly "content-dark": "content-dark";
+  readonly "content-light": "content-light";
+  readonly "content-dark-static": "content-dark-static";
+  readonly "content-light-static": "content-light-static";
 };
 export default classNames;

@@ -7,6 +7,21 @@ $background-color: var(--skeleton--background-color);
 $shimmer-color: var(--skeleton--shimmer-color);
 $shimmer-duration: var(--skeleton--shimmer-duration);
 
+/* A surface with a content color (`AccentBox`, `Message`, …) sets its
+   `content-<color>` class; skeletons inside take the translucent background
+   of that color. `$scope` narrows it to a part of the surface. */
+@mixin onContentColor($scope: "&") {
+  @each $color in dark, light, dark-static, light-static {
+    &.content-#{$color} {
+      #{$scope} {
+        --skeleton--background-color: var(
+          --#{$color}-soft-background-color--default
+        );
+      }
+    }
+  }
+}
+
 $shimmer-gradient: linear-gradient(
   90deg,
   transparent 0,

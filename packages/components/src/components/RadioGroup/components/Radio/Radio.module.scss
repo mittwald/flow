@@ -1,7 +1,24 @@
+@use "@/styles/mixins/contentColor";
 @use "@/styles/mixins/focus";
 @use "@/styles/mixins/formControl";
 
 .radio {
+  @include contentColor.contentColor;
+
+  /* On a colored surface the circle takes the content color. */
+  &:is(.dark, .light, .dark-static, .light-static):not([data-disabled]) .icon {
+    color: inherit;
+  }
+
+  @each $color in dark, light, dark-static, light-static {
+    &.#{$color}[data-disabled] {
+      &,
+      .icon {
+        color: var(--disabled-plain-#{$color}-content-color);
+      }
+    }
+  }
+
   display: grid;
   column-gap: var(--form-control--spacing-x);
   grid-template-columns: auto 1fr;

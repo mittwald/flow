@@ -68,6 +68,18 @@
     }
   }
 
+  /* On a colored surface the unselected track is the translucent soft
+     background of the content color. */
+  @each $color in dark, light, dark-static, light-static {
+    &.#{$color}:not([data-selected], [data-disabled]) .track {
+      background-color: var(--#{$color}-soft-background-color--default);
+    }
+
+    &.#{$color}[data-disabled] .track {
+      background-color: var(--#{$color}-soft-background-color--default);
+    }
+  }
+
   &[data-disabled] {
     .track {
       background-color: var(--switch--track-background-color--disabled);

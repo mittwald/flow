@@ -71,6 +71,11 @@
     border-width: var(--form-control--border-width);
     border-color: var(--form-control--border-color--default);
     border-style: solid;
+
+    /* The steppers are part of the field surface, not of what is behind it */
+    &:not([data-hovered], [data-pressed]) {
+      background-color: var(--form-control--background-color--default);
+    }
   }
 
   &[aria-invalid] {
@@ -91,6 +96,7 @@
     .decrementButton,
     .incrementButton {
       border-color: var(--form-control--border-color--disabled);
+      background-color: var(--form-control--background-color--disabled);
     }
   }
 

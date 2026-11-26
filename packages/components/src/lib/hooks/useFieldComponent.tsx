@@ -8,12 +8,15 @@ import {
 import { type ClassValue } from "clsx";
 import type { FlowComponentName } from "@/components/propTypes";
 import { useSkeletonMode } from "@/components/SkeletonMode/skeletonModeContext";
+import { isAlphaColor } from "@/lib/types/props";
 
 interface FieldComponentProps {
   className?: ClassValue;
   isRequired?: boolean;
   isDisabled?: boolean;
   "aria-describedby"?: string;
+  /** A field's content color reaches its label, description and error. */
+  color?: string;
 }
 
 export interface UseFieldComponent {
@@ -65,15 +68,21 @@ export const useFieldComponent = (
 
   // setting up the props context for all components that
   // are part of a form control
+  const color =
+    props.color && isAlphaColor(props.color) ? props.color : undefined;
+
   const fieldPropsContext: PropsContext = {
     Label: {
       className: formFieldStyles.label,
       optional: !props.isRequired,
       isDisabled: !!props.isDisabled,
+      ...(color && { color }),
     },
     FieldDescription: {
       className: formFieldStyles.fieldDescription,
+      ...(color && { color }),
     },
+    ...(color && { AlertText: { color } }),
   };
 
   return {

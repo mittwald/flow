@@ -325,7 +325,7 @@ test("Message, MessageThread and IllustratedMessage keep their containers", asyn
         <Message type="sender">
           <Content>Wann wird das Backup wiederhergestellt?</Content>
         </Message>
-        <Message color="rebeccapurple">
+        <Message backgroundColor="rebeccapurple">
           <Content>
             <Text>Heute Abend.</Text>
           </Content>

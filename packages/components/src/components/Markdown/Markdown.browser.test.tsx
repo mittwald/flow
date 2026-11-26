@@ -2,6 +2,10 @@ import { render } from "vitest-browser-react";
 import { page, userEvent } from "vitest/browser";
 import { expect, test } from "vitest";
 import { Markdown } from "@/components/Markdown";
+import { Alert } from "@/components/Alert";
+import { Heading } from "@/components/Heading";
+import { Content } from "@/components/Content";
+import inlineCodeStyles from "@/components/InlineCode/InlineCode.module.scss";
 
 const renderMarkdown = (markdown: string, headingOffset?: number) =>
   render(<Markdown headingOffset={headingOffset}>{markdown}</Markdown>);
@@ -211,4 +215,21 @@ test("disableImages leaves images out", async () => {
 
   await expect.element(page.getByText("after")).toBeVisible();
   expect(document.querySelector("img")).toBeNull();
+});
+
+test("inline code takes the content color of a surrounding Alert", async () => {
+  await render(
+    <Alert status="danger">
+      <Heading>Failed</Heading>
+      <Content>
+        <Markdown>{"Run `deploy` again."}</Markdown>
+      </Content>
+    </Alert>,
+  );
+
+  const code = page.getByText("deploy").element().closest("code");
+  if (!code) {
+    throw new Error("InlineCode not rendered");
+  }
+  expect(code.classList.contains(inlineCodeStyles.dark)).toBe(true);
 });

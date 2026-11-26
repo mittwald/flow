@@ -70,6 +70,7 @@ export class RemoteMessageElement extends FlowRemoteElement<RemoteMessageElement
       autoCorrect: {},
       autoFocus: {},
       autoSave: {},
+      backgroundColor: {},
       className: {},
       color: {},
       content: {},

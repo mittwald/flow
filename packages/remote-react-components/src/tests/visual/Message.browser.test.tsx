@@ -91,3 +91,29 @@ test.skipIf(crossVersion({ below: combineSince })).each(testEnvironments)(
     await testScreenshot("Message");
   },
 );
+
+// The backgroundColor prop ships after 1.9.0-next.1.
+test.skipIf(crossVersion({ below: "1.9.0-next.2" })).each(testEnvironments)(
+  "Message content color (%s)",
+  async ({
+    testScreenshot,
+    render,
+    components: { Flex, Message, Content, Text, Link, Label, Button },
+  }) => {
+    await render(
+      <Flex direction="column" gap="m">
+        <Message backgroundColor="#3a434e" color="light-static">
+          <Content>
+            <Label>Label</Label>
+            <Text>
+              Text with a <Link href="#">Link</Link>
+            </Text>
+            <Button variant="outline">Outline</Button>
+          </Content>
+        </Message>
+      </Flex>,
+    );
+
+    await testScreenshot("Message content color");
+  },
+);

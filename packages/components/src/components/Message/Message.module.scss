@@ -1,3 +1,5 @@
+@use "@/styles/mixins/skeleton";
+
 .message {
   position: relative;
   display: flex;
@@ -166,4 +168,9 @@
       order: 3;
     }
   }
+}
+
+/* Only in the bubble: the header and the actions sit outside it. */
+.message {
+  @include skeleton.onContentColor(".content");
 }

@@ -44,6 +44,30 @@
     }
   }
 
+  /* On a colored surface the links take the content color, and hover and
+     the current page its translucent backgrounds. */
+  @each $color in dark, light, dark-static, light-static {
+    &.#{$color} .item {
+      color: var(--#{$color}-plain-content-color);
+
+      :where(.icon) {
+        color: inherit;
+      }
+
+      &:hover {
+        background-color: var(--#{$color}-plain-background-color--hover);
+      }
+
+      &[aria-current] {
+        background-color: var(--#{$color}-plain-background-color--selected);
+
+        &:not([aria-disabled]) {
+          color: var(--#{$color}-plain-content-color);
+        }
+      }
+    }
+  }
+
   // A consumer-placed `Separator`, which is a plain FC — Navigation's props
   // context cannot inject a class into it.
   // stylelint-disable-next-line selector-max-type -- consumer separator

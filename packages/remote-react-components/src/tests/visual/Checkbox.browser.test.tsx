@@ -1,5 +1,12 @@
 import { crossVersion, testEnvironments } from "@/tests/lib/environments";
+import { alphaColorAccentBoxBackground } from "@/tests/lib/alphaColorAccentBoxBackground";
+import {
+  alphaColors,
+  isAlphaColor,
+} from "@mittwald/flow-react-components/internal";
 import { test } from "vitest";
+
+const colors = ["default", ...alphaColors] as const;
 
 test.each(testEnvironments)(
   "Checkbox states (%s)",
@@ -43,5 +50,34 @@ test.skipIf(crossVersion({ below: "0.2.0-alpha.884" })).each(testEnvironments)(
     );
 
     await testScreenshot("Checkbox edge cases");
+  },
+);
+
+// The color prop ships after 1.9.0-next.1.
+test.skipIf(crossVersion({ below: "1.9.0-next.2" })).each(testEnvironments)(
+  "Checkbox colors (%s)",
+  async ({
+    testScreenshot,
+    render,
+    components: { Flex, AccentBox, Wrap, Checkbox },
+  }) => {
+    await render(
+      <Flex gap="m">
+        {colors.map((color) => (
+          <Wrap if={isAlphaColor(color)} key={color}>
+            <AccentBox backgroundColor={alphaColorAccentBoxBackground(color)}>
+              <Flex direction="column" gap="s">
+                <Checkbox color={color}>Default</Checkbox>
+                <Checkbox color={color} isSelected>
+                  Selected
+                </Checkbox>
+              </Flex>
+            </AccentBox>
+          </Wrap>
+        ))}
+      </Flex>,
+    );
+
+    await testScreenshot("Checkbox colors");
   },
 );

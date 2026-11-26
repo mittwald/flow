@@ -14,6 +14,5 @@ export const BigNumber = createFlowRemoteComponent(
       wrapper: "flr-slot-root-wrapper",
     },
     eventProps: {},
-    type: "layout",
   },
 );

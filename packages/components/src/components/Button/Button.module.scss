@@ -103,6 +103,16 @@
     }
   }
 
+  /* On a colored surface the state icons take the full button color: a
+     pending button is muted, but its spinner is not. */
+  @each $color in dark, light, dark-static, light-static {
+    @each $variant in solid, soft, outline, plain {
+      &.#{$color}.#{$variant} .stateIcon {
+        color: var(--button--#{$color}-#{$variant}-content-color--default);
+      }
+    }
+  }
+
   /* Success/failure icon pops in when it replaces the label. The pending
      spinner is left alone — it has its own animation. */
   &.isSucceeded,

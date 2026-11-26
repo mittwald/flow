@@ -7,6 +7,7 @@ import { useTabContext } from "@/components/Tabs/components/Tab/context";
 import { MenuItem } from "@/components/MenuItem";
 import { UiComponentTunnelEntry } from "@/components/UiComponentTunnel/UiComponentTunnelEntry";
 import { useSkeletonMode } from "@/components/SkeletonMode/skeletonModeContext";
+import ClearPropsContext from "@/lib/propsContext/components/ClearPropsContext";
 
 export interface TabTitleProps
   extends
@@ -32,9 +33,13 @@ export const TabTitle: FC<TabTitleProps> = (props) => {
         <Aria.Tab {...rest} id={id} className={titleClassName}>
           {(p) => (
             <>
-              <Text emulateBoldWidth>
-                <span className={styles.text}>{children}</span>
-              </Text>
+              {/* The tab is a surface of its own: the content color of
+                  `Tabs` stays outside. */}
+              <ClearPropsContext>
+                <Text emulateBoldWidth>
+                  <span className={styles.text}>{children}</span>
+                </Text>
+              </ClearPropsContext>
               <UiComponentTunnelEntry id="ActiveTitle" component="Tabs">
                 {p.isSelected && children}
               </UiComponentTunnelEntry>

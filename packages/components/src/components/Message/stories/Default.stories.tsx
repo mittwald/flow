@@ -64,7 +64,7 @@ export const MessageOnly: Story = {
 };
 
 export const CustomColor: Story = {
-  args: { color: "#ffeedd" },
+  args: { backgroundColor: "#ffeedd", color: "dark-static" },
 };
 
 export const WithActionGroup: Story = {

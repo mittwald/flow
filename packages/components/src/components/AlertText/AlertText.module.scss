@@ -1,3 +1,5 @@
+@use "@/styles/mixins/contentColor";
+
 .alertText {
   display: inline;
 
@@ -18,4 +20,5 @@
   @include status(warning);
   @include status(info);
   @include status(unavailable);
+  @include contentColor.contentColor;
 }

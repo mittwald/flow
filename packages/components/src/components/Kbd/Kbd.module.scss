@@ -1,3 +1,4 @@
+@use "@/styles/mixins/contentColor";
 @use "@/styles/mixins/skeleton";
 
 .kbd {
@@ -26,6 +27,8 @@
 
   &.plain {
     color: var(--kbd--content-color-plain--default);
+
+    @include contentColor.contentColor;
   }
 
   &.disabled {

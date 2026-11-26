@@ -10,7 +10,7 @@ import {
   useSkeletonMode,
 } from "@/components/SkeletonMode/skeletonModeContext";
 
-export type RadioButtonProps = RadioProps;
+export type RadioButtonProps = Omit<RadioProps, "color">;
 
 /** @flr-generate all */
 export const RadioButton = flowComponent("RadioButton", (props) => {

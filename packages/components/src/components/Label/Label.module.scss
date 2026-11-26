@@ -7,11 +7,29 @@
   column-gap: var(--label--spacing);
   flex-wrap: wrap;
 
+  /* Alpha Colors */
+  @mixin color($color) {
+    &.#{$color} {
+      color: var(--label--color--#{$color});
+    }
+  }
+
+  @include color(dark);
+  @include color(light);
+  @include color(dark-static);
+  @include color(light-static);
+
   &.disabled {
     color: var(--label--color--disabled);
 
     /* Emphasis in a disabled label stays disabled */
     --emphasis-color: currentcolor;
+  }
+
+  @each $color in dark, light, dark-static, light-static {
+    &.#{$color}.disabled {
+      color: var(--disabled-plain-#{$color}-content-color);
+    }
   }
 
   & .optional {

@@ -8,5 +8,9 @@ declare const classNames: {
   readonly controlIcon: "controlIcon";
   readonly avatar: "avatar";
   readonly badge: "badge";
+  readonly dark: "dark";
+  readonly light: "light";
+  readonly "dark-static": "dark-static";
+  readonly "light-static": "light-static";
 };
 export default classNames;

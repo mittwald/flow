@@ -19,73 +19,77 @@ export interface SearchFieldProps
     FlowComponentProps<HTMLInputElement> {}
 
 /** @flr-generate all */
-export const SearchField = flowComponent("SearchField", (props) => {
-  const { children, className, ref, ...rest } = useControlledHostValueProps(
-    props,
-    "",
-  );
+export const SearchField = flowComponent(
+  "SearchField",
+  (props) => {
+    const { children, className, ref, ...rest } = useControlledHostValueProps(
+      props,
+      "",
+    );
 
-  const {
-    FieldErrorView,
-    FieldErrorCaptureContext,
-    wrapperProps,
-    controlProps,
-    fieldPropsContext,
-    skeletonProps,
-  } = useFieldComponent(props, "SearchField");
+    const {
+      FieldErrorView,
+      FieldErrorCaptureContext,
+      wrapperProps,
+      controlProps,
+      fieldPropsContext,
+      skeletonProps,
+    } = useFieldComponent(props, "SearchField");
 
-  const rootClassName = clsx(
-    wrapperProps.className,
-    styles.searchField,
-    className,
-  );
+    const rootClassName = clsx(
+      wrapperProps.className,
+      styles.searchField,
+      className,
+    );
 
-  const stringFormatter = useLocalizedStringFormatter(locales, "SearchField");
-  const searchText = stringFormatter.format(`search`);
+    const stringFormatter = useLocalizedStringFormatter(locales, "SearchField");
+    const searchText = stringFormatter.format(`search`);
 
-  const propsContext: PropsContext = {
-    Kbd: {
-      isDisabled: props.isDisabled,
-      tunnel: {
-        id: "kbd",
-        component: "SearchField",
+    const propsContext: PropsContext = {
+      Kbd: {
+        isDisabled: props.isDisabled,
+        tunnel: {
+          id: "kbd",
+          component: "SearchField",
+        },
+        className: styles.kbd,
       },
-      className: styles.kbd,
-    },
-    ...fieldPropsContext,
-  };
+      ...fieldPropsContext,
+    };
 
-  return (
-    <Aria.SearchField
-      {...rest}
-      {...controlProps}
-      {...skeletonProps}
-      aria-label={searchText}
-      className={rootClassName}
-    >
-      <PropsContextProvider props={propsContext}>
-        <FieldErrorCaptureContext>{children}</FieldErrorCaptureContext>
+    return (
+      <Aria.SearchField
+        {...rest}
+        {...controlProps}
+        {...skeletonProps}
+        aria-label={searchText}
+        className={rootClassName}
+      >
+        <PropsContextProvider props={propsContext}>
+          <FieldErrorCaptureContext>{children}</FieldErrorCaptureContext>
 
-        <div className={styles.inputContainer}>
-          <IconSearch className={styles.searchIcon} />
-          <Aria.Input
-            placeholder={searchText}
-            className={styles.input}
-            ref={ref}
-          />
-          <UiComponentTunnelExit id="kbd" component="SearchField" />
-          <Button
-            className={styles.clearButton}
-            variant="plain"
-            color="secondary"
-          >
-            <IconClose />
-          </Button>
-        </div>
-      </PropsContextProvider>
-      <FieldErrorView />
-    </Aria.SearchField>
-  );
-});
+          <div className={styles.inputContainer}>
+            <IconSearch className={styles.searchIcon} />
+            <Aria.Input
+              placeholder={searchText}
+              className={styles.input}
+              ref={ref}
+            />
+            <UiComponentTunnelExit id="kbd" component="SearchField" />
+            <Button
+              className={styles.clearButton}
+              variant="plain"
+              color="secondary"
+            >
+              <IconClose />
+            </Button>
+          </div>
+        </PropsContextProvider>
+        <FieldErrorView />
+      </Aria.SearchField>
+    );
+  },
+  { inheritContentColor: true },
+);
 
 export default SearchField;
