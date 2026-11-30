@@ -130,10 +130,6 @@ const fetchAll = async (): Promise<GhRelease[]> => {
     const res = await fetch(`${API}?per_page=100&page=${page}`, {
       headers: { Accept: "application/vnd.github+json" },
     });
-    // TEMP diagnosis for #3747 — remove before merge.
-    console.log(
-      `[releases] page ${page}: ${res.status}, remaining=${res.headers.get("x-ratelimit-remaining")}, limit=${res.headers.get("x-ratelimit-limit")}, reset=${res.headers.get("x-ratelimit-reset")}`,
-    );
     if (!res.ok) {
       throw new Error(await describeFailure(res));
     }
