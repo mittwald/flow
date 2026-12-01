@@ -64,6 +64,7 @@
       "inputs": [
         "default",
         "^default",
+        { "env": "FLOW_DOCS_FETCH_RELEASES" },
         {
           "dependentTasksOutputFiles": "**/package.json",
           "transitive": false
