@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import {
   Flex,
   Heading,
+  InlineCode,
   LayoutCard,
   Link,
   Section,
@@ -10,7 +11,11 @@ import {
 import AnchorNavigation from "@/app/_components/layout/AnchorNavigation";
 import type { Anchor } from "@/lib/mdx/MdxFile";
 import { topAnchorId } from "@/lib/mdx/MdxFile";
-import { getReleases, releasesFeedUrl } from "@/lib/releases/githubReleases";
+import {
+  fetchReleasesEnv,
+  getReleases,
+  releasesFeedUrl,
+} from "@/lib/releases/githubReleases";
 import ReleaseEntry from "./_components/ReleaseEntry";
 import { releaseSlug } from "./_lib/releaseSlug";
 import { formatReleaseDate } from "./_lib/formatReleaseDate";
@@ -39,7 +44,7 @@ export default async function ReleasesPage() {
   // MDX pages get this entry from MdxFileFactory; this page builds its own.
   const anchors: Anchor[] = [
     { slug: topAnchorId, text: "Releases", level: 2 },
-    ...releases.map((r) => ({
+    ...(releases ?? []).map((r) => ({
       slug: releaseSlug(r.version),
       text: `${r.version} – ${formatReleaseDate(r.date)}`,
       level: 2,
@@ -76,11 +81,12 @@ export default async function ReleasesPage() {
           </Text>
         </Section>
 
-        {releases.length === 0 ? (
+        {releases === undefined ? (
           <Section>
             <Text>
-              Sobald die ersten stabilen Releases veröffentlicht sind,
-              erscheinen sie hier. Aktuell gibt es nur Vorab-Versionen.
+              Die Releases werden nur im Production-Build von GitHub geladen.
+              Lokal zeigst du sie mit{" "}
+              <InlineCode>{`${fetchReleasesEnv}=1`}</InlineCode> an.
             </Text>
           </Section>
         ) : (
