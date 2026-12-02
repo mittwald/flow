@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.0-next.7](https://github.com/mittwald/flow/compare/1.8.0-next.6...1.8.0-next.7) (2026-12-02)
+
+### Features
+
+* **ItemAction:** add a secondary action for menu items ([7f5077b](https://github.com/mittwald/flow/commit/7f5077b37266a7e9eba0e1cc4d24f6dfe0ab9680)), closes [#3716](https://github.com/mittwald/flow/issues/3716)
+
 ## [1.8.0-next.6](https://github.com/mittwald/flow/compare/1.8.0-next.5...1.8.0-next.6) (2026-12-02)
 
 **Note:** Version bump only for package @mittwald/flow-remote-react-components
