@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.0-next.6](https://github.com/mittwald/flow/compare/1.8.0-next.5...1.8.0-next.6) (2026-12-02)
+
+### Features
+
+* **design-tokens:** replace the single blur token with subtle and intense ([f65bf8c](https://github.com/mittwald/flow/commit/f65bf8cf811c62593f8257398183da02ecc7a57f)), closes [#3753](https://github.com/mittwald/flow/issues/3753)
+
 ## [1.8.0-next.5](https://github.com/mittwald/flow/compare/1.8.0-next.4...1.8.0-next.5) (2026-12-02)
 
 **Note:** Version bump only for package @mittwald/flow-react-components
