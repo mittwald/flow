@@ -20,8 +20,8 @@
   top: 0;
   z-index: 1;
   padding-block: var(--size-px--m);
-  background-color: color-mix(in srgb, var(--header-ground) 40%, transparent);
-  backdrop-filter: blur(var(--blur));
+  background-color: color-mix(in srgb, var(--header-ground) 80%, transparent);
+  backdrop-filter: blur(var(--blur--intense));
 }
 
 .headerContent {
