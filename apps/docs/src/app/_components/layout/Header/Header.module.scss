@@ -1,5 +1,5 @@
 .header {
-  backdrop-filter: blur(5px);
+  backdrop-filter: blur(var(--blur--intense));
   background-color: color-mix(
     in srgb,
     var(--elevation--color--200) 70%,

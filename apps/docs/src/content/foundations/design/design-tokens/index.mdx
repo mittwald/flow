@@ -179,3 +179,25 @@ Komponenten können beide nutzen.
 | ----------------- | ---------- |
 | size-px--s        | 8px        |
 | border-width--400 | size-px--s |
+
+## Blur
+
+Blur Tokens verwischen den Inhalt hinter einer halbtransparenten Fläche. So
+bleibt der Vordergrund lesbar, während der Hintergrund als Kontext sichtbar
+bleibt. Wie stark der Blur sein sollte, hängt von der Größe der Fläche ab.
+
+| Token-Name    | Wert | Einsatz                          |
+| ------------- | ---- | -------------------------------- |
+| blur--subtle  | 4px  | Hintergrund eines Modal Overlays |
+| blur--intense | 32px | Header-Navigation                |
+
+- **Große Flächen dezent verwischen:** Ein Overlay legt sich über die ganze
+  Seite. Wir empfehlen dafür `blur--subtle`. Ein starker Blur auf einer so
+  großen Fläche wirkt schnell unruhig, und Nutzern kann schwindelig werden. Die
+  Seite dahinter bleibt erkennbar, der Fokus liegt trotzdem auf dem Modal.
+- **Kleine Flächen stark verwischen:** Eine Header-Navigation ist schmal und
+  liegt über scrollendem Inhalt. Mit `blur--intense` entsteht ein Glaseffekt,
+  und die Navigation bleibt vor jedem Inhalt lesbar.
+- **Blur und Transparenz zusammen abstimmen:** Der Blur wirkt nur auf einer
+  halbtransparenten Fläche, etwa einem Elevation Token, gemischt mit
+  `color-mix()`. Je transparenter die Fläche, desto stärker fällt der Blur auf.
