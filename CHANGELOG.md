@@ -3,6 +3,31 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.0-next.5](https://github.com/mittwald/flow/compare/1.8.0-next.4...1.8.0-next.5) (2026-12-02)
+
+### Features
+
+* **Notification:** use the soft status background of Alert ([d9cfeed](https://github.com/mittwald/flow/commit/d9cfeed5465809b6876fb51d40681729ae0503b0)), closes [#3754](https://github.com/mittwald/flow/issues/3754)
+
+### Bug Fixes
+
+* **docs:** read GitHub Releases in the production build only and fail loudly ([#3749](https://github.com/mittwald/flow/issues/3749)) ([6909693](https://github.com/mittwald/flow/commit/69096936917813debe83a425db0c2a606c888e39))
+
+### Miscellaneous Chores
+
+* **design-tokens:** allowlist Notification contrast on the soft tints ([84a9bd4](https://github.com/mittwald/flow/commit/84a9bd4799ee133dca1329763c28181f9641be5a)), closes [#666B72](https://github.com/mittwald/flow/issues/666B72) [#3754](https://github.com/mittwald/flow/issues/3754)
+
+### Tests
+
+* **Notification:** update the darwin baselines ([0745ba6](https://github.com/mittwald/flow/commit/0745ba619539763a896a9a32776e9f5d3ebfba07))
+* update visual regression screenshots ([db5c4c7](https://github.com/mittwald/flow/commit/db5c4c76c7bb4ceb65b92b20e5ddc4cb47860da2))
+
+## [1.7.4](https://github.com/mittwald/flow/compare/1.8.0-next.3...1.7.4) (2026-11-26)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.7.4 ([e45ff54](https://github.com/mittwald/flow/commit/e45ff543d902f47c7c3721694f138ce7868845df))
+
 ## [1.8.0-next.4](https://github.com/mittwald/flow/compare/1.8.0-next.3...1.8.0-next.4) (2026-11-26)
 
 ### Bug Fixes

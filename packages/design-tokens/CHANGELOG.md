@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.0-next.5](https://github.com/mittwald/flow/compare/1.8.0-next.4...1.8.0-next.5) (2026-12-02)
+
+### Features
+
+* **Notification:** use the soft status background of Alert ([d9cfeed](https://github.com/mittwald/flow/commit/d9cfeed5465809b6876fb51d40681729ae0503b0)), closes [#3754](https://github.com/mittwald/flow/issues/3754)
+
+### Miscellaneous Chores
+
+* **design-tokens:** allowlist Notification contrast on the soft tints ([84a9bd4](https://github.com/mittwald/flow/commit/84a9bd4799ee133dca1329763c28181f9641be5a)), closes [#666B72](https://github.com/mittwald/flow/issues/666B72) [#3754](https://github.com/mittwald/flow/issues/3754)
+
 ## [1.8.0-next.4](https://github.com/mittwald/flow/compare/1.8.0-next.3...1.8.0-next.4) (2026-11-26)
 
 ### Bug Fixes

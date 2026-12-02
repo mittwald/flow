@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.0-next.5](https://github.com/mittwald/flow/compare/1.8.0-next.4...1.8.0-next.5) (2026-12-02)
+
+### Tests
+
+* **Notification:** update the darwin baselines ([0745ba6](https://github.com/mittwald/flow/commit/0745ba619539763a896a9a32776e9f5d3ebfba07))
+* update visual regression screenshots ([db5c4c7](https://github.com/mittwald/flow/commit/db5c4c76c7bb4ceb65b92b20e5ddc4cb47860da2))
+
 ## [1.8.0-next.4](https://github.com/mittwald/flow/compare/1.8.0-next.3...1.8.0-next.4) (2026-11-26)
 
 ### Bug Fixes
