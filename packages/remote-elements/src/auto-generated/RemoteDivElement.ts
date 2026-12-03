@@ -12,6 +12,7 @@ export class RemoteDivElement extends FlowRemoteElement<RemoteDivElementProps> {
   static override get remoteProperties() {
     return {
       className: {},
+      id: {},
     };
   }
 
