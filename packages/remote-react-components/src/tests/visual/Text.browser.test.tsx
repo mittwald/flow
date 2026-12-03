@@ -73,3 +73,55 @@ test.each(testEnvironments)(
     await testScreenshot("Text edge cases");
   },
 );
+
+// Bold is highlight only as a direct child of a Text or a list item. Inside an
+// element that colors part of the text, it keeps that element's color (#3739).
+test.each(testEnvironments)(
+  "Text emphasis (%s)",
+  async ({
+    testScreenshot,
+    render,
+    components: { Text, Flex, Color, AlertText, Link, AccentBox },
+  }) => {
+    await render(
+      <Flex direction="column" gap="m">
+        <Text>
+          Plan: <strong>Pro</strong>
+        </Text>
+        <Text>
+          <ul>
+            <li>
+              <strong>Pro</strong> with 20 GB
+            </li>
+          </ul>
+        </Text>
+        <Text>
+          Status:{" "}
+          <Color color="danger">
+            <strong>Error</strong>
+          </Color>
+        </Text>
+        <Text>
+          <AlertText status="danger">
+            Disk <strong>full</strong>
+          </AlertText>
+        </Text>
+        <Text>
+          Read the{" "}
+          <Link href="#">
+            <strong>docs</strong>
+          </Link>
+        </Text>
+        <Link href="#">
+          <AccentBox>
+            <Text>
+              Linked card with <strong>Pro</strong>
+            </Text>
+          </AccentBox>
+        </Link>
+      </Flex>,
+    );
+
+    await testScreenshot("Text emphasis");
+  },
+);

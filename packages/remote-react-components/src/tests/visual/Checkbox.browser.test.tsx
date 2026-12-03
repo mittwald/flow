@@ -3,7 +3,7 @@ import { test } from "vitest";
 
 test.each(testEnvironments)(
   "Checkbox states (%s)",
-  async ({ testScreenshot, render, components: { Flex, Checkbox } }) => {
+  async ({ testScreenshot, render, components: { Flex, Checkbox, Text } }) => {
     await render(
       <Flex direction="column" gap="m">
         <Checkbox>Default</Checkbox>
@@ -13,6 +13,13 @@ test.each(testEnvironments)(
         <Checkbox isDisabled>Disabled</Checkbox>
         <Checkbox isDisabled isSelected>
           Disabled Selected
+        </Checkbox>
+        {/* Emphasis in a disabled label stays disabled */}
+        <Checkbox isDisabled>
+          Disabled{" "}
+          <Text>
+            with <strong>Emphasis</strong>
+          </Text>
         </Checkbox>
       </Flex>,
     );

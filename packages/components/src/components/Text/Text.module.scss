@@ -1,10 +1,37 @@
 .text {
   color: inherit;
 
+  /* Emphasis: highlight color plus bold, never color alone (WCAG 1.4.1).
+     Only a direct child of the text or of a list item takes the highlight:
+     a `strong` inside an element that colors part of the text (Link,
+     Color, AlertText) inherits that color. A container that colors the
+     whole text (Tooltip, a disabled field) sets
+     `--emphasis-color: currentcolor` instead. */
+  // stylelint-disable selector-max-type -- children's raw HTML
+  :where(strong, b) {
+    font-weight: var(--font-weight--bold);
+  }
+
+  > :where(strong, b),
+  :where(li) > :where(strong, b) {
+    color: var(--emphasis-color, var(--text--highlight-color--default));
+  }
+  // stylelint-enable selector-max-type
+
   /* Alpha Colors */
   @mixin color($color) {
     &:where(.#{$color}) {
       color: var(--text--color--#{$color});
+
+      // stylelint-disable selector-max-type -- children's raw HTML
+      > :where(strong, b),
+      :where(li) > :where(strong, b) {
+        color: var(
+          --emphasis-color,
+          var(--text--highlight-color--#{$color})
+        );
+      }
+      // stylelint-enable selector-max-type
     }
   }
 

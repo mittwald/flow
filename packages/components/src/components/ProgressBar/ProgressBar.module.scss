@@ -1,3 +1,4 @@
+@use "@/styles/mixins/highlight";
 @use "@/styles/mixins/skeleton";
 
 .progressBar {
@@ -29,6 +30,8 @@
   .value {
     grid-area: value;
     font-weight: var(--progress-bar--value-font-weight);
+
+    @include highlight.highlight(var(--progress-bar--value-color));
   }
 
   .bar {

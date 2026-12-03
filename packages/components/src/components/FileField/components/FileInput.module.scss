@@ -5,6 +5,9 @@
 
   &[data-disabled="true"] ~ .fieldDescription {
     color: var(--label--color--disabled);
+
+    /* Emphasis in a disabled field stays disabled */
+    --emphasis-color: currentcolor;
   }
 
   /* Skeleton: the button is the control of the field */

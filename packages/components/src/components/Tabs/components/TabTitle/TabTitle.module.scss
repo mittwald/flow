@@ -37,6 +37,9 @@
 
   &[aria-disabled="true"] {
     color: var(--tabs--color--disabled);
+
+    /* Emphasis in a disabled tab stays disabled */
+    --emphasis-color: currentcolor;
   }
 
   .text {
@@ -49,6 +52,11 @@
 /* selected tab */
 .tabTitle[data-selected] {
   font-weight: var(--tabs--font-weight--selected);
+
+  /* A disabled tab keeps its disabled color, also when selected */
+  &:not([aria-disabled="true"]) {
+    color: var(--tabs--color--selected);
+  }
 }
 
 /* SkeletonMode: no tab shows as selected */

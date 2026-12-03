@@ -5,6 +5,9 @@ donut-chart:
     value: "{neutral-outline-border-color}"
   background-color:
     value: "{elevation.color.200}"
+  # The value is the highlight (#3739)
+  value-color:
+    value: "{text.highlight-color.default}"
   spacing-y:
     value: "{size-rem.s}"
   spacing-x:

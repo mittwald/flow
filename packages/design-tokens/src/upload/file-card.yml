@@ -18,6 +18,9 @@ file-card:
       value: "{border.color.200}"
     error:
       value: "{danger-outline-border-color}"
+  # The title is the highlight, the sub title body text (#3739)
+  title-color:
+    value: "{text.highlight-color.default}"
   sub-title-font-size:
     value: "{font-size-text.s}"
   background-color:
