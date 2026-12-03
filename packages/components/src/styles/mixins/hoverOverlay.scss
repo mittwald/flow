@@ -1,0 +1,65 @@
+/* Hover and press on a surface, shown through --hover-overlay-opacity (Link
+   also sets it on a wrapped AccentBox). Below keeps the layer under the
+   content; above also covers an <img> child. */
+@mixin layer($placement: above, $surface: auto) {
+  --hover-overlay-opacity: 0;
+  --hover-overlay-current-color: initial;
+  --hover-overlay-hover-color: var(--hover-overlay--color--hover);
+  --hover-overlay-pressed-color: var(--hover-overlay--color--pressed);
+
+  position: relative;
+
+  $pseudo: after;
+
+  @if $placement == below {
+    $pseudo: before;
+
+    isolation: isolate;
+  }
+
+  @if $surface == image {
+    @include image-surface;
+  }
+
+  @if $surface == auto {
+    // The image is a consumer child — Flow `Image` or a bare `<img>`.
+    // stylelint-disable-next-line selector-max-type -- bare `<img>` has no class
+    &:has(img) {
+      @include image-surface;
+    }
+  }
+
+  &::#{$pseudo} {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: var(
+      --hover-overlay-current-color,
+      var(--hover-overlay-hover-color)
+    );
+    opacity: var(--hover-overlay-opacity);
+    transition-property: opacity, background-color;
+    transition-duration: var(--transition--duration--default);
+    pointer-events: none;
+
+    @if $placement == below {
+      z-index: -1;
+    }
+  }
+}
+
+/* An image looks the same in both themes, so its layer always darkens. */
+@mixin image-surface {
+  --hover-overlay-hover-color: var(--hover-overlay--color-image--hover);
+  --hover-overlay-pressed-color: var(--hover-overlay--color-image--pressed);
+}
+
+@mixin hovered {
+  --hover-overlay-opacity: 1;
+}
+
+@mixin pressed {
+  --hover-overlay-opacity: 1;
+  --hover-overlay-current-color: var(--hover-overlay-pressed-color);
+}

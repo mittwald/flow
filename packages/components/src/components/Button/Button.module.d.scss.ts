@@ -25,6 +25,7 @@ declare const classNames: {
   readonly soft: "soft";
   readonly avatar: "avatar";
   readonly image: "image";
+  readonly "flow--image--rounded-corners": "flow--image--rounded-corners";
   readonly skeleton: "skeleton";
 };
 export default classNames;
