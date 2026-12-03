@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.0](https://github.com/mittwald/flow/compare/1.8.0-next.8...1.8.0) (2026-12-03)
+
+### Miscellaneous Chores
+
+* **sync:** take the stable changelogs from main ([df0d3cd](https://github.com/mittwald/flow/commit/df0d3cd152418cc40db9e3b3f3cb8a2fc45a8401))
+
 ## [1.7.4](https://github.com/mittwald/flow/compare/1.7.3...1.7.4) (2026-11-26)
 
 **Note:** Version bump only for package @mittwald/flow-components-base

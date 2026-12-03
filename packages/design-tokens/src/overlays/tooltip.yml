@@ -2,7 +2,7 @@ tooltip:
   background-color:
     value: "{neutral.color.strong.200}"
   color:
-    value: "{text.color.light}"
+    value: "{light-plain-content-color}"
   padding-x:
     value: "{size-px.s}"
   padding-y:

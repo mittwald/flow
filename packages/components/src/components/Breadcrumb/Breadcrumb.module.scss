@@ -33,6 +33,7 @@
 
       .link {
         text-decoration: none;
+        color: var(--breadcrumb--color--current);
         font-weight: var(--breadcrumb--font-weight--current);
       }
     }
@@ -85,6 +86,10 @@
     &:where(.#{$color}) {
       .breadcrumbItem {
         color: var(--breadcrumb--color-#{$color}--default);
+
+        &:last-child .link {
+          color: var(--breadcrumb--color-#{$color}--current);
+        }
 
         &:not([data-disabled="true"]) {
           .link {

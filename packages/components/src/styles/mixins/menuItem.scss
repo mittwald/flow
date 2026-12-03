@@ -57,6 +57,11 @@
     &[data-selected] {
       background-color: var(--menu-item--background-color--current);
       font-weight: var(--menu-item--font-weight--current);
+
+      /* A disabled item keeps its disabled color, also when current */
+      &:not([aria-disabled]) {
+        color: var(--menu-item--color--current);
+      }
     }
   }
 
@@ -79,6 +84,9 @@
   &[aria-disabled] {
     background-color: var(--menu-item--disabled-background-color);
     color: var(--menu-item--disabled-color);
+
+    /* Emphasis in a disabled item stays disabled */
+    --emphasis-color: currentcolor;
 
     :where(.icon) {
       color: var(--menu-item--icon-color--disabled);

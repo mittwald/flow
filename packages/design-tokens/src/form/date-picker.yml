@@ -10,6 +10,9 @@ calendar:
     value: "{size-rem.xs}"
   heading-font-size:
     value: "{font-size-text.m}"
+  # The month heading is the highlight (#3739)
+  heading-color:
+    value: "{text.highlight-color.default}"
   cell-size:
     value: 2.25rem
   cell-corner-radius:

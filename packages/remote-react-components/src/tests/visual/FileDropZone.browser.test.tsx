@@ -6,7 +6,15 @@ test.each(testEnvironments)(
   async ({
     testScreenshot,
     render,
-    components: { Flex, FileDropZone, IconUpload, Heading, FileField, Button },
+    components: {
+      Flex,
+      FileDropZone,
+      IconUpload,
+      Heading,
+      Text,
+      FileField,
+      Button,
+    },
   }) => {
     await render(
       <Flex direction="column" gap="m">
@@ -20,6 +28,10 @@ test.each(testEnvironments)(
         <FileDropZone isDisabled>
           <IconUpload />
           <Heading>Disabled</Heading>
+          {/* Emphasis in a disabled drop zone stays disabled */}
+          <Text>
+            max. <strong>10 MB</strong>
+          </Text>
           <FileField name="file">
             <Button>Select file</Button>
           </FileField>
