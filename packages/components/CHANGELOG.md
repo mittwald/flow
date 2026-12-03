@@ -3,88 +3,33 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
-## [1.8.0-next.8](https://github.com/mittwald/flow/compare/1.8.0-next.7...1.8.0-next.8) (2026-12-03)
+## [1.8.0](https://github.com/mittwald/flow/compare/1.8.0-next.8...1.8.0) (2026-12-03)
 
-### Features
+### Miscellaneous Chores
 
-* **design-tokens:** emphasize headings by contrast instead of color ([d36917a](https://github.com/mittwald/flow/commit/d36917abd99a27767eb76e6034ad8fb127c1fd45)), closes [#1D1E1F](https://github.com/mittwald/flow/issues/1D1E1F) [#3739](https://github.com/mittwald/flow/issues/3739)
+* **sync:** take the stable changelogs from main ([df0d3cd](https://github.com/mittwald/flow/commit/df0d3cd152418cc40db9e3b3f3cb8a2fc45a8401))
 
-## [1.8.0-next.7](https://github.com/mittwald/flow/compare/1.8.0-next.6...1.8.0-next.7) (2026-12-02)
-
-### Features
-
-* **ItemAction:** add a secondary action for menu items ([7f5077b](https://github.com/mittwald/flow/commit/7f5077b37266a7e9eba0e1cc4d24f6dfe0ab9680)), closes [#3716](https://github.com/mittwald/flow/issues/3716)
-
-## [1.8.0-next.6](https://github.com/mittwald/flow/compare/1.8.0-next.5...1.8.0-next.6) (2026-12-02)
-
-### Features
-
-* **design-tokens:** replace the single blur token with subtle and intense ([f65bf8c](https://github.com/mittwald/flow/commit/f65bf8cf811c62593f8257398183da02ecc7a57f)), closes [#3753](https://github.com/mittwald/flow/issues/3753)
-
-## [1.8.0-next.5](https://github.com/mittwald/flow/compare/1.8.0-next.4...1.8.0-next.5) (2026-12-02)
+## [1.7.4](https://github.com/mittwald/flow/compare/1.7.3...1.7.4) (2026-11-26)
 
 **Note:** Version bump only for package @mittwald/flow-react-components
 
-## [1.8.0-next.4](https://github.com/mittwald/flow/compare/1.8.0-next.3...1.8.0-next.4) (2026-11-26)
-
-**Note:** Version bump only for package @mittwald/flow-react-components
-
-## [1.8.0-next.3](https://github.com/mittwald/flow/compare/1.7.3...1.8.0-next.3) (2026-11-26)
-
-### Miscellaneous Chores
-
-* **design-tokens:** follow up on the 14-step alpha ramps ([1b58424](https://github.com/mittwald/flow/commit/1b58424bc6dafe83ab00223a1493c494bff358bd))
-
-## [1.8.0-next.2](https://github.com/mittwald/flow/compare/1.7.2...1.8.0-next.2) (2026-11-25)
-
-### Miscellaneous Chores
-
-* **release:** bump version to 1.8.0-next.2 ([412672a](https://github.com/mittwald/flow/commit/412672a7061ce18f4941ea638eb6a40974066f27))
-
-## [1.8.0-next.1](https://github.com/mittwald/flow/compare/1.7.1...1.8.0-next.1) (2026-11-24)
-
-### Miscellaneous Chores
-
-* **release:** bump version to 1.8.0-next.1 ([97c3f05](https://github.com/mittwald/flow/commit/97c3f05c3ca66db9e6bd903d69330da97c96d33b))
-
-## [1.8.0-next.0](https://github.com/mittwald/flow/compare/1.7.0...1.8.0-next.0) (2026-11-24)
-
-### Miscellaneous Chores
-
-* **release:** bump version to 1.8.0-next.0 ([f40d784](https://github.com/mittwald/flow/commit/f40d784344aa2327360cefc0129e8131c24b0a48))
-
-## [1.8.0-next.2](https://github.com/mittwald/flow/compare/1.8.0-next.1...1.8.0-next.2) (2026-11-25)
+## [1.7.3](https://github.com/mittwald/flow/compare/1.7.2...1.7.3) (2026-11-25)
 
 ### Bug Fixes
 
 * **Badge:** draw no border around a pressable badge ([#3726](https://github.com/mittwald/flow/issues/3726)) ([88bb1ea](https://github.com/mittwald/flow/commit/88bb1ea7e54a4e9a12c75d6a8e32b7c1e86b0afc))
 
+## [1.7.2](https://github.com/mittwald/flow/compare/1.7.1...1.7.2) (2026-11-25)
+
 ### Styles
 
 * **LayoutCard:** let a sole Alert fill the card ([#3727](https://github.com/mittwald/flow/issues/3727)) ([8fdfa76](https://github.com/mittwald/flow/commit/8fdfa7681dcc1014b0ea1a11ba772230df8b1239))
 
-## [1.7.1](https://github.com/mittwald/flow/compare/1.8.0-next.0...1.7.1) (2026-11-24)
-
-### Miscellaneous Chores
-
-* **release:** bump version to 1.7.1 ([f2997af](https://github.com/mittwald/flow/commit/f2997af83bf2106f35f548cbba07c96c6cdb6d37))
-
-## [1.8.0-next.1](https://github.com/mittwald/flow/compare/1.8.0-next.0...1.8.0-next.1) (2026-11-24)
+## [1.7.1](https://github.com/mittwald/flow/compare/1.7.0...1.7.1) (2026-11-24)
 
 ### Build System
 
 * **lint:** migrate linting from ESLint to oxlint ([#3714](https://github.com/mittwald/flow/issues/3714)) ([aa09e0b](https://github.com/mittwald/flow/commit/aa09e0b61219a4a778a0128ad5e00a5a6fb25a4d))
-
-## [1.8.0-next.0](https://github.com/mittwald/flow/compare/1.7.0-next.8...1.8.0-next.0) (2026-11-24)
-
-### Bug Fixes
-
-* **codemods:** date the brand-color migrations to 1.7.0 ([dae6475](https://github.com/mittwald/flow/commit/dae6475299cc486b4a213ecb185ba5750ea7804f)), closes [#3654](https://github.com/mittwald/flow/issues/3654)
-
-### Miscellaneous Chores
-
-* **release:** bump version to 1.7.0 ([b9c42a0](https://github.com/mittwald/flow/commit/b9c42a0a9e3029303ca7dcb027f8819698584fc9))
-* **sync:** take the stable changelogs from main ([9313c8b](https://github.com/mittwald/flow/commit/9313c8bccda3c189540522c4d9788be617d54a0d))
 
 ## [1.7.0](https://github.com/mittwald/flow/compare/1.6.11...1.7.0) (2026-11-24)
 
