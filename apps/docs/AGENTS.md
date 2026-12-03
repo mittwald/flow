@@ -87,6 +87,12 @@ Next.js documentation site for the flow Styleguide, deployed to
   aliased to the stand-ins in `src/app/_lib/withoutProIcons/`, and the site
   shows the default icons. Production refuses that
   (`FLOW_DOCS_REQUIRE_PRO_ICONS=1`).
+- **`/releases` reads GitHub Releases in the production build only.**
+  `deploy-main` sets `FLOW_DOCS_FETCH_RELEASES=1`; without it (dev, previews)
+  the page shows a placeholder and requests nothing. With it any failure fails
+  the build — rate limit, outage, no stable release — so production never ships
+  an empty page. The request is unauthenticated (60/h per IP). Locally:
+  `FLOW_DOCS_FETCH_RELEASES=1 pnpm nx dev docs`.
 - **An icon the Styleguide itself needs** (header, navigation, wireframes) is a
   Flow icon where one fits, so it follows the icon set. Otherwise it is
   `<Icon><FontAwesomeIcon icon={…} /></Icon>`, with the definition imported from

@@ -73,7 +73,7 @@ if (args.has("--json")) {
   console.log(
     "\n`large-only`: text below 4.5:1 but at least 3:1 — passes for large text only. " +
       "`exempt`: disabled state (WCAG 1.4.3). " +
-      "`unresolvable`: a value that is no plain color (gradient). " +
+      "`unresolvable`: a value that is no plain color or gradient of plain colors. Gradients count by their least contrasting stop. " +
       "`allowlisted`: known failures in `dev/contrast-audit-allowlist.js`.",
   );
 

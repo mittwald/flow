@@ -101,6 +101,29 @@ export const splitHeadline = (
   };
 };
 
+/** Set by the production build only; everywhere else the page is not fetched. */
+export const fetchReleasesEnv = "FLOW_DOCS_FETCH_RELEASES";
+
+/** Status, GitHub's message and the rate-limit headers of a failed response. */
+const describeFailure = async (res: Response): Promise<string> => {
+  let message = "";
+  try {
+    const body = (await res.json()) as { message?: unknown };
+    message = typeof body.message === "string" ? body.message : "";
+  } catch {
+    // Not JSON — the status and headers still say enough.
+  }
+  const header = (name: string) => res.headers.get(name) ?? "n/a";
+  const reset = Number(res.headers.get("x-ratelimit-reset"));
+  return [
+    `GitHub API ${res.status}${message ? `: ${message}` : ""}`,
+    `x-ratelimit-limit=${header("x-ratelimit-limit")}`,
+    `x-ratelimit-remaining=${header("x-ratelimit-remaining")}`,
+    `x-ratelimit-reset=${reset ? new Date(reset * 1000).toISOString() : "n/a"}`,
+    `x-github-request-id=${header("x-github-request-id")}`,
+  ].join(", ");
+};
+
 const fetchAll = async (): Promise<GhRelease[]> => {
   const all: GhRelease[] = [];
   for (let page = 1; page <= 10; page++) {
@@ -108,10 +131,13 @@ const fetchAll = async (): Promise<GhRelease[]> => {
       headers: { Accept: "application/vnd.github+json" },
     });
     if (!res.ok) {
-      throw new Error(`GitHub API ${res.status}`);
+      throw new Error(await describeFailure(res));
     }
-    const batch = (await res.json()) as GhRelease[];
-    all.push(...batch);
+    const batch: unknown = await res.json();
+    if (!Array.isArray(batch)) {
+      throw new Error(`GitHub API returned no list on page ${page}`);
+    }
+    all.push(...(batch as GhRelease[]));
     if (batch.length < 100) {
       break;
     }
@@ -119,19 +145,8 @@ const fetchAll = async (): Promise<GhRelease[]> => {
   return all;
 };
 
-/**
- * Single data entry point for the Releases page. Runs at build time (static
- * export) and returns the transformed live GitHub Releases. Never throws — a
- * failed fetch yields an empty list (empty-state placeholder).
- */
-export const getReleases = async (): Promise<Release[]> => {
-  let raw: GhRelease[];
-  try {
-    raw = await fetchAll();
-  } catch (error) {
-    console.warn(`[releases] live fetch failed, showing empty state: ${error}`);
-    return [];
-  }
+const loadReleases = async (): Promise<Release[]> => {
+  const raw = await fetchAll();
 
   const stable = raw
     .filter((r) => !isPrerelease(r))
@@ -212,8 +227,36 @@ export const getReleases = async (): Promise<Release[]> => {
   releases.sort((a, b) =>
     b.version.localeCompare(a.version, undefined, { numeric: true }),
   );
-  if (releases[0]) {
-    releases[0].isLatest = true;
+  const latest = releases[0];
+  if (!latest) {
+    throw new Error(
+      `GitHub returned ${raw.length} releases, none of them a stable x.y.0`,
+    );
   }
+  latest.isLatest = true;
   return releases;
+};
+
+/**
+ * Single data entry point for the Releases page. Runs at build time (static
+ * export).
+ *
+ * Only a build with `FLOW_DOCS_FETCH_RELEASES=1` reads GitHub Releases — the
+ * production deploy. Without it the result is `undefined` and nothing is
+ * requested. With it every failure is logged and rethrown: a failed fetch, a
+ * non-list response, or no stable release at all. The build fails, and the
+ * previous deployment stays live instead of an empty page.
+ */
+export const getReleases = async (): Promise<Release[] | undefined> => {
+  if (process.env[fetchReleasesEnv] !== "1") {
+    return undefined;
+  }
+  try {
+    return await loadReleases();
+  } catch (error) {
+    console.error(
+      `[releases] reading GitHub Releases failed: ${error instanceof Error ? error.message : String(error)}`,
+    );
+    throw error;
+  }
 };

@@ -7,3 +7,6 @@ big-number:
     value: "{font-size-text.m}"
   font-weight:
     value: "{font-weight.bold}"
+  # The number is the highlight (#3739)
+  color:
+    value: "{text.highlight-color.default}"

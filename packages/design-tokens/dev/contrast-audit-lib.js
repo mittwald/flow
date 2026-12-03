@@ -6,7 +6,8 @@
  * Pairs are derived from token names, never from file paths: a content token
  * pairs with the background token whose name swaps the content part for
  * `background-color` (`primary-solid-content-color` →
- * `primary-solid-background-color`, `tooltip.color` →
+ * `primary-solid-background-color`, `neutral-soft-content-highlight-color` →
+ * `neutral-soft-background-color`, `tooltip.color` →
  * `tooltip.background-color`). A name without such a sibling yields no pair.
  *
  * Content colors without a background sibling (`text`, `heading`, `link`,
@@ -134,6 +135,24 @@ export function parseColor(value) {
 }
 
 /**
+ * The color stops of a `linear-gradient()`, in order. Content on a gradient has
+ * to read on every stop, so the audit rates the least contrasting one.
+ *
+ * @param {string} value
+ * @returns {Rgba[] | null} Null for anything but a gradient of plain colors
+ */
+export function parseGradientStops(value) {
+  const v = value.trim().toLowerCase().replace(/\s+/g, " ");
+  const body = /^linear-gradient\((.*)\)$/.exec(v)?.[1];
+  if (!body) return null;
+  const stops = [
+    ...body.matchAll(/(#[0-9a-f]{3,8}|rgba?\([^)]*\))(?:\s+[\d.]+%)?/g),
+  ].map((m) => parseColor(m[1]));
+  if (stops.length < 2 || stops.some((stop) => stop === null)) return null;
+  return /** @type {Rgba[]} */ (stops);
+}
+
+/**
  * Source-over compositing of `top` on an opaque `bottom`.
  *
  * @param {Rgba} top
@@ -205,9 +224,10 @@ export function backgroundNameFor(name) {
   const head = name.slice(0, i + 1);
   const segment = name.slice(i + 1);
   if (/background|border/.test(segment)) return null;
-  const match = /^(.*?)(content-accent-|content-|icon-)?color(-.+)?$/.exec(
-    segment,
-  );
+  const match =
+    /^(.*?)(content-accent-|content-highlight-|content-|icon-)?color(-.+)?$/.exec(
+      segment,
+    );
   if (!match) return null;
   const [, prefix, , suffix = ""] = match;
   return `${head}${prefix}background-color${suffix}`;
@@ -309,7 +329,8 @@ export const CONTENT_SURFACES = [
   "table.background-color", // Table
   "table.background-color-accent", // Table, striped rows
   "accent-box.background-color-*", // AccentBox
-  "!accent-box.background-color-gradient*", // no plain color
+  // Gradients: AccentBox colors its content `dark` there, rated below
+  "!accent-box.background-color-gradient*",
   "message.background-color-*", // Message, responder and sender
   "list-item.background-color.default", // ListItem
   "file-card.background-color.default", // FileCard
@@ -348,7 +369,16 @@ export const STATE_SURFACES = [
  * label says (Alert, Notification, Badge, outline Button, FileDropZone) are not
  * rated.
  *
- * @type {{ tokens: string[]; kind: "text" | "ui"; on: string[] }[]}
+ * `onColoredSurfaces` rates `dark`/`light` content on `on` as well: where Flow
+ * itself sets that context on a background it knows (AccentBox colors its
+ * content `dark` on the decorative colors and gradients).
+ *
+ * @type {{
+ *   tokens: string[];
+ *   kind: "text" | "ui";
+ *   on: string[];
+ *   onColoredSurfaces?: boolean;
+ * }[]}
  */
 export const SURFACE_CONTENT = [
   {
@@ -356,12 +386,26 @@ export const SURFACE_CONTENT = [
     kind: "text",
     tokens: [
       "text.color.*",
+      "text.highlight-color.*",
+      "labeled-value.value-color.*",
       "heading.color*",
       "link.color*.*",
       "alert-text.*-color",
       "kbd.content-color-plain.*",
     ],
     on: [...CONTENT_SURFACES, ...STATE_SURFACES],
+  },
+  {
+    // AccentBox content: body text, highlight and headings in its `dark` color
+    kind: "text",
+    tokens: [
+      "text.color.dark",
+      "text.highlight-color.dark",
+      "heading.color-dark",
+      "labeled-value.value-color.dark",
+    ],
+    on: ["accent-box.background-color-*"],
+    onColoredSurfaces: true,
   },
   {
     kind: "ui",
@@ -444,7 +488,7 @@ export function findSurfaceChecks(keys) {
 
   /** @type {Pair[]} */
   const checks = [];
-  for (const { tokens, kind, on } of SURFACE_CONTENT) {
+  for (const { tokens, kind, on, onColoredSurfaces } of SURFACE_CONTENT) {
     for (const glob of tokens) {
       const regExp = globToRegExp(glob);
       for (const content of all.filter((key) => regExp.test(key))) {
@@ -454,12 +498,13 @@ export function findSurfaceChecks(keys) {
           name,
         );
         const captured = regExp.exec(content)?.[1] ?? "";
-        const backgrounds = contextual
-          ? [null]
-          : expandGlobs(
-              all,
-              on.map((g) => g.replaceAll("$1", captured)),
-            );
+        const backgrounds =
+          contextual && !onColoredSurfaces
+            ? [null]
+            : expandGlobs(
+                all,
+                on.map((g) => g.replaceAll("$1", captured)),
+              );
         for (const background of backgrounds) {
           checks.push({
             name,
@@ -514,11 +559,14 @@ export function auditTheme(tokens, theme) {
     (pair) => {
       const required = pair.kind === "ui" ? AA_LARGE_AND_UI : AA_TEXT;
       const content = parseColor(tokens.get(pair.content) ?? "");
+      const backgroundValue = tokens.get(pair.background) ?? "";
       // A backdrop-only check names its backdrop in parentheses.
-      const background = pair.background.startsWith("(")
-        ? { r: 0, g: 0, b: 0, a: 0 }
-        : parseColor(tokens.get(pair.background) ?? "");
-      if (!content || !background) {
+      const backgrounds = pair.background.startsWith("(")
+        ? [{ r: 0, g: 0, b: 0, a: 0 }]
+        : (parseGradientStops(backgroundValue) ?? [
+            parseColor(backgroundValue),
+          ]);
+      if (!content || backgrounds.some((b) => b === null)) {
         return {
           ...pair,
           theme,
@@ -527,9 +575,21 @@ export function auditTheme(tokens, theme) {
           status: "unresolvable",
         };
       }
-      const flatBackground = composite(background, backdrops[pair.backdrop]);
-      const flatContent = composite(content, flatBackground);
-      const ratio = contrastRatio(flatContent, flatBackground);
+      // On a gradient, the least contrasting stop counts.
+      const [{ ratio, flatContent, flatBackground }] = backgrounds
+        .map((background) => {
+          const flatBackground = composite(
+            /** @type {Rgba} */ (background),
+            backdrops[pair.backdrop],
+          );
+          const flatContent = composite(content, flatBackground);
+          return {
+            ratio: contrastRatio(flatContent, flatBackground),
+            flatContent,
+            flatBackground,
+          };
+        })
+        .sort((a, b) => a.ratio - b.ratio);
       /** @type {Status} */
       const status = pair.exempt
         ? "exempt"

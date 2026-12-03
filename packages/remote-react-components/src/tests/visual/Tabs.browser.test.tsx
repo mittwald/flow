@@ -28,6 +28,17 @@ test.each(testEnvironments)(
             Content
           </Tab>
         </Tabs>
+        {/* The selected tab keeps the disabled color */}
+        <Tabs isDisabled>
+          <Tab id="1">
+            <TabTitle>Tab 1</TabTitle>
+            Content
+          </Tab>
+          <Tab id="2">
+            <TabTitle>Tab 2</TabTitle>
+            Content
+          </Tab>
+        </Tabs>
         <Tabs>
           <Tab>
             <TabTitle>The Rebel Alliance versus the Empire</TabTitle>

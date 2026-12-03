@@ -29,7 +29,8 @@
 #   elevation  100 raised (card, modal), 200 ground (page, field, track),
 #              300 inset; also what has to match a surface (switch knob,
 #              slider handle, selected tab, knock-out rings)
-#   content    100 secondary (icon, placeholder), 200 label, 300 text;
+#   content    100 secondary (icon, placeholder), 200 body text and label,
+#              300 highlight (heading, emphasis, the brand's #1D1E1F);
 #              inverse is content on strong surfaces
 #   border     100 groups (card, overlay), 200 separates (separator, chart
 #              grid), 300 outlines controls: as light as 3:1 on neutral
@@ -285,82 +286,77 @@ content:
     200:
       value: "{color.mittwald-neutral.1400}"
     300:
-      value: "{color.mittwald-neutral.1800}"
+      value: "{color.mittwald-neutral.1700}"
     inverse:
       value: "{color.mittwald-neutral.100}"
-
-skeleton:
-  color:
-    shimmer:
-      value: "{color.white-alpha.300}"
 
 dark:
   color:
     quiet:
       100:
-        value: "{color.black-alpha.100}"
-      200:
         value: "{color.black-alpha.200}"
-      300:
+      200:
         value: "{color.black-alpha.300}"
+      300:
+        value: "{color.black-alpha.400}"
     strong:
       100:
-        value: "{color.black-alpha.1000}"
+        value: "{color.black-alpha.1400}"
       200:
-        value: "{color.black-alpha.900}"
+        value: "{color.black-alpha.1200}"
       300:
-        value: "{color.black-alpha.700}"
+        value: "{color.black-alpha.1000}"
 
 light:
   color:
     quiet:
       100:
-        value: "{color.white-alpha.100}"
-      200:
-        value: "{color.white-alpha.200}"
-      300:
         value: "{color.white-alpha.300}"
+      200:
+        value: "{color.white-alpha.400}"
+      300:
+        value: "{color.white-alpha.500}"
     strong:
       100:
-        value: "{color.white-alpha.1000}"
+        value: "{color.white-alpha.1400}"
       200:
-        value: "{color.white-alpha.900}"
+        value: "{color.white-alpha.1200}"
       300:
-        value: "{color.white-alpha.700}"
+        value: "{color.white-alpha.1000}"
 
 dark-static:
   color:
     quiet:
       100:
-        value: "{color.black-alpha.100}"
-      200:
         value: "{color.black-alpha.200}"
-      300:
+      200:
         value: "{color.black-alpha.300}"
+      300:
+        value: "{color.black-alpha.400}"
     strong:
       100:
-        value: "{color.black-alpha.1000}"
+        value: "{color.black-alpha.1400}"
       200:
-        value: "{color.black-alpha.900}"
+        value: "{color.black-alpha.1200}"
       300:
-        value: "{color.black-alpha.700}"
+        value: "{color.black-alpha.1000}"
 
 light-static:
   color:
     quiet:
       100:
-        value: "{color.white-alpha.100}"
-      200:
-        value: "{color.white-alpha.200}"
-      300:
         value: "{color.white-alpha.300}"
+      200:
+        value: "{color.white-alpha.400}"
+      300:
+        value: "{color.white-alpha.500}"
     strong:
       100:
-        value: "{color.white-alpha.1000}"
+        value: "{color.white-alpha.1400}"
       200:
-        value: "{color.white-alpha.900}"
+        value: "{color.white-alpha.1200}"
       300:
-        value: "{color.white-alpha.700}"
+        value: "{color.white-alpha.1000}"
 
 # Literal values: Flow owns these colors outright (ADR 0008).
 transparent:

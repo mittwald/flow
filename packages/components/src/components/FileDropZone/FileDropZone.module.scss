@@ -24,6 +24,12 @@
     align-items: center;
   }
 
+  /* The icon carries this class instead of the IllustratedMessage's, so it
+     takes the message color here, the same as the heading. */
+  .icon {
+    color: var(--illustrated-message--dark-content-color);
+  }
+
   &.disabled {
     background-color: var(--file-drop-zone--background-color--disabled);
     border-color: var(--file-drop-zone--border-color--disabled);
@@ -32,6 +38,9 @@
     .heading,
     .text {
       color: var(--file-drop-zone--content-color--disabled);
+
+      /* Emphasis in a disabled drop zone stays disabled */
+      --emphasis-color: currentcolor;
     }
   }
 

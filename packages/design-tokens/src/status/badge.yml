@@ -7,8 +7,9 @@ badge:
     value: "{single-line-height}"
   corner-radius:
     value: "{corner-radius.xl}"
+  # 3px: keeps a badge (22px) lower than an xs heading line (24px)
   padding-y:
-    value: "{size-rem.xs}"
+    value: 0.1875rem
   padding-x:
     value: "{size-rem.s}"
   spacing:
@@ -27,7 +28,7 @@ badge:
   neutral-scope-background-color:
     value: "{neutral.color.strong.100}"
   neutral-scope-content-color:
-    value: "{text.color.light}"
+    value: "{light-plain-content-color}"
 
   # Blue
   blue-background-color:
@@ -42,7 +43,7 @@ badge:
   blue-scope-background-color:
     value: "{decorative-blue.color.strong.100}"
   blue-scope-content-color:
-    value: "{text.color.light}"
+    value: "{light-plain-content-color}"
 
   # Navy
   navy-background-color:
@@ -57,7 +58,7 @@ badge:
   navy-scope-background-color:
     value: "{decorative-navy.color.strong.100}"
   navy-scope-content-color:
-    value: "{text.color.light}"
+    value: "{light-plain-content-color}"
 
   # Lilac
   lilac-background-color:
@@ -72,7 +73,7 @@ badge:
   lilac-scope-background-color:
     value: "{decorative-lilac.color.strong.100}"
   lilac-scope-content-color:
-    value: "{text.color.light}"
+    value: "{light-plain-content-color}"
 
   # Sage
   sage-background-color:
@@ -87,7 +88,7 @@ badge:
   sage-scope-background-color:
     value: "{decorative-sage.color.strong.100}"
   sage-scope-content-color:
-    value: "{text.color.light}"
+    value: "{light-plain-content-color}"
 
   # Salmon
   salmon-background-color:
@@ -102,7 +103,7 @@ badge:
   salmon-scope-background-color:
     value: "{decorative-salmon.color.strong.100}"
   salmon-scope-content-color:
-    value: "{text.color.light}"
+    value: "{light-plain-content-color}"
 
   # Danger
   danger-background-color:
@@ -117,7 +118,7 @@ badge:
   danger-scope-background-color:
     value: "{danger.color.strong.100}"
   danger-scope-content-color:
-    value: "{text.color.light}"
+    value: "{light-plain-content-color}"
 
   # Success
   success-background-color:
@@ -132,7 +133,7 @@ badge:
   success-scope-background-color:
     value: "{success.color.strong.100}"
   success-scope-content-color:
-    value: "{text.color.light}"
+    value: "{light-plain-content-color}"
 
   # Warning
   warning-background-color:
@@ -147,7 +148,7 @@ badge:
   warning-scope-background-color:
     value: "{warning.color.strong.200}"
   warning-scope-content-color:
-    value: "{text.color.light}"
+    value: "{light-plain-content-color}"
 
   # Dark
   dark-background-color:
@@ -162,7 +163,7 @@ badge:
   dark-scope-background-color:
     value: "{dark.color.strong.100}"
   dark-scope-content-color:
-    value: "{text.color.light}"
+    value: "{light-plain-content-color}"
 
   # Light
   light-background-color:
@@ -177,7 +178,7 @@ badge:
   light-scope-background-color:
     value: "{light.color.strong.100}"
   light-scope-content-color:
-    value: "{text.color.dark}"
+    value: "{dark-plain-content-color}"
 
   # Dark Static
   dark-static-background-color:
@@ -192,7 +193,7 @@ badge:
   dark-static-scope-background-color:
     value: "{dark-static.color.strong.100}"
   dark-static-scope-content-color:
-    value: "{text.color.light-static}"
+    value: "{light-static-plain-content-color}"
 
   # Light Static
   light-static-background-color:
@@ -207,7 +208,7 @@ badge:
   light-static-scope-background-color:
     value: "{light-static.color.strong.100}"
   light-static-scope-content-color:
-    value: "{text.color.dark-static}"
+    value: "{dark-static-plain-content-color}"
 
   # Disabled
   disabled-background-color:

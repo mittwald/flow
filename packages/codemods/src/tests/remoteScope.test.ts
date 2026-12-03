@@ -84,6 +84,7 @@ const targets: Record<string, string[]> = {
   ],
   "use-design-tokens-build-metadata-removed": ["useDesignTokens"],
   "color-tokens-brand-theme-neutral": ["useDesignTokens"],
+  "blur-token-levels": ["useDesignTokens"],
   "tabs-navigation-usage-to-tab-navigation": ["Tabs", "TabNavigation"],
   "imports-to-package-root": [],
   "renamed-css-export": [],

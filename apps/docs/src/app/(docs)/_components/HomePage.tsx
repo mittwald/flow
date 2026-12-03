@@ -74,8 +74,11 @@ export const HomePage: FC = () => {
       >
         <Flex direction="column" align="center" gap="xl">
           <Flex direction="column" align="center" gap="l">
-            <FlowLogo aria-hidden className={styles.logo} />
-            <Heading level={1}>mStudio Design System</Heading>
+            <Heading level={1} className={styles.visuallyHidden}>
+              Flow
+            </Heading>
+            <FlowLogo className={styles.logo} />
+            <Text className={styles.tagline}>mStudio Design System</Text>
           </Flex>
           <div className={styles.bandContent}>
             <LayoutCard>

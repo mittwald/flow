@@ -14,6 +14,9 @@ breadcrumb:
       value: "{content.color.300}"
     pressed:
       value: "{content.color.200}"
+    # The current page is bold, so it takes the highlight (#3739)
+    current:
+      value: "{text.highlight-color.default}"
 
   # Dark
   color-dark:
@@ -23,6 +26,8 @@ breadcrumb:
       value: "{link.color-dark.hover}"
     pressed:
       value: "{link.color-dark.pressed}"
+    current:
+      value: "{text.highlight-color.dark}"
 
   # Light
   color-light:
@@ -32,6 +37,8 @@ breadcrumb:
       value: "{link.color-light.hover}"
     pressed:
       value: "{link.color-light.pressed}"
+    current:
+      value: "{text.highlight-color.light}"
 
   # Dark Static
   color-dark-static:
@@ -41,6 +48,8 @@ breadcrumb:
       value: "{link.color-dark-static.hover}"
     pressed:
       value: "{link.color-dark-static.pressed}"
+    current:
+      value: "{text.highlight-color.dark-static}"
 
   # Light Static
   color-light-static:
@@ -50,3 +59,5 @@ breadcrumb:
       value: "{link.color-light-static.hover}"
     pressed:
       value: "{link.color-light-static.pressed}"
+    current:
+      value: "{text.highlight-color.light-static}"
