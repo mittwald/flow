@@ -3,15 +3,11 @@ component: Color
 description:
   Mit der Color-Component lassen sich Texte, Headings oder Icons gezielt
   einfärben.
+deprecationNotice:
+  Color wird in einer zukünftigen Major-Version entfernt. Hebe Texte mit
+  `<strong>` hervor und färbe Icons über die `color`-Property des
+  [Icons](/components/content/icon) ein.
 ---
-
-<Alert>
-  <Heading>Nutze die Color-Component mit Bedacht</Heading>
-  <Content>
-    Die Color-Component hebt den umschlossenen Bereich deutlich vom übrigen
-    Designsystem ab und sollte daher nur in Ausnahmefällen eingesetzt werden.
-  </Content>
-</Alert>
 
 <LiveCodeEditor />
 
@@ -19,71 +15,35 @@ description:
 
 # Best Practices
 
-- Setze die Color-Component sparsam und nur in Ausnahmefällen ein.
-- Sorge für ausreichenden Kontrast der eingefärbten Schrift zum Hintergrund.
-- Hebe nur kurze Abschnitte von ein bis drei Wörtern hervor. So betonst du die
-  Aussage in [Texten](/components/content/text) oder
-  [Headings](/components/content/heading) gezielt.
+Für jeden Einsatz der Color-Component gibt es in Flow inzwischen einen anderen
+Weg:
+
+- Hebe Wörter in [Texten](/components/content/text) mit `<strong>` hervor.
+- Färbe [Icons](/components/content/icon) über ihre `color`-Property ein.
+- Lass [Headings](/components/content/heading) einfarbig.
+- Migriere von Hand. Es gibt keinen Codemod: was eine Color-Component ersetzt,
+  hängt davon ab, was sie umschließt. Die Diffs stehen in der
+  [MIGRATION.md](https://github.com/mittwald/flow/blob/main/packages/components/MIGRATION.md).
+- Color gibt zur Laufzeit eine Deprecation-Warnung aus und wird in einer
+  zukünftigen Major-Version entfernt. Bis dahin bleibt der alte Pfad abgesichert
+  (siehe [Versionierung & Stabilität](/get-started/versioning)).
 
 ---
 
-# Color
+# Text hervorheben: strong
 
-Je nach Anwendungsfall stehen Colors aus den Bereichen **Decorative**,
-**Status** oder **Custom** zur Verfügung. Je nach Hintergrund muss auf ein
-ausreichendes Kontrastverhältnis geachtet werden. Außerdem sollten Farben nicht
-allein eine Bedeutung übertragen.
+Flow hebt Text nicht mehr farbig hervor, sondern nur noch mit `<strong>`.
 
-## Decorative Colors
-
-[Decorative Colors](/foundations/design/colors#decorative-color) eignen sich, um
-einzelne Passagen in [Texten](/components/content/text) oder
-[Headings](/components/content/heading) hervorzuheben. Das ist vor allem bei
-werblichen Hinweisen hilfreich.
-
-<LiveCodeEditor example="color" editorCollapsed row />
-
-## Status Colors
-
-Status Colors unterstützen die visuelle Einordnung eines Zustands. Ein häufiger
-Einsatzort ist die Darstellung negativer Beträge.
-
-<LiveCodeEditor example="status" editorCollapsed row />
-
-## Custom Colors
-
-Für beliebige Colors unterstützt die `color`-Property die Angabe eines
-HEX-Werts.
-
-<LiveCodeEditor example="custom" editorCollapsed />
+<LiveCodeEditor example="strong" editorCollapsed />
 
 ---
 
-# Kombiniere mit ...
+# Icons einfärben: Icon
 
-## Text
+Icons nehmen die `color`-Property selbst entgegen. Die Color-Component um das
+Icon entfällt.
 
-Teile eines [Textes](/components/content/text) lassen sich mithilfe der
-Color-Component einfärben.
-
-<LiveCodeEditor editorCollapsed />
-
-## Heading
-
-Mit der Color-Component lassen sich in [Headings](/components/content/heading)
-gezielt wichtige Wörter farblich hervorheben.
-
-<LiveCodeEditor example="heading" editorCollapsed />
-
-## AccentBox
-
-Ein häufiges Einsatzgebiet der Color-Component ist die Hervorhebung von
-[Headings](/components/content/heading) in
-[AccentBoxen](/components/structure/accent-box) mit Werbeinhalten. Dabei ist
-besonders wichtig, dass die eingefärbte Schrift einen ausreichenden Kontrast zum
-Hintergrund aufweist.
-
-<LiveCodeEditor example="accent-box" editorCollapsed />
+<LiveCodeEditor example="icon" editorCollapsed />
 
 ---
 
