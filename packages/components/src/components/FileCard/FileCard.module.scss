@@ -42,6 +42,10 @@
       text-overflow: ellipsis;
     }
 
+    .title {
+      color: var(--file-card--title-color);
+    }
+
     .subTitle {
       font-size: var(--file-card--sub-title-font-size);
     }

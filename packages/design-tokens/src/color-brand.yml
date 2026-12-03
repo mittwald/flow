@@ -11,7 +11,9 @@
 # steps: 4 %, 8–88 % in steps of 8, 96 % and 100 %.
 # Gradients: one light and one dark value per brand gradient, named after
 # the decorative colors. Diagonal from the bottom left to the top right;
-# dark text keeps AA against every stop. The grain is not part of the
+# body text of the `dark` content variant (72 % alpha) keeps AA against
+# every stop. lilac-dark and salmon-dark sit darker than the handover for
+# that (OKLCH lightness −0.08 and −0.11, salmon keeps its first stop). The grain is not part of the
 # value: components lay `texture.grain` over every gradient.
 color:
   mittwald-neutral:
@@ -497,13 +499,13 @@ color:
         #d2b9fb 75%, #ddcbfa 100%)"
     lilac-dark:
       value:
-        "linear-gradient(to top right, #553a57 0%, #4f3f73 30%, #604f90 65%,
-        #7c61b1 100%)"
+        "linear-gradient(to top right, #3e2440 0%, #39295a 30%, #493876 65%,
+        #644996 100%)"
     salmon-light:
       value:
         "linear-gradient(to top right, #e7a48b 0%, #e8b5a3 35%, #e3b8b5 50%,
         #dbbccf 75%, #d4c0e8 100%)"
     salmon-dark:
       value:
-        "linear-gradient(to top right, #392d2a 0%, #6f5249 35%, #8a655f 50%,
-        #8d6c84 75%, #806a9c 100%)"
+        "linear-gradient(to top right, #392d2a 0%, #51362d 35%, #6a4742 50%,
+        #6d4e65 75%, #614c7c 100%)"

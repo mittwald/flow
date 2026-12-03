@@ -34,7 +34,9 @@ test.each(testEnvironments)(
               </TableCell>
             </TableRow>
             <TableRow>
-              <TableCell>TableCell</TableCell>
+              <TableCell>
+                <strong>TableCell</strong>
+              </TableCell>
               <TableCell horizontalAlign="center">
                 <IconClose color="danger" />
               </TableCell>

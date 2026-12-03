@@ -11,6 +11,7 @@ import {
   findPairs,
   findSurfaceChecks,
   parseColor,
+  parseGradientStops,
 } from "./contrast-audit-lib.js";
 
 const ratio = (/** @type {string} */ a, /** @type {string} */ b) =>
@@ -37,6 +38,21 @@ test("parseColor reads the formats the token build emits", () => {
   });
   assert.equal(parseColor("transparent")?.a, 0);
   assert.equal(parseColor("linear-gradient(90deg, #fff, #000)"), null);
+});
+
+test("parseGradientStops reads the stops of a linear gradient", () => {
+  assert.deepEqual(
+    parseGradientStops(
+      "linear-gradient(to top right, #000000 0%, #808080 50%,\n  #FFFFFF 100%)",
+    )?.map((stop) => stop.r),
+    [0, 128, 255],
+  );
+  assert.equal(parseGradientStops("#FFFFFF"), null);
+  assert.equal(parseGradientStops("linear-gradient(90deg, #fff)"), null);
+  assert.equal(
+    parseGradientStops("linear-gradient(90deg, var(--a), #fff)"),
+    null,
+  );
 });
 
 test("contrastRatio matches the WCAG reference values", () => {
@@ -72,6 +88,10 @@ test("backgroundNameFor swaps the content part of the last segment", () => {
   assert.equal(
     backgroundNameFor("decorative.teal-content-accent-color"),
     "decorative.teal-background-color",
+  );
+  assert.equal(
+    backgroundNameFor("neutral-soft-content-highlight-color"),
+    "neutral-soft-background-color",
   );
   assert.equal(backgroundNameFor("tooltip.color"), "tooltip.background-color");
   assert.equal(
@@ -226,6 +246,44 @@ test("auditTheme rates a surface check, a backdrop-only one included", () => {
   assert.equal(light?.background, "(black)");
   assert.equal(light?.colors?.background, "#000000");
   assert.equal(light?.colors?.content, "#808080");
+});
+
+test("findSurfaceChecks rates AccentBox content on its colored backgrounds", () => {
+  const checks = findSurfaceChecks([
+    "elevation.color.100",
+    "accent-box.background-color-blue",
+    "accent-box.background-color-gradient-navy",
+    "text.color.dark",
+  ]);
+  assert.deepEqual(
+    checks
+      .filter((c) => c.content === "text.color.dark")
+      .map((c) => c.background),
+    [
+      "(surface)",
+      "accent-box.background-color-blue",
+      "accent-box.background-color-gradient-navy",
+    ],
+  );
+});
+
+test("auditTheme rates content on a gradient by its least contrasting stop", () => {
+  const tokens = new Map([
+    ["elevation.color.100", "#FFFFFF"],
+    ["content.color.300", "#000000"],
+    [
+      "accent-box.background-color-gradient-navy",
+      "linear-gradient(to top right, #FFFFFF 0%, #606060 100%)",
+    ],
+    ["text.color.dark", "#000000"],
+  ]);
+  const onGradient = auditTheme(tokens, "light").find(
+    (r) =>
+      r.content === "text.color.dark" &&
+      r.background === "accent-box.background-color-gradient-navy",
+  );
+  assert.equal(onGradient?.colors?.background, "#606060");
+  assert.equal(onGradient?.status, "large-only");
 });
 
 test("checkAllowlist reports unlisted, worse and stale entries", () => {

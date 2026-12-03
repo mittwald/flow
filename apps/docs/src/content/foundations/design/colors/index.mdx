@@ -31,6 +31,11 @@ beiden Themes der ruhigste.
   ihr Hover und Pressed. `strong.100` ist auch die Farbe von Text und Links in
   der Variante Plain, `strong.200` die Farbe von Text auf Soft und Outline.
 
+Neutral hat für Plain, Soft und Outline zusätzlich ein Highlight
+(`neutral-*-content-highlight-color`). Es zeigt auf `content.color.300` und
+färbt den ausgewählten oder aktuellen Eintrag, zum Beispiel einen Tab, ein
+MenuItem oder ein Segment.
+
 ---
 
 # Neutral Color
@@ -59,8 +64,9 @@ ist `100` auch in Dark heller als `200`.
 Content Colors sind für Text und Icons auf neutralen Flächen.
 
 - `100` für unterstützende Inhalte mit geringer Betonung
-- `200` für Labels
-- `300` für Text
+- `200` für Fließtext und Labels
+- `300` für Highlight: Headings und Hervorhebungen, siehe
+  [Typography](/foundations/design/typography#textfarbe)
 - `inverse` für Inhalte auf Strong-Flächen
 
 <DesignTokenTable path="content.color" />
@@ -186,7 +192,8 @@ Zu jeder Decorative Color außer Blue gibt es einen Farbverlauf der Marke
 mittwald. Die [AccentBox](/components/structure/accent-box) nutzt ihn mit
 `backgroundColor="gradient-navy"`, `"gradient-sage"`, `"gradient-lilac"` und
 `"gradient-salmon"`. Die Komponenten legen eine Körnung über jeden Verlauf; sie
-ist nicht Teil des Tokens.
+ist nicht Teil des Tokens. Text in der Dark Color erfüllt auf jedem Punkt des
+Verlaufs WCAG 2.2 AA.
 
 <DesignTokenTable path="gradient-navy.color, gradient-sage.color, gradient-lilac.color, gradient-salmon.color" />
 
@@ -199,7 +206,8 @@ oder Bildern entwickelt. Sie basieren auf transparentem Weiß und Schwarz und
 haben wie die farbigen Gruppen je drei Quiet- und drei Strong-Töne. Da die
 Farben auf Transparenzen basieren, prüfe den Kontrast zur jeweiligen
 Hintergrundfarbe selbst. Aus diesem Grund stehen sie nur in ausgewählten
-Komponenten zur Verfügung.
+Komponenten zur Verfügung. Text nutzt `strong.300`, Headings und Hervorhebungen
+nutzen `strong.100`.
 
 Die Verwendung orientiert sich am HSL-Farbmodell. HSL steht für Hue, Saturation
 und Lightness. Für die Auswahl von Light oder Dark ist ausschließlich der
