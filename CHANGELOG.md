@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.9.0-next.0](https://github.com/mittwald/flow/compare/1.8.0-next.8...1.9.0-next.0) (2026-12-03)
+
+### Documentation
+
+* **releases:** add the 1.8.0 release-note figures ([36e1a2f](https://github.com/mittwald/flow/commit/36e1a2f172502c1930e20a1bffc7794ba76d460d))
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.8.0 ([3d4e427](https://github.com/mittwald/flow/commit/3d4e427193ed89c8332419178bf50c2dc8063c73))
+* **sync:** take the stable changelogs from main ([df0d3cd](https://github.com/mittwald/flow/commit/df0d3cd152418cc40db9e3b3f3cb8a2fc45a8401))
+
 ## [1.8.0](https://github.com/mittwald/flow/compare/1.8.0-next.8...1.8.0) (2026-12-03)
 
 ### Documentation
