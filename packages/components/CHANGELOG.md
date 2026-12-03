@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.0-next.8](https://github.com/mittwald/flow/compare/1.8.0-next.7...1.8.0-next.8) (2026-12-03)
+
+### Features
+
+* **design-tokens:** emphasize headings by contrast instead of color ([d36917a](https://github.com/mittwald/flow/commit/d36917abd99a27767eb76e6034ad8fb127c1fd45)), closes [#1D1E1F](https://github.com/mittwald/flow/issues/1D1E1F) [#3739](https://github.com/mittwald/flow/issues/3739)
+
 ## [1.8.0-next.7](https://github.com/mittwald/flow/compare/1.8.0-next.6...1.8.0-next.7) (2026-12-02)
 
 ### Features
