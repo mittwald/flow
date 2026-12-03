@@ -9,6 +9,9 @@
 
   &.disabled {
     color: var(--label--color--disabled);
+
+    /* Emphasis in a disabled label stays disabled */
+    --emphasis-color: currentcolor;
   }
 
   & .optional {

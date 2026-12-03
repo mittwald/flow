@@ -13,6 +13,7 @@
     /* react-aria's Heading — CalendarHeader passes no className, so its
        default class is the handle. */
     :global(.react-aria-Heading) {
+      color: var(--calendar--heading-color);
       font-size: var(--calendar--heading-font-size);
     }
   }

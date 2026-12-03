@@ -2,6 +2,8 @@ declare const classNames: {
   readonly pre: "pre";
   readonly text: "text";
   readonly ul: "ul";
+  readonly ol: "ol";
+  readonly list: "list";
   readonly separator: "separator";
   readonly anchorLinkHeading: "anchorLinkHeading";
   readonly anchorButton: "anchorButton";
