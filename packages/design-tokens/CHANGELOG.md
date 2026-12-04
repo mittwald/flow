@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.0](https://github.com/mittwald/flow/compare/1.8.0-next.8...1.8.0) (2026-12-03)
+
+### Miscellaneous Chores
+
+* **sync:** take the stable changelogs from main ([df0d3cd](https://github.com/mittwald/flow/commit/df0d3cd152418cc40db9e3b3f3cb8a2fc45a8401))
+
+## [1.7.4](https://github.com/mittwald/flow/compare/1.7.3...1.7.4) (2026-11-26)
+
+### Bug Fixes
+
+* **Badge:** reduce the height to 22px ([#3736](https://github.com/mittwald/flow/issues/3736)) ([8d02056](https://github.com/mittwald/flow/commit/8d02056fa6adcdf3afd8acbad0e067a542d33413))
+
 ## [1.7.3](https://github.com/mittwald/flow/compare/1.7.2...1.7.3) (2026-11-25)
 
 **Note:** Version bump only for package @mittwald/flow-design-tokens

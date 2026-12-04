@@ -7,6 +7,16 @@ import type { MigrationEntry } from "./catalog/types.js";
 /** Every migration, newest first. Bodies live in `src/migrations`. */
 export const migrations: Omit<MigrationEntry, "body">[] = [
   {
+    id: "blur-token-levels",
+    since: "1.8.0",
+    title: "Blur token: two levels replace the single `--blur`",
+    kind: "migration",
+    action: "manual",
+    remotePackage: false,
+    apply:
+      "Search your own CSS, SCSS and TS for `var(--blur)`. Replace it with `var(--blur--subtle)` (4px) behind a full-page backdrop such as an overlay, or with `var(--blur--intense)` (32px) behind a small surface such as a header navigation. JavaScript reading `blur` from the token JSON reads `blur.subtle` or `blur.intense`. `--blur` is removed without a fallback.",
+  },
+  {
     id: "categorical-colors-own-palette",
     since: "1.7.0",
     title: "Charts: categorical colors follow Flow's own palette",

@@ -7,6 +7,16 @@
     var(--labeled-value--value-to-action-spacing);
   grid-template-rows: auto 1fr;
 
+  /* The value is the highlight. The label keeps its own color, and a Text
+     in the value that takes an alpha color (AccentBox) gets the highlight of
+     that color instead of body text. */
+  color: var(--labeled-value--value-color--default);
+
+  --text--color--dark: var(--labeled-value--value-color--dark);
+  --text--color--light: var(--labeled-value--value-color--light);
+  --text--color--dark-static: var(--labeled-value--value-color--dark-static);
+  --text--color--light-static: var(--labeled-value--value-color--light-static);
+
   &:has(.button:not(:nth-child(2))) {
     grid-template-areas:
       "label label "

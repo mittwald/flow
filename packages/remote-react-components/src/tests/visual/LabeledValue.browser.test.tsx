@@ -73,3 +73,36 @@ test.each(testEnvironments)(
     await testScreenshot("LabeledValue");
   },
 );
+
+test.each(testEnvironments)(
+  "LabeledValue on colored backgrounds (%s)",
+  async ({
+    testScreenshot,
+    render,
+    components: { Flex, AccentBox, Label, LabeledValue, Content, Text },
+  }) => {
+    await render(
+      <Flex direction="column" gap="m">
+        {(["neutral", "salmon", "gradient-lilac"] as const).map((color) => (
+          <AccentBox key={color} backgroundColor={color}>
+            <Flex gap="l">
+              <LabeledValue>
+                <Label>Label</Label>
+                <Content>Content</Content>
+              </LabeledValue>
+              <LabeledValue>
+                <Label>Label</Label>
+                <Text>Text</Text>
+              </LabeledValue>
+              <Text>
+                Body text with <strong>emphasis</strong>
+              </Text>
+            </Flex>
+          </AccentBox>
+        ))}
+      </Flex>,
+    );
+
+    await testScreenshot("LabeledValue on colored backgrounds");
+  },
+);
