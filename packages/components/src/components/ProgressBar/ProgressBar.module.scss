@@ -1,7 +1,10 @@
+@use "@/styles/mixins/contentColor";
 @use "@/styles/mixins/highlight";
 @use "@/styles/mixins/skeleton";
 
 .progressBar {
+  @include contentColor.contentColor(".value");
+
   display: grid;
   grid-template-areas:
     "label value"

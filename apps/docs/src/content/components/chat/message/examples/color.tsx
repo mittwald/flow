@@ -4,9 +4,9 @@ import {
   Text,
 } from "@mittwald/flow-react-components";
 
-<Message color="#ffeedd">
+<Message backgroundColor="#ffeedd" color="dark-static">
   <Content>
-    <Text color="dark-static">
+    <Text>
       Lorem ipsum dolor sit amet, consetetur sadipscing
       elitr, sed diam nonumy eirmod tempor invidunt ut
       labore et dolore magna aliquyam erat, sed diam

@@ -4,12 +4,19 @@ import {
   type FlowComponentProps,
   type FlowComponentProvisionType,
 } from "@/lib/componentFactory/flowComponent";
-import type { ComponentType, PropsWithChildren, ReactElement } from "react";
+import type {
+  ComponentType,
+  PropsWithChildren,
+  ReactElement,
+  ReactNode,
+} from "react";
 import { render } from "vitest-browser-react";
 import type { FlowComponentName } from "@/components/propTypes";
 import { propsContextSupportingComponents } from "@/components/propTypes";
 import { PropsContextProvider } from "@/lib/propsContext/components/PropsContextProvider";
 import { usePropsContext } from "@/lib/propsContext/propsContext";
+import { Text } from "@/components/Text";
+import textStyles from "@/components/Text/Text.module.scss";
 
 const getComponentName = (name: string): FlowComponentName => {
   propsContextSupportingComponents.push(name as FlowComponentName);
@@ -211,6 +218,42 @@ describe("propsContext", () => {
 
     expect(actual.container.innerHTML).toBe(expected.container.innerHTML);
   });
+
+  test.each([
+    { inheritContentColor: true, hasContentColor: true },
+    { inheritContentColor: false, hasContentColor: false },
+  ])(
+    "a UI component keeps only the content color with inheritContentColor: $inheritContentColor",
+    async ({ inheritContentColor, hasContentColor }) => {
+      const Surface = flowComponent(
+        getComponentName(`ContentColorSurface${inheritContentColor}`),
+        (p) => {
+          const props = p as TestComponentProps;
+          return <div>{props.children as ReactNode}</div>;
+        },
+        { inheritContentColor },
+      ) as TestComponent;
+
+      const { container } = await render(
+        <PropsContextProvider
+          props={{ Text: { color: "light-static", className: "outer" } }}
+        >
+          <Surface>
+            <Text>Text</Text>
+          </Surface>
+        </PropsContextProvider>,
+      );
+
+      const text = container.querySelector(`.${textStyles.text}`);
+      if (!text) {
+        throw new Error("Text not rendered");
+      }
+      expect(text.classList.contains(textStyles["light-static"])).toBe(
+        hasContentColor,
+      );
+      expect(text.classList.contains("outer")).toBe(false);
+    },
+  );
 
   test("child component context can be used to set props", async () => {
     const actual = await render(

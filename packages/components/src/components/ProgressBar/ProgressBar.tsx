@@ -12,7 +12,7 @@ import {
   flowComponent,
   type FlowComponentProps,
 } from "@/lib/componentFactory/flowComponent";
-import type { Status } from "@/lib/types/props";
+import { type AlphaColor, isAlphaColor, type Status } from "@/lib/types/props";
 import { useSkeletonMode } from "@/components/SkeletonMode/skeletonModeContext";
 
 export interface ProgressBarProps
@@ -41,78 +41,86 @@ export interface ProgressBarProps
   }[];
   /** Whether the legend component is shown when segments are used. @default true */
   showLegend?: boolean;
+  /** The color of the label, the value and the legend. @default "default" */
+  color?: "default" | AlphaColor;
 }
 
 /** @flr-generate all */
-export const ProgressBar = flowComponent("ProgressBar", (props) => {
-  const {
-    children,
-    className,
-    status = "info",
-    showMaxValue,
-    size = "m",
-    segments,
-    value,
-    formatOptions,
-    showLegend = true,
-    maxValue,
-    valueLabel,
-    ...rest
-  } = props;
+export const ProgressBar = flowComponent(
+  "ProgressBar",
+  (props) => {
+    const {
+      children,
+      className,
+      status = "info",
+      showMaxValue,
+      size = "m",
+      segments,
+      value,
+      formatOptions,
+      showLegend = true,
+      maxValue,
+      valueLabel,
+      color = "default",
+      ...rest
+    } = props;
 
-  const isSkeleton = useSkeletonMode();
+    const isSkeleton = useSkeletonMode();
 
-  const rootClassName = clsx(
-    styles.progressBar,
-    styles[`size-${size}`],
-    styles[status],
-    isSkeleton && styles.skeleton,
-    className,
-  );
+    const rootClassName = clsx(
+      styles.progressBar,
+      styles[`size-${size}`],
+      styles[status],
+      isSkeleton && styles.skeleton,
+      isAlphaColor(color) && styles[color],
+      className,
+    );
 
-  const propsContext: PropsContext = {
-    Label: {
-      className: styles.label,
-      unstyled: true,
-    },
-  };
+    const propsContext: PropsContext = {
+      Label: {
+        className: styles.label,
+        unstyled: true,
+      },
+    };
 
-  const segmentsTotalValue = segments
-    ? segments.map((s) => s.value).reduce((a, b) => a + b, 0)
-    : undefined;
+    const segmentsTotalValue = segments
+      ? segments.map((s) => s.value).reduce((a, b) => a + b, 0)
+      : undefined;
 
-  return (
-    <Aria.ProgressBar
-      className={rootClassName}
-      value={segmentsTotalValue ?? value}
-      formatOptions={formatOptions}
-      maxValue={maxValue}
-      {...rest}
-      inert={isSkeleton || undefined}
-    >
-      {({ percentage }) => (
-        <PropsContextProvider props={propsContext}>
-          {children}
+    return (
+      <Aria.ProgressBar
+        className={rootClassName}
+        value={segmentsTotalValue ?? value}
+        formatOptions={formatOptions}
+        maxValue={maxValue}
+        {...rest}
+        inert={isSkeleton || undefined}
+      >
+        {({ percentage }) => (
+          <PropsContextProvider props={propsContext}>
+            {children}
 
-          <ProgressBarValue
-            showMaxValue={showMaxValue}
-            maxValue={maxValue}
-            formatOptions={formatOptions}
-            value={segmentsTotalValue ?? value}
-            valueLabel={valueLabel}
-          />
+            <ProgressBarValue
+              showMaxValue={showMaxValue}
+              maxValue={maxValue}
+              formatOptions={formatOptions}
+              value={segmentsTotalValue ?? value}
+              valueLabel={valueLabel}
+            />
 
-          <ProgressBarBar percentage={percentage} segments={segments} />
+            <ProgressBarBar percentage={percentage} segments={segments} />
 
-          <ProgressBarLegend
-            showLegend={showLegend}
-            segments={segments}
-            formatOptions={formatOptions}
-          />
-        </PropsContextProvider>
-      )}
-    </Aria.ProgressBar>
-  );
-});
+            <ProgressBarLegend
+              showLegend={showLegend}
+              segments={segments}
+              formatOptions={formatOptions}
+            />
+          </PropsContextProvider>
+        )}
+      </Aria.ProgressBar>
+    );
+  },
+  { inheritContentColor: true },
+);
 
 export default ProgressBar;

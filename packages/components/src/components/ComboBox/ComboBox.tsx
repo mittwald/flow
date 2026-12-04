@@ -30,99 +30,103 @@ export interface ComboBoxProps
 }
 
 /** @flr-generate all */
-export const ComboBox = flowComponent("ComboBox", (props) => {
-  const {
-    children,
-    className,
-    menuTrigger = "focus",
-    onChange,
-    onOpenChange,
-    onSelectionChange,
-    placeholder,
-    ref,
-    renderEmptyState,
-    ...rest
-  } = props;
+export const ComboBox = flowComponent(
+  "ComboBox",
+  (props) => {
+    const {
+      children,
+      className,
+      menuTrigger = "focus",
+      onChange,
+      onOpenChange,
+      onSelectionChange,
+      placeholder,
+      ref,
+      renderEmptyState,
+      ...rest
+    } = props;
 
-  const {
-    FieldErrorView,
-    FieldErrorCaptureContext,
-    wrapperProps,
-    controlProps,
-    fieldPropsContext,
-    skeletonProps,
-  } = useFieldComponent(props, "ComboBox");
+    const {
+      FieldErrorView,
+      FieldErrorCaptureContext,
+      wrapperProps,
+      controlProps,
+      fieldPropsContext,
+      skeletonProps,
+    } = useFieldComponent(props, "ComboBox");
 
-  const stringFormatter = useLocalizedStringFormatter(locales, "ComboBox");
+    const stringFormatter = useLocalizedStringFormatter(locales, "ComboBox");
 
-  const rootClassName = clsx(
-    wrapperProps.className,
-    styles.comboBox,
-    className,
-  );
+    const rootClassName = clsx(
+      wrapperProps.className,
+      styles.comboBox,
+      className,
+    );
 
-  const propsContext: PropsContext = {
-    Option: {
-      tunnel: getOptionsTunnelProps("ComboBox"),
-    },
-    ...fieldPropsContext,
-  };
+    const propsContext: PropsContext = {
+      Option: {
+        tunnel: getOptionsTunnelProps("ComboBox"),
+      },
+      ...fieldPropsContext,
+    };
 
-  const handleSelectionChange = (key: Key | null) => {
-    if (key === null) {
-      return;
-    }
-    onChange?.(String(key));
-    onSelectionChange?.(key);
-  };
+    const handleSelectionChange = (key: Key | null) => {
+      if (key === null) {
+        return;
+      }
+      onChange?.(String(key));
+      onSelectionChange?.(key);
+    };
 
-  const controller = useOverlayController("ComboBox", {
-    reuseControllerFromContext: false,
-  });
+    const controller = useOverlayController("ComboBox", {
+      reuseControllerFromContext: false,
+    });
 
-  return (
-    <Aria.ComboBox
-      menuTrigger={menuTrigger}
-      className={rootClassName}
-      {...rest}
-      {...controlProps}
-      {...skeletonProps}
-      onSelectionChange={handleSelectionChange}
-      onOpenChange={(isOpen, menuTrigger) => {
-        controller.setOpen(isOpen);
-        onOpenChange?.(isOpen, menuTrigger);
-      }}
-    >
-      <PropsContextProvider props={propsContext}>
-        <FieldErrorCaptureContext>
-          <div className={styles.input}>
-            <Aria.Input placeholder={placeholder} ref={ref} />
-            <Button
-              className={styles.toggle}
-              aria-label={stringFormatter.format("showOptions")}
-              variant="plain"
-              color="secondary"
+    return (
+      <Aria.ComboBox
+        menuTrigger={menuTrigger}
+        className={rootClassName}
+        {...rest}
+        {...controlProps}
+        {...skeletonProps}
+        onSelectionChange={handleSelectionChange}
+        onOpenChange={(isOpen, menuTrigger) => {
+          controller.setOpen(isOpen);
+          onOpenChange?.(isOpen, menuTrigger);
+        }}
+      >
+        <PropsContextProvider props={propsContext}>
+          <FieldErrorCaptureContext>
+            <div className={styles.input}>
+              <Aria.Input placeholder={placeholder} ref={ref} />
+              <Button
+                className={styles.toggle}
+                aria-label={stringFormatter.format("showOptions")}
+                variant="plain"
+                color="secondary"
+              >
+                <IconChevronDown />
+              </Button>
+            </div>
+
+            {children}
+
+            <Options
+              controller={controller}
+              onOpenChange={() => {
+                // cut-off to avoid double controller state changes
+              }}
+              renderEmptyState={renderEmptyState}
             >
-              <IconChevronDown />
-            </Button>
-          </div>
-
-          {children}
-
-          <Options
-            controller={controller}
-            onOpenChange={() => {
-              // cut-off to avoid double controller state changes
-            }}
-            renderEmptyState={renderEmptyState}
-          >
-            <UiComponentTunnelExit id="options" component="ComboBox" />
-          </Options>
-        </FieldErrorCaptureContext>
-        <FieldErrorView />
-      </PropsContextProvider>
-    </Aria.ComboBox>
-  );
-});
+              <UiComponentTunnelExit id="options" component="ComboBox" />
+            </Options>
+          </FieldErrorCaptureContext>
+          <FieldErrorView />
+        </PropsContextProvider>
+      </Aria.ComboBox>
+    );
+  },
+  { inheritContentColor: true },
+);
 
 export default ComboBox;

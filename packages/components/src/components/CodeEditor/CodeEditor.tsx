@@ -98,250 +98,255 @@ export interface CodeEditorProps
  * @flr-generate all
  * @flowStatus new
  */
-export const CodeEditor = flowComponent("CodeEditor", (props) => {
-  const {
-    ref,
-    children,
-    className,
-    language,
-    extensions,
-    isReadOnly,
-    isDisabled,
-    isInvalid,
-    isRequired,
-    validationBehavior: _ignoredValidationBehavior,
-    value,
-    onChange,
-    onStatistics,
-    showLineNumbers = true,
-    showCodeFolding = true,
-    showCodeIndentationMakers = true,
-    showLinterMarkers = true,
-    showActiveLineMarker = true,
-    copyable = true,
-    editable = true,
-    height,
-    minHeight,
-    "aria-label": ariaLabel,
-    "aria-labelledby": ariaLabelledBy,
-    ...rest
-  } = useControlledHostValueProps(props, "");
-
-  const {
-    FieldErrorView,
-    FieldErrorCaptureContext,
-    wrapperProps,
-    controlProps,
-    fieldPropsContext,
-  } = useFieldComponent(props, "CodeEditor");
-
-  const rootClassName = clsx(
-    wrapperProps.className,
-    styles.codeEditor,
-    className,
-  );
-
-  const labelId = useId();
-  const descriptionId = useId();
-
-  /**
-   * Both are optional. Their refs tell whether they are rendered, so the editor
-   * never references an element that does not exist – a dangling id fails HTML
-   * validators and a11y checks. The callbacks are stable: a new one per render
-   * would detach and re-attach on every render.
-   */
-  const [hasLabel, setHasLabel] = useState(false);
-  const [hasDescription, setHasDescription] = useState(false);
-  const labelRef = useCallback((element: Element | null) => {
-    setHasLabel(!!element);
-  }, []);
-  const descriptionRef = useCallback((element: Element | null) => {
-    setHasDescription(!!element);
-  }, []);
-
-  /**
-   * The label and the field description are declared as children of the code
-   * editor, but must be rendered outside of the editor itself. They are
-   * tunneled out of the editor – just like the field error. Their ids are the
-   * ones the editor references.
-   */
-  const propsContext: PropsContext = {
-    ...fieldPropsContext,
-    Label: {
-      ...fieldPropsContext.Label,
-      id: labelId,
-      ref: labelRef,
-      tunnel: { id: "label", component: "CodeEditor" },
-    },
-    FieldDescription: {
-      ...fieldPropsContext.FieldDescription,
-      id: descriptionId,
-      ref: descriptionRef,
-      tunnel: { id: "fieldDescription", component: "CodeEditor" },
-    },
-  };
-
-  const enabledExtensions = useCodeEditorExtensions(language, extensions, {
-    showLineNumbers: showLineNumbers,
-    showCodeIndentationMakers: showCodeIndentationMakers,
-    showCodeFolding: showCodeFolding,
-    showLinterMarkers: showLinterMarkers,
-  });
-
-  /**
-   * The editable element of CodeMirror is the `.cm-content` element – not the
-   * root element the props are applied to. Its ARIA attributes are set through
-   * the content attributes facet.
-   *
-   * Without a label, an `aria-label` names the editor instead.
-   */
-  const labelledBy = joinIds(ariaLabelledBy, hasLabel && labelId);
-  const describedBy = joinIds(
-    hasDescription && descriptionId,
-    controlProps["aria-describedby"],
-  );
-
-  /**
-   * CodeMirror reconfigures the editor whenever `extensions`, `basicSetup` or
-   * `onChange` is a new object. All three are stable, so a render with
-   * unchanged props leaves the editor as it is.
-   */
-  const allExtensions = useMemo(
-    () => [
-      ...enabledExtensions,
-      ...cspNonceExtensions(),
-      EditorView.contentAttributes.of({
-        ...(labelledBy ? { "aria-labelledby": labelledBy } : {}),
-        ...(ariaLabel ? { "aria-label": ariaLabel } : {}),
-        ...(describedBy ? { "aria-describedby": describedBy } : {}),
-        ...(isRequired ? { "aria-required": "true" } : {}),
-        ...(isInvalid ? { "aria-invalid": "true" } : {}),
-        ...(isDisabled ? { "aria-disabled": "true" } : {}),
-      }),
-    ],
-    [
-      enabledExtensions,
-      labelledBy,
-      ariaLabel,
-      describedBy,
-      isRequired,
-      isInvalid,
+export const CodeEditor = flowComponent(
+  "CodeEditor",
+  (props) => {
+    const {
+      ref,
+      children,
+      className,
+      language,
+      extensions,
+      isReadOnly,
       isDisabled,
-    ],
-  );
+      isInvalid,
+      isRequired,
+      validationBehavior: _ignoredValidationBehavior,
+      value,
+      onChange,
+      onStatistics,
+      showLineNumbers = true,
+      showCodeFolding = true,
+      showCodeIndentationMakers = true,
+      showLinterMarkers = true,
+      showActiveLineMarker = true,
+      copyable = true,
+      editable = true,
+      height,
+      minHeight,
+      "aria-label": ariaLabel,
+      "aria-labelledby": ariaLabelledBy,
+      ...rest
+    } = useControlledHostValueProps(props, "");
 
-  /*
-   * A new `onChange` on every render would reconfigure the editor as well.
-   * CodeMirror's update listener captures `onStatistics` along with it, so both
-   * call the latest handler through a ref.
-   */
-  const handlersRef = useRef({ onChange, onStatistics });
-  useLayoutEffect(() => {
-    handlersRef.current = { onChange, onStatistics };
-  });
-  const stableOnChange = useCallback(
-    (value: string) => handlersRef.current.onChange(value),
-    [],
-  );
-  const stableOnStatistics = useCallback(
-    (statistics: Statistics) => handlersRef.current.onStatistics?.(statistics),
-    [],
-  );
+    const {
+      FieldErrorView,
+      FieldErrorCaptureContext,
+      wrapperProps,
+      controlProps,
+      fieldPropsContext,
+    } = useFieldComponent(props, "CodeEditor");
 
-  const isEditable = editable && !isDisabled;
-  const highlightActiveLine = showActiveLineMarker && !isDisabled;
-  const basicSetup = useMemo(
-    () => ({
-      highlightActiveLine,
-      highlightActiveLineGutter: highlightActiveLine,
-      autocompletion: false,
-      lineNumbers: false,
-      foldGutter: false,
-      highlightSelectionMatches: false,
-      bracketMatching: isEditable,
-    }),
-    [highlightActiveLine, isEditable],
-  );
+    const rootClassName = clsx(
+      wrapperProps.className,
+      styles.codeEditor,
+      className,
+    );
 
-  const localRef = useObjectRef(ref);
+    const labelId = useId();
+    const descriptionId = useId();
 
-  useMakeFocusable(localRef);
+    /**
+     * Both are optional. Their refs tell whether they are rendered, so the
+     * editor never references an element that does not exist – a dangling id
+     * fails HTML validators and a11y checks. The callbacks are stable: a new
+     * one per render would detach and re-attach on every render.
+     */
+    const [hasLabel, setHasLabel] = useState(false);
+    const [hasDescription, setHasDescription] = useState(false);
+    const labelRef = useCallback((element: Element | null) => {
+      setHasLabel(!!element);
+    }, []);
+    const descriptionRef = useCallback((element: Element | null) => {
+      setHasDescription(!!element);
+    }, []);
 
-  const isSkeleton = useSkeletonMode();
+    /**
+     * The label and the field description are declared as children of the code
+     * editor, but must be rendered outside of the editor itself. They are
+     * tunneled out of the editor – just like the field error. Their ids are the
+     * ones the editor references.
+     */
+    const propsContext: PropsContext = {
+      ...fieldPropsContext,
+      Label: {
+        ...fieldPropsContext.Label,
+        id: labelId,
+        ref: labelRef,
+        tunnel: { id: "label", component: "CodeEditor" },
+      },
+      FieldDescription: {
+        ...fieldPropsContext.FieldDescription,
+        id: descriptionId,
+        ref: descriptionRef,
+        tunnel: { id: "fieldDescription", component: "CodeEditor" },
+      },
+    };
 
-  /* No CodeMirror: one surface, as high as the code in the editor's line
+    const enabledExtensions = useCodeEditorExtensions(language, extensions, {
+      showLineNumbers: showLineNumbers,
+      showCodeIndentationMakers: showCodeIndentationMakers,
+      showCodeFolding: showCodeFolding,
+      showLinterMarkers: showLinterMarkers,
+    });
+
+    /**
+     * The editable element of CodeMirror is the `.cm-content` element – not the
+     * root element the props are applied to. Its ARIA attributes are set
+     * through the content attributes facet.
+     *
+     * Without a label, an `aria-label` names the editor instead.
+     */
+    const labelledBy = joinIds(ariaLabelledBy, hasLabel && labelId);
+    const describedBy = joinIds(
+      hasDescription && descriptionId,
+      controlProps["aria-describedby"],
+    );
+
+    /**
+     * CodeMirror reconfigures the editor whenever `extensions`, `basicSetup` or
+     * `onChange` is a new object. All three are stable, so a render with
+     * unchanged props leaves the editor as it is.
+     */
+    const allExtensions = useMemo(
+      () => [
+        ...enabledExtensions,
+        ...cspNonceExtensions(),
+        EditorView.contentAttributes.of({
+          ...(labelledBy ? { "aria-labelledby": labelledBy } : {}),
+          ...(ariaLabel ? { "aria-label": ariaLabel } : {}),
+          ...(describedBy ? { "aria-describedby": describedBy } : {}),
+          ...(isRequired ? { "aria-required": "true" } : {}),
+          ...(isInvalid ? { "aria-invalid": "true" } : {}),
+          ...(isDisabled ? { "aria-disabled": "true" } : {}),
+        }),
+      ],
+      [
+        enabledExtensions,
+        labelledBy,
+        ariaLabel,
+        describedBy,
+        isRequired,
+        isInvalid,
+        isDisabled,
+      ],
+    );
+
+    /*
+     * A new `onChange` on every render would reconfigure the editor as well.
+     * CodeMirror's update listener captures `onStatistics` along with it, so both
+     * call the latest handler through a ref.
+     */
+    const handlersRef = useRef({ onChange, onStatistics });
+    useLayoutEffect(() => {
+      handlersRef.current = { onChange, onStatistics };
+    });
+    const stableOnChange = useCallback(
+      (value: string) => handlersRef.current.onChange(value),
+      [],
+    );
+    const stableOnStatistics = useCallback(
+      (statistics: Statistics) =>
+        handlersRef.current.onStatistics?.(statistics),
+      [],
+    );
+
+    const isEditable = editable && !isDisabled;
+    const highlightActiveLine = showActiveLineMarker && !isDisabled;
+    const basicSetup = useMemo(
+      () => ({
+        highlightActiveLine,
+        highlightActiveLineGutter: highlightActiveLine,
+        autocompletion: false,
+        lineNumbers: false,
+        foldGutter: false,
+        highlightSelectionMatches: false,
+        bracketMatching: isEditable,
+      }),
+      [highlightActiveLine, isEditable],
+    );
+
+    const localRef = useObjectRef(ref);
+
+    useMakeFocusable(localRef);
+
+    const isSkeleton = useSkeletonMode();
+
+    /* No CodeMirror: one surface, as high as the code in the editor's line
      height. The children still render, so a label or a field description
      tunnels out and follows its own skeleton rule. */
-  const skeleton = (
-    <div
-      className={clsx(
-        styles.codeMirror,
-        isReadOnly && styles.readonly,
-        styles.skeleton,
-      )}
-    >
+    const skeleton = (
       <div
-        className={styles.skeletonLines}
-        style={{ height: height ?? minHeight }}
+        className={clsx(
+          styles.codeMirror,
+          isReadOnly && styles.readonly,
+          styles.skeleton,
+        )}
       >
-        {(value ?? "").split("\n").map((line, index) => (
-          <div key={index}>{line || " "}</div>
-        ))}
+        <div
+          className={styles.skeletonLines}
+          style={{ height: height ?? minHeight }}
+        >
+          {(value ?? "").split("\n").map((line, index) => (
+            <div key={index}>{line || " "}</div>
+          ))}
+        </div>
+        {children}
       </div>
-      {children}
-    </div>
-  );
+    );
 
-  const editor = (
-    <CodeMirror
-      {...rest}
-      value={value}
-      onChange={stableOnChange}
-      onStatistics={stableOnStatistics}
-      basicSetup={basicSetup}
-      theme={defaultLightTheme}
-      data-invalid={isInvalid || undefined}
-      data-disabled={isDisabled || undefined}
-      readOnly={isReadOnly || isDisabled}
-      editable={isEditable}
-      className={clsx(styles.codeMirror, isReadOnly && styles.readonly)}
-      ref={(codeMirrorRef) => {
-        if (codeMirrorRef?.editor) {
-          localRef.current = codeMirrorRef.editor;
-        }
-      }}
-      extensions={allExtensions}
-      height={height ?? minHeight}
-    >
-      {copyable && (
-        <CopyButton
-          className={styles.copyButton}
-          size="s"
-          variant="soft"
-          text={value}
-          isDisabled={isDisabled}
-        />
-      )}
-      {children}
-    </CodeMirror>
-  );
+    const editor = (
+      <CodeMirror
+        {...rest}
+        value={value}
+        onChange={stableOnChange}
+        onStatistics={stableOnStatistics}
+        basicSetup={basicSetup}
+        theme={defaultLightTheme}
+        data-invalid={isInvalid || undefined}
+        data-disabled={isDisabled || undefined}
+        readOnly={isReadOnly || isDisabled}
+        editable={isEditable}
+        className={clsx(styles.codeMirror, isReadOnly && styles.readonly)}
+        ref={(codeMirrorRef) => {
+          if (codeMirrorRef?.editor) {
+            localRef.current = codeMirrorRef.editor;
+          }
+        }}
+        extensions={allExtensions}
+        height={height ?? minHeight}
+      >
+        {copyable && (
+          <CopyButton
+            className={styles.copyButton}
+            size="s"
+            variant="soft"
+            text={value}
+            isDisabled={isDisabled}
+          />
+        )}
+        {children}
+      </CodeMirror>
+    );
 
-  return (
-    <div
-      className={rootClassName}
-      data-disabled={isDisabled || undefined}
-      inert={isSkeleton || undefined}
-    >
-      <PropsContextProvider props={propsContext}>
-        <UiComponentTunnelExit id="label" component="CodeEditor" />
-        <FieldErrorCaptureContext>
-          {isSkeleton ? skeleton : editor}
-        </FieldErrorCaptureContext>
-        <UiComponentTunnelExit id="fieldDescription" component="CodeEditor" />
-        <FieldErrorView />
-      </PropsContextProvider>
-    </div>
-  );
-});
+    return (
+      <div
+        className={rootClassName}
+        data-disabled={isDisabled || undefined}
+        inert={isSkeleton || undefined}
+      >
+        <PropsContextProvider props={propsContext}>
+          <UiComponentTunnelExit id="label" component="CodeEditor" />
+          <FieldErrorCaptureContext>
+            {isSkeleton ? skeleton : editor}
+          </FieldErrorCaptureContext>
+          <UiComponentTunnelExit id="fieldDescription" component="CodeEditor" />
+          <FieldErrorView />
+        </PropsContextProvider>
+      </div>
+    );
+  },
+  { inheritContentColor: true },
+);
 
 export default CodeEditor;

@@ -207,3 +207,122 @@ test.each(testEnvironments)(
     await testScreenshot("AccentBox action");
   },
 );
+
+test.each(testEnvironments)(
+  "AccentBox content color (%s)",
+  async ({
+    testScreenshot,
+    render,
+    components: {
+      AccentBox,
+      ColumnLayout,
+      Section,
+      Heading,
+      Text,
+      Link,
+      Content,
+      LabeledValue,
+      Label,
+      TextField,
+      FieldDescription,
+      Markdown,
+      Breadcrumb,
+      ActionGroup,
+      Button,
+      Kbd,
+      Checkbox,
+      RadioGroup,
+      Radio,
+      Slider,
+      ProgressBar,
+      BigNumber,
+      IconStar,
+      Rating,
+      AlertIcon,
+      Switch,
+      AlertText,
+      Navigation,
+      DonutChart,
+      NumberField,
+      Alert,
+    },
+  }) => {
+    await render(
+      <AccentBox backgroundColor="#e3ddf5" color="dark-static">
+        <ColumnLayout l={[1, 1, 1, 1]}>
+          <Section>
+            <Heading>Heading</Heading>
+            <Content>
+              <Text>Text in Content</Text>
+            </Content>
+            <Link>Link</Link>
+            <Markdown>{"**Markdown** with `code`"}</Markdown>
+            <Breadcrumb>
+              <Link href="#">Breadcrumb</Link>
+              <Link href="#">Current</Link>
+            </Breadcrumb>
+            <Kbd keys={["mod", "k"]}>mod + k</Kbd>
+            <IconStar />
+            <AlertIcon status="warning" />
+            <BigNumber>
+              <Text>69%</Text>
+              <Text>BigNumber</Text>
+            </BigNumber>
+          </Section>
+          <Section>
+            <LabeledValue>
+              <Label>LabeledValue</Label>
+              <Content>Value</Content>
+            </LabeledValue>
+            <TextField>
+              <Label>TextField</Label>
+              <FieldDescription>FieldDescription</FieldDescription>
+            </TextField>
+            <Checkbox>Checkbox</Checkbox>
+            <RadioGroup defaultValue="a">
+              <Label>RadioGroup</Label>
+              <Radio value="a">Selected</Radio>
+              <Radio value="b">Radio</Radio>
+            </RadioGroup>
+          </Section>
+          <Section>
+            <Slider defaultValue={20}>
+              <Label>Slider</Label>
+            </Slider>
+            <ProgressBar value={50}>
+              <Label>ProgressBar</Label>
+            </ProgressBar>
+            <Rating defaultValue={3} aria-label="Rating" />
+            <ActionGroup>
+              <Button variant="plain">Plain</Button>
+              <Button variant="outline" color="danger">
+                Outline danger
+              </Button>
+            </ActionGroup>
+          </Section>
+          <Section>
+            <Switch>
+              <Label>Switch</Label>
+            </Switch>
+            <AlertText status="danger">AlertText</AlertText>
+            <Navigation aria-label="Navigation">
+              <Link href="#">Navigation</Link>
+              <Link href="#" aria-current="page">
+                Current
+              </Link>
+            </Navigation>
+            <DonutChart aria-label="DonutChart" value={30} />
+            <NumberField>
+              <Label>NumberField</Label>
+            </NumberField>
+            <Alert status="info">
+              <Heading>Alert</Heading>
+            </Alert>
+          </Section>
+        </ColumnLayout>
+      </AccentBox>,
+    );
+
+    await testScreenshot("AccentBox content color");
+  },
+);

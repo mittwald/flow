@@ -67,7 +67,21 @@
 
   @mixin status($status) {
     &.#{$status} {
-      background-color: var(--alert--#{$status}-background-color);
+      /* The background starts behind the start edge: under it, its
+         anti-aliased corner showed as a light rim on a dark surface. */
+      background-image: linear-gradient(
+        to right,
+        transparent var(--alert--border-x-start-width),
+        var(--alert--#{$status}-background-color) 0
+      );
+
+      &:dir(rtl) {
+        background-image: linear-gradient(
+          to left,
+          transparent var(--alert--border-x-start-width),
+          var(--alert--#{$status}-background-color) 0
+        );
+      }
 
       &::before {
         background-color: var(--alert--#{$status}-border-color);
@@ -87,7 +101,7 @@
 
   /* SkeletonMode: no status color while the content loads */
   &.skeleton {
-    background-color: transparent;
+    background-image: none;
 
     &::before {
       background-color: skeleton.$background-color;

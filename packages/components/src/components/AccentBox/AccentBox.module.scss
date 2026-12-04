@@ -1,3 +1,5 @@
+@use "@/styles/mixins/skeleton";
+
 .accentBox {
   align-self: normal;
   padding: var(--accent-box--padding);
@@ -111,4 +113,8 @@
 :where(.accentBox:has(.action))
   :where(:global(.flow--button), :global(.flow--link)) {
   position: relative;
+}
+
+.accentBox {
+  @include skeleton.onContentColor;
 }

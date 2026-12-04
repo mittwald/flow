@@ -18,7 +18,10 @@ import {
   type PropsContext,
   PropsContextProvider,
 } from "@/lib/propsContext";
-import { contentColored } from "@/lib/propsContext/contentColor";
+import {
+  contentColored,
+  contentColorEntries,
+} from "@/lib/propsContext/contentColor";
 import { SectionHeadingReset } from "@/components/Section/context";
 import { useDeprecatedColor } from "@/lib/hooks/useDeprecatedColor";
 import { styleClassname } from "@/lib/scss/selectors";
@@ -157,6 +160,7 @@ export const AccentBox = flowComponent("AccentBox", (props) => {
     styles.accentBox,
     isAFlowColor && styleClassname(styles, backgroundColor),
     backgroundImage && styles.backgroundImage,
+    color !== "default" && styles[`content-${color}`],
     className,
   );
 
@@ -178,7 +182,10 @@ export const AccentBox = flowComponent("AccentBox", (props) => {
   const actionClassName = (slot: string | undefined) =>
     slot === "action" ? styles.action : undefined;
 
+  const contentColorEntriesProps = contentColorEntries(contentColor);
+
   const contentPropsContext: PropsContext = {
+    ...contentColorEntriesProps,
     ...contentColorProps,
     Link: {
       ...linkProps,
@@ -186,6 +193,7 @@ export const AccentBox = flowComponent("AccentBox", (props) => {
     },
     Button: {
       ...contentColorProps.Button,
+      ...contentColorEntriesProps.Button,
       className: dynamic((props) => actionClassName(props.slot)),
     },
     Text: {
@@ -201,8 +209,12 @@ export const AccentBox = flowComponent("AccentBox", (props) => {
 
   const propsContext: PropsContext = {
     ...contentPropsContext,
-    Content: contentPropsContext,
+    Content: {
+      ...contentPropsContext,
+      ...contentColorEntriesProps.Content,
+    },
     Icon: {
+      ...contentColorEntriesProps.Icon,
       className: styles.icon,
     },
   };

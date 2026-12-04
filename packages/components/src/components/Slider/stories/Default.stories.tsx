@@ -2,18 +2,26 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { Slider } from "@/components/Slider";
 import { Label } from "@/components/Label";
 import { FieldError } from "@/components/FieldError";
+import { StoryBackground } from "@/lib/dev/StoryBackground";
+import { alphaColors } from "@/lib/types/props";
 
 const meta: Meta<typeof Slider> = {
   title: "Form Controls/Slider",
   component: Slider,
-  render: (props) => (
-    <Slider {...props} defaultValue={20}>
-      <Label>Bounty (credits)</Label>
-    </Slider>
+  render: (props, context) => (
+    <StoryBackground color={props.color} theme={context.globals.theme}>
+      <Slider {...props} defaultValue={20}>
+        <Label>Bounty (credits)</Label>
+      </Slider>
+    </StoryBackground>
   ),
+  argTypes: {
+    color: { control: "inline-radio", options: ["default", ...alphaColors] },
+  },
   args: {
     isDisabled: false,
     isReadOnly: false,
+    color: "default",
   },
 };
 export default meta;

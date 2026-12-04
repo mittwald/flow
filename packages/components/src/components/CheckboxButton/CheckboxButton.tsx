@@ -13,7 +13,7 @@ import {
 } from "@/components/SkeletonMode/skeletonModeContext";
 
 export interface CheckboxButtonProps
-  extends CheckboxProps, FlowComponentProps<HTMLInputElement> {}
+  extends Omit<CheckboxProps, "color">, FlowComponentProps<HTMLInputElement> {}
 
 /** @flr-generate all */
 export const CheckboxButton = flowComponent("CheckboxButton", (props) => {

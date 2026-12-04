@@ -10,11 +10,16 @@ import type {
   ReactNode,
   RefAttributes,
 } from "react";
-import { cloneElement, memo } from "react";
+import { cloneElement, memo, useMemo } from "react";
 import type { PropsWithTunnel } from "@/lib/types/props";
 import SlotContextProvider from "@/lib/slotContext/SlotContextProvider";
 import { useProps } from "@/lib/hooks/useProps";
-import { useComponentPropsContext } from "@/lib/propsContext/propsContext";
+import {
+  useComponentPropsContext,
+  usePropsContext,
+} from "@/lib/propsContext/propsContext";
+import { PropsContextProvider } from "@/lib/propsContext/components/PropsContextProvider";
+import { pickContentColor } from "@/lib/propsContext/contentColor";
 import { ComponentPropsContextProvider } from "@/components/ComponentPropsContextProvider";
 import { ClearPropsContext } from "@/components/ClearPropsContext";
 import ClearPropsContextView from "@/views/ClearPropsContextView";
@@ -56,6 +61,12 @@ export type FlowComponentProvisionType = "provider" | "ui" | "layout";
 interface Options {
   type?: FlowComponentProvisionType;
   isRemoteComponent?: boolean;
+  /**
+   * A `ui` component without a background of its own keeps the content color of
+   * a surface (`AccentBox`, …) for its children when it clears the props
+   * context.
+   */
+  inheritContentColor?: boolean;
 }
 
 export function flowComponent<C extends FlowComponentName>(
@@ -66,7 +77,11 @@ export function flowComponent<C extends FlowComponentName>(
   type Props = FlowComponentPropsOfName<C> &
     RefAttributes<RefType<FlowComponentPropsOfName<C>>>;
 
-  const { type = "ui", isRemoteComponent = false } = options;
+  const {
+    type = "ui",
+    isRemoteComponent = false,
+    inheritContentColor = false,
+  } = options;
 
   const MemoizedImplementationComponentType = memo(ImplementationComponentType);
 
@@ -83,6 +98,13 @@ export function flowComponent<C extends FlowComponentName>(
     >;
 
     const componentProps = useComponentPropsContext(componentName);
+
+    const parentPropsContext = usePropsContext();
+    const contentColorContext = useMemo(
+      () =>
+        inheritContentColor ? pickContentColor(parentPropsContext) : undefined,
+      [parentPropsContext],
+    );
 
     ImplementationComponentType.displayName = `FlowComponentImpl(${componentName})`;
 
@@ -105,6 +127,14 @@ export function flowComponent<C extends FlowComponentName>(
     );
 
     if (type === "ui") {
+      if (contentColorContext) {
+        element = (
+          <PropsContextProvider props={contentColorContext}>
+            {element}
+          </PropsContextProvider>
+        );
+      }
+
       /**
        * Protect the inside of UI components for accidental prop changes through
        * the Props Context.

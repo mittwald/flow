@@ -12,6 +12,7 @@ export class RemoteAlertTextElement extends FlowRemoteElement<RemoteAlertTextEle
   static override get remoteProperties() {
     return {
       className: {},
+      color: {},
       status: {},
     };
   }

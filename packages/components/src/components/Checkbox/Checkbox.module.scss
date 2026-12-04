@@ -1,7 +1,26 @@
+@use "@/styles/mixins/contentColor";
 @use "@/styles/mixins/focus";
 @use "@/styles/mixins/formControl";
 
 .checkbox {
+  @include contentColor.contentColor;
+
+  /* On a colored surface the box takes the content color, checked or not. */
+  &:is(.dark, .light, .dark-static, .light-static)
+    .input:not([data-disabled], [data-invalid])
+    .icon {
+    color: inherit;
+  }
+
+  @each $color in dark, light, dark-static, light-static {
+    &.#{$color} .input[data-disabled] {
+      &,
+      .icon {
+        color: var(--disabled-plain-#{$color}-content-color);
+      }
+    }
+  }
+
   @include formControl.formHiddenInputScrollBehaviorFix;
 
   .input {

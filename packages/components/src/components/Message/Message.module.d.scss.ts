@@ -13,5 +13,9 @@ declare const classNames: {
   readonly responder: "responder";
   readonly date: "date";
   readonly headerAction: "headerAction";
+  readonly "content-dark": "content-dark";
+  readonly "content-light": "content-light";
+  readonly "content-dark-static": "content-dark-static";
+  readonly "content-light-static": "content-light-static";
 };
 export default classNames;

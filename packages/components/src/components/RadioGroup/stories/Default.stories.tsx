@@ -1,12 +1,18 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { Radio, RadioButton, RadioGroup } from "../index";
+import type { ComponentProps } from "react";
+import { Radio, RadioButton, RadioGroup, type RadioProps } from "../index";
 import { Label } from "@/components/Label";
 import { action } from "storybook/actions";
 import { FieldError } from "@/components/FieldError";
 import { Text } from "@/components/Text";
 import { Content } from "@/components/Content";
+import { StoryBackground } from "@/lib/dev/StoryBackground";
+import { alphaColors } from "@/lib/types/props";
 
-const meta: Meta<typeof RadioGroup> = {
+/** `color` belongs to `Radio`; the story passes it to each one. */
+type StoryProps = ComponentProps<typeof RadioGroup> & Pick<RadioProps, "color">;
+
+const meta: Meta<StoryProps> = {
   title: "Form Controls/RadioGroup",
   component: RadioGroup,
   args: {
@@ -14,23 +20,35 @@ const meta: Meta<typeof RadioGroup> = {
     isDisabled: false,
     isReadOnly: false,
     isRequired: false,
+    color: "default",
+  },
+  argTypes: {
+    color: { control: "inline-radio", options: ["default", ...alphaColors] },
   },
   parameters: {
     controls: { exclude: ["onChange"] },
   },
-  render: (props) => (
-    <RadioGroup {...props} defaultValue="admin">
-      <Label>Rank</Label>
-      <Radio value="admin">Jedi Master</Radio>
-      <Radio value="member">Jedi Knight</Radio>
-      <Radio value="accountant">Padawan</Radio>
-    </RadioGroup>
+  render: ({ color, ...props }, context) => (
+    <StoryBackground color={color} theme={context.globals.theme}>
+      <RadioGroup {...props} defaultValue="admin">
+        <Label>Rank</Label>
+        <Radio value="admin" color={color}>
+          Jedi Master
+        </Radio>
+        <Radio value="member" color={color}>
+          Jedi Knight
+        </Radio>
+        <Radio value="accountant" color={color}>
+          Padawan
+        </Radio>
+      </RadioGroup>
+    </StoryBackground>
   ),
 };
 
 export default meta;
 
-type Story = StoryObj<typeof RadioGroup>;
+type Story = StoryObj<StoryProps>;
 
 export const Default: Story = {};
 
