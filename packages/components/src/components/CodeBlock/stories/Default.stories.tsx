@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { CodeBlock } from "@/components/CodeBlock";
 import { dummyText } from "@/lib/dev/dummyText";
-import { Color } from "@/components/Color";
 
 const meta: Meta<typeof CodeBlock> = {
   title: "Content/CodeBlock",
@@ -47,8 +46,6 @@ export const WithChildren: Story = {
   render: () => (
     <CodeBlock>
       {dummyText.medium}
-      <br />
-      <Color color="danger">{dummyText.medium}</Color>
       <br />
       {dummyText.medium}
     </CodeBlock>
