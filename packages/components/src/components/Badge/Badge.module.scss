@@ -1,3 +1,4 @@
+@use "@/styles/mixins/hoverOverlay";
 @use "@/styles/mixins/focus";
 @use "@/styles/mixins/ellipsis";
 @use "@/styles/mixins/skeleton";
@@ -156,9 +157,46 @@
   @include color("dark-static");
   @include color("light-static");
 
+  @mixin gradient($name) {
+    &:where(.gradient-#{$name}) {
+      .content,
+      .button {
+        background-image: var(--badge--gradient-#{$name}-background-color);
+        color: var(--badge--gradient-#{$name}-content-color);
+      }
+
+      .scope {
+        background-color: var(--badge--gradient-#{$name}-scope-background-color);
+        color: var(--badge--gradient-#{$name}-scope-content-color);
+      }
+
+      /* Always darkens: a lighter layer drops white text in the dark theme
+         below 4.5:1. */
+      .button {
+        @include hoverOverlay.layer(below, image);
+      }
+
+      &:not(.disabled) .button {
+        &:hover {
+          @include hoverOverlay.hovered;
+        }
+
+        &[data-pressed] {
+          @include hoverOverlay.pressed;
+        }
+      }
+    }
+  }
+
+  @include gradient("navy");
+  @include gradient("sage");
+  @include gradient("lilac");
+  @include gradient("salmon");
+
   &.disabled {
     .content,
     .button {
+      background-image: none;
       background-color: var(--badge--disabled-background-color);
       color: var(--badge--disabled-content-color);
     }

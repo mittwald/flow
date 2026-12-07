@@ -17,94 +17,110 @@ export const colors = [
   ...alphaColors,
 ] as const;
 
-test.each(testEnvironments)(
-  "Badge colors (%s)",
-  async ({
-    testScreenshot,
-    render,
-    components: {
-      AccentBox,
-      Badge,
-      Button,
-      ContextualHelp,
-      ContextualHelpTrigger,
-      Flex,
-      Label,
-      Text,
-      Wrap,
+const gradients = [
+  "gradient-navy",
+  "gradient-sage",
+  "gradient-lilac",
+  "gradient-salmon",
+] as const;
+
+const testBadgeColors = (
+  name: string,
+  scenarioColors: readonly (
+    (typeof colors)[number] | (typeof gradients)[number]
+  )[],
+) =>
+  test.each(testEnvironments)(
+    `${name} (%s)`,
+    async ({
+      testScreenshot,
+      render,
+      components: {
+        AccentBox,
+        Badge,
+        Button,
+        ContextualHelp,
+        ContextualHelpTrigger,
+        Flex,
+        Label,
+        Text,
+        Wrap,
+      },
+    }) => {
+      const contextualHelp = (
+        <ContextualHelp>
+          <Text>Every value has a story to tell.</Text>
+        </ContextualHelp>
+      );
+
+      const contextualHelpTrigger = (
+        <ContextualHelpTrigger subject="the value">
+          <Button />
+          {contextualHelp}
+        </ContextualHelpTrigger>
+      );
+
+      await render(
+        <Flex direction="column" gap="m">
+          {scenarioColors.map((color) => (
+            <Wrap if={isAlphaColor(color)} key={color}>
+              <AccentBox backgroundColor={alphaColorAccentBoxBackground(color)}>
+                <Flex gap="s">
+                  <Badge color={color}>{firstLetterToUppercase(color)}</Badge>
+                  <Badge color={color} onClose={() => console.log("onClose")}>
+                    Value
+                  </Badge>
+                  <Badge color={color} isDisabled>
+                    Value
+                  </Badge>
+                  <Badge color={color} onPress={() => console.log("onPress")}>
+                    Value
+                  </Badge>
+                  <Badge
+                    color={color}
+                    onPress={() => console.log("onPress")}
+                    onClose={() => console.log("onClose")}
+                  >
+                    <Label>Scope</Label>
+                    <Text>Value</Text>
+                  </Badge>
+                  <Badge color={color}>
+                    <Label>Scope</Label>
+                    <Text>Value</Text>
+                  </Badge>
+                  <Badge color={color} onClose={() => console.log("onClose")}>
+                    <Label>Scope</Label>
+                    <Text>Value</Text>
+                  </Badge>
+                  <Badge isDisabled color={color}>
+                    <Label>Scope</Label>
+                    <Text>Value</Text>
+                  </Badge>
+                  <Badge color={color}>
+                    Value
+                    {contextualHelp}
+                  </Badge>
+                  <Badge color={color}>
+                    Value
+                    {contextualHelpTrigger}
+                  </Badge>
+                  <Badge color={color} onClose={() => console.log("onClose")}>
+                    Value
+                    {contextualHelp}
+                  </Badge>
+                </Flex>
+              </AccentBox>
+            </Wrap>
+          ))}
+        </Flex>,
+      );
+
+      await testScreenshot(name);
     },
-  }) => {
-    const contextualHelp = (
-      <ContextualHelp>
-        <Text>Every value has a story to tell.</Text>
-      </ContextualHelp>
-    );
+  );
 
-    const contextualHelpTrigger = (
-      <ContextualHelpTrigger subject="the value">
-        <Button />
-        {contextualHelp}
-      </ContextualHelpTrigger>
-    );
-
-    await render(
-      <Flex direction="column" gap="m">
-        {colors.map((color) => (
-          <Wrap if={isAlphaColor(color)} key={color}>
-            <AccentBox backgroundColor={alphaColorAccentBoxBackground(color)}>
-              <Flex gap="s">
-                <Badge color={color}>{firstLetterToUppercase(color)}</Badge>
-                <Badge color={color} onClose={() => console.log("onClose")}>
-                  Value
-                </Badge>
-                <Badge color={color} isDisabled>
-                  Value
-                </Badge>
-                <Badge color={color} onPress={() => console.log("onPress")}>
-                  Value
-                </Badge>
-                <Badge
-                  color={color}
-                  onPress={() => console.log("onPress")}
-                  onClose={() => console.log("onClose")}
-                >
-                  <Label>Scope</Label>
-                  <Text>Value</Text>
-                </Badge>
-                <Badge color={color}>
-                  <Label>Scope</Label>
-                  <Text>Value</Text>
-                </Badge>
-                <Badge color={color} onClose={() => console.log("onClose")}>
-                  <Label>Scope</Label>
-                  <Text>Value</Text>
-                </Badge>
-                <Badge isDisabled color={color}>
-                  <Label>Scope</Label>
-                  <Text>Value</Text>
-                </Badge>
-                <Badge color={color}>
-                  Value
-                  {contextualHelp}
-                </Badge>
-                <Badge color={color}>
-                  Value
-                  {contextualHelpTrigger}
-                </Badge>
-                <Badge color={color} onClose={() => console.log("onClose")}>
-                  Value
-                  {contextualHelp}
-                </Badge>
-              </Flex>
-            </AccentBox>
-          </Wrap>
-        ))}
-      </Flex>,
-    );
-
-    await testScreenshot("Badge colors");
-  },
-);
+testBadgeColors("Badge colors", colors);
+testBadgeColors("Badge gradients", gradients);
 
 test.each(testEnvironments)(
   "Badge edge cases (%s)",

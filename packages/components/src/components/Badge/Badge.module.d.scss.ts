@@ -20,6 +20,10 @@ declare const classNames: {
   readonly light: "light";
   readonly "dark-static": "dark-static";
   readonly "light-static": "light-static";
+  readonly "gradient-navy": "gradient-navy";
+  readonly "gradient-sage": "gradient-sage";
+  readonly "gradient-lilac": "gradient-lilac";
+  readonly "gradient-salmon": "gradient-salmon";
   readonly skeleton: "skeleton";
 };
 export default classNames;
