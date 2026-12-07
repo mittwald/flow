@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.9.0-next.4](https://github.com/mittwald/flow/compare/1.9.0-next.3...1.9.0-next.4) (2026-12-07)
+
+**Note:** Version bump only for package @mittwald/flow-remote-vue-components
+
 ## [1.9.0-next.3](https://github.com/mittwald/flow/compare/1.8.2...1.9.0-next.3) (2026-12-07)
 
 ## [1.9.0-next.2](https://github.com/mittwald/flow/compare/1.8.1...1.9.0-next.2) (2026-12-07)

@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.9.0-next.4](https://github.com/mittwald/flow/compare/1.9.0-next.3...1.9.0-next.4) (2026-12-07)
+
+### Bug Fixes
+
+* **Markdown:** take the content color of a surrounding surface ([0a178e3](https://github.com/mittwald/flow/commit/0a178e38b46ee34435327ab593f6c8dc03b53405)), closes [#3720](https://github.com/mittwald/flow/issues/3720)
+* **NumberField:** give the stepper buttons the form control background ([9130a16](https://github.com/mittwald/flow/commit/9130a16b29eba263e9c7531932cfdf91fc20a88f))
+
 ## [1.9.0-next.3](https://github.com/mittwald/flow/compare/1.8.2...1.9.0-next.3) (2026-12-07)
 
 ## [1.9.0-next.2](https://github.com/mittwald/flow/compare/1.8.1...1.9.0-next.2) (2026-12-07)
