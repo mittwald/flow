@@ -260,14 +260,7 @@ const cases: Record<string, Case> = {
         {error}
       </FileField>
     ),
-    // The file input is not labelled by the `Label` – look it up directly.
-    target: () => {
-      const input = document.querySelector("input[type=file]");
-      if (!input) {
-        throw new Error("FileField renders no file input");
-      }
-      return page.elementLocator(input);
-    },
+    target: () => page.getByRole("button", { name: "Select" }),
   },
   "Autocomplete (error in the SearchField)": {
     render: (p) => (
@@ -304,13 +297,7 @@ const cases: Record<string, Case> = {
         {error}
       </FileDropZone>
     ),
-    target: () => {
-      const input = document.querySelector("input[type=file]");
-      if (!input) {
-        throw new Error("FileDropZone renders no file input");
-      }
-      return page.elementLocator(input);
-    },
+    target: () => page.getByRole("button", { name: "Select" }),
   },
 };
 
