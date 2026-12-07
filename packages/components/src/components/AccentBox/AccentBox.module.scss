@@ -1,3 +1,5 @@
+@use "@/styles/mixins/hoverOverlay";
+
 .accentBox {
   align-self: normal;
   padding: var(--accent-box--padding);
@@ -10,28 +12,27 @@
   background-repeat: no-repeat;
   min-width: 0;
 
-  &.gradient {
-    background: var(--accent-box--background-color-gradient);
+  @include hoverOverlay.layer(below, color);
+
+  /* Gradient */
+
+  // The same grain over every gradient, tiled at its own size.
+  @mixin gradient($name) {
+    &.#{$name} {
+      background:
+        var(--texture--grain),
+        var(--accent-box--background-color-#{$name});
+      background-blend-mode: overlay, normal;
+    }
   }
 
-  /* The hover layer: translucent, above the background and below the
-     content. An action or a Link around the box (Link.module.scss) fades it
-     in through --hover-overlay-opacity. */
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    background-color: var(--accent-box--hover-overlay-color);
-    opacity: var(--hover-overlay-opacity, 0);
-    transition: opacity var(--transition--duration--default) ease;
-    pointer-events: none;
-  }
+  @include gradient("gradient-navy");
+  @include gradient("gradient-sage");
+  @include gradient("gradient-lilac");
+  @include gradient("gradient-salmon");
 
-  /* An image looks the same in both themes, so its layer stays dark. */
-  &.backgroundImage::before {
-    background-color: var(--accent-box--hover-overlay-color-image);
+  &.backgroundImage {
+    @include hoverOverlay.image-surface;
   }
 
   /* Action */
@@ -62,7 +63,7 @@
   }
 
   &:has(.action[data-hovered]) {
-    --hover-overlay-opacity: 1;
+    @include hoverOverlay.hovered;
   }
 
   &:has(.action[data-focus-visible]) {
@@ -82,11 +83,10 @@
 
   @include color("neutral");
   @include color("blue");
-  @include color("teal");
-  @include color("lilac");
-  @include color("violet");
-  @include color("green");
   @include color("navy");
+  @include color("lilac");
+  @include color("sage");
+  @include color("salmon");
 
   /* backwards compatibility */
   > .icon {

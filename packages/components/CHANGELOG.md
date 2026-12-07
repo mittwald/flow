@@ -3,6 +3,186 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.8](https://github.com/mittwald/flow/compare/1.8.7...1.8.8) (2026-12-07)
+
+### Code Refactoring
+
+* **Overlay:** reference the deprecation issue in the plain-FC comments ([229617c](https://github.com/mittwald/flow/commit/229617cbfc09b1d36058db3a11b7c80a32778bd0)), closes [#3428](https://github.com/mittwald/flow/issues/3428)
+* **Overlay:** register OverlayContent as flowComponent ([5db02a6](https://github.com/mittwald/flow/commit/5db02a69ebfc74fb2bdb780652b7187a8a75c4a8)), closes [#3428](https://github.com/mittwald/flow/issues/3428)
+
+## [1.8.7](https://github.com/mittwald/flow/compare/1.8.6...1.8.7) (2026-12-07)
+
+### Code Refactoring
+
+* **SkeletonMode:** register as flowComponent ([#3707](https://github.com/mittwald/flow/issues/3707)) ([94d28f8](https://github.com/mittwald/flow/commit/94d28f82c197e4a4059accdb3c52401ccf802a69))
+
+## [1.8.6](https://github.com/mittwald/flow/compare/1.8.5...1.8.6) (2026-12-07)
+
+### Bug Fixes
+
+* **components:** hover avatars and image buttons like AccentBox ([#3762](https://github.com/mittwald/flow/issues/3762)) ([eda5c30](https://github.com/mittwald/flow/commit/eda5c3047b6b88f71a206bef718354be4ace312e))
+
+## [1.8.5](https://github.com/mittwald/flow/compare/1.8.4...1.8.5) (2026-12-07)
+
+### Code Refactoring
+
+* **Truncate:** register as flowComponent ([#3686](https://github.com/mittwald/flow/issues/3686)) ([6168ab7](https://github.com/mittwald/flow/commit/6168ab70111d93d18bc2f8ce13ced8f94ac62ff3))
+
+## [1.8.4](https://github.com/mittwald/flow/compare/1.8.3...1.8.4) (2026-12-07)
+
+### Bug Fixes
+
+* **SkeletonMode:** render empty-link bars in TabNavigation at text height ([#3630](https://github.com/mittwald/flow/issues/3630)) ([8f237dd](https://github.com/mittwald/flow/commit/8f237dd97c635e1cc5abd071b32bcab1be32f85a))
+
+## [1.8.3](https://github.com/mittwald/flow/compare/1.8.2...1.8.3) (2026-12-07)
+
+### Code Refactoring
+
+* **Tooltip:** register Tooltip and TooltipTrigger as flowComponent ([#3704](https://github.com/mittwald/flow/issues/3704)) ([71b6ae7](https://github.com/mittwald/flow/commit/71b6ae759c47d15f0e7659f496765688627e21e0))
+
+## [1.8.2](https://github.com/mittwald/flow/compare/1.8.1...1.8.2) (2026-12-07)
+
+### Code Refactoring
+
+* **LabeledValue:** register as flowComponent ([#3694](https://github.com/mittwald/flow/issues/3694)) ([d030e14](https://github.com/mittwald/flow/commit/d030e144f03621cc50a8bc4b2019cad54801a86d))
+
+## [1.8.1](https://github.com/mittwald/flow/compare/1.8.0...1.8.1) (2026-12-07)
+
+### Code Refactoring
+
+* **Skeleton:** register as flowComponent ([#3684](https://github.com/mittwald/flow/issues/3684)) ([d50c824](https://github.com/mittwald/flow/commit/d50c824ab62ed5f7615e776fc97c016af338ceb8))
+
+## [1.8.0](https://github.com/mittwald/flow/compare/1.8.0-next.8...1.8.0) (2026-12-03)
+
+### Miscellaneous Chores
+
+* **sync:** take the stable changelogs from main ([df0d3cd](https://github.com/mittwald/flow/commit/df0d3cd152418cc40db9e3b3f3cb8a2fc45a8401))
+
+## [1.7.4](https://github.com/mittwald/flow/compare/1.7.3...1.7.4) (2026-11-26)
+
+**Note:** Version bump only for package @mittwald/flow-react-components
+
+## [1.7.3](https://github.com/mittwald/flow/compare/1.7.2...1.7.3) (2026-11-25)
+
+### Bug Fixes
+
+* **Badge:** draw no border around a pressable badge ([#3726](https://github.com/mittwald/flow/issues/3726)) ([88bb1ea](https://github.com/mittwald/flow/commit/88bb1ea7e54a4e9a12c75d6a8e32b7c1e86b0afc))
+
+## [1.7.2](https://github.com/mittwald/flow/compare/1.7.1...1.7.2) (2026-11-25)
+
+### Styles
+
+* **LayoutCard:** let a sole Alert fill the card ([#3727](https://github.com/mittwald/flow/issues/3727)) ([8fdfa76](https://github.com/mittwald/flow/commit/8fdfa7681dcc1014b0ea1a11ba772230df8b1239))
+
+## [1.7.1](https://github.com/mittwald/flow/compare/1.7.0...1.7.1) (2026-11-24)
+
+### Build System
+
+* **lint:** migrate linting from ESLint to oxlint ([#3714](https://github.com/mittwald/flow/issues/3714)) ([aa09e0b](https://github.com/mittwald/flow/commit/aa09e0b61219a4a778a0128ad5e00a5a6fb25a4d))
+
+## [1.7.0](https://github.com/mittwald/flow/compare/1.6.11...1.7.0) (2026-11-24)
+
+### Features
+
+* **design-tokens:** adopt the new mittwald brand colors ([e7c77ec](https://github.com/mittwald/flow/commit/e7c77ec841872ec39627b6c4d9407bbf9adda7ae)), closes [#3654](https://github.com/mittwald/flow/issues/3654) [#3631](https://github.com/mittwald/flow/issues/3631) [#3428](https://github.com/mittwald/flow/issues/3428)
+
+### Bug Fixes
+
+* **codemods:** date the brand-color migrations to 1.7.0 ([dae6475](https://github.com/mittwald/flow/commit/dae6475299cc486b4a213ecb185ba5750ea7804f)), closes [#3654](https://github.com/mittwald/flow/issues/3654)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.7.0-next.7 ([1818141](https://github.com/mittwald/flow/commit/1818141463542f1167580be313ea237deea34bad))
+* **release:** bump version to 1.7.0-next.8 ([4f7db0c](https://github.com/mittwald/flow/commit/4f7db0c412929ba71de0fb9c431680861e5e42e9))
+* **sync:** take the stable changelogs from main ([9313c8b](https://github.com/mittwald/flow/commit/9313c8bccda3c189540522c4d9788be617d54a0d))
+
+## [1.7.0-next.6](https://github.com/mittwald/flow/compare/1.6.9...1.7.0-next.6) (2026-11-23)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.7.0-next.6 ([078c8e6](https://github.com/mittwald/flow/commit/078c8e669d82502cc234183327c2ce31c381aed6))
+
+## [1.7.0-next.5](https://github.com/mittwald/flow/compare/1.6.8...1.7.0-next.5) (2026-11-23)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.7.0-next.5 ([b1b4e00](https://github.com/mittwald/flow/commit/b1b4e00603b13773528056335741f5abc3705978))
+
+## [1.7.0-next.4](https://github.com/mittwald/flow/compare/1.6.6...1.7.0-next.4) (2026-11-23)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.7.0-next.4 ([e539bbe](https://github.com/mittwald/flow/commit/e539bbeb8cb3e08f0a47cd2b1a2b2f7dad34cd72))
+
+## [1.7.0-next.3](https://github.com/mittwald/flow/compare/1.6.3...1.7.0-next.3) (2026-11-20)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.7.0-next.3 ([453e863](https://github.com/mittwald/flow/commit/453e86324e9235fd6c9178e1b3d3913bc7e04de2))
+
+## [1.7.0-next.2](https://github.com/mittwald/flow/compare/1.6.2...1.7.0-next.2) (2026-11-19)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.7.0-next.2 ([6cf22f0](https://github.com/mittwald/flow/commit/6cf22f094490b9fa8d4389141d3178b800e6701e))
+
+## [1.7.0-next.1](https://github.com/mittwald/flow/compare/1.6.1...1.7.0-next.1) (2026-11-19)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.7.0-next.1 ([89ab54d](https://github.com/mittwald/flow/commit/89ab54dc1c8e52bbae6b8c86f1d91504aef2bb1d))
+
+## [1.7.0-next.0](https://github.com/mittwald/flow/compare/1.6.0...1.7.0-next.0) (2026-11-19)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.7.0-next.0 ([921da76](https://github.com/mittwald/flow/commit/921da763a56708a67a53d0a5f745d5d642399df7))
+
+## [1.6.11](https://github.com/mittwald/flow/compare/1.6.10...1.6.11) (2026-11-24)
+
+**Note:** Version bump only for package @mittwald/flow-react-components
+
+## [1.6.10](https://github.com/mittwald/flow/compare/1.6.9...1.6.10) (2026-11-23)
+
+### Code Refactoring
+
+* **RangeCalendar:** register as flowComponent ([#3700](https://github.com/mittwald/flow/issues/3700)) ([1d7864e](https://github.com/mittwald/flow/commit/1d7864ede89243f462c0edf18cfc51616f7cf95e))
+
+## [1.6.9](https://github.com/mittwald/flow/compare/1.6.8...1.6.9) (2026-11-23)
+
+### Bug Fixes
+
+* **Remote:** keep the flowComponent type on generated remote components ([#3705](https://github.com/mittwald/flow/issues/3705)) ([4364a3a](https://github.com/mittwald/flow/commit/4364a3af81aacc8f2d2976dd7f638bbecdb45008))
+
+## [1.6.8](https://github.com/mittwald/flow/compare/1.6.7...1.6.8) (2026-11-23)
+
+### Code Refactoring
+
+* **Legend:** register as flowComponent ([#3688](https://github.com/mittwald/flow/issues/3688)) ([e608ff3](https://github.com/mittwald/flow/commit/e608ff33e789cb13067adc75734b2bddd3dd26d0))
+
+## [1.6.7](https://github.com/mittwald/flow/compare/1.6.6...1.6.7) (2026-11-23)
+
+### Bug Fixes
+
+* **DonutChart:** let the AccentBox content color reach the value, register as flowComponent ([#3689](https://github.com/mittwald/flow/issues/3689)) ([b94b27b](https://github.com/mittwald/flow/commit/b94b27b7e23acd53e60b9727c16523a5d4588090))
+
+### Code Refactoring
+
+* **AvatarStack:** register as flowComponent ([#3692](https://github.com/mittwald/flow/issues/3692)) ([4f10a2e](https://github.com/mittwald/flow/commit/4f10a2ef8bbc7c9795c00f76c7584696a5e46980))
+* **Breadcrumb:** register as flowComponent ([#3693](https://github.com/mittwald/flow/issues/3693)) ([54053c8](https://github.com/mittwald/flow/commit/54053c821a699d765a525a958dce53c4d396cb2f))
+* **Flex:** register as flowComponent ([#3701](https://github.com/mittwald/flow/issues/3701)) ([20f92da](https://github.com/mittwald/flow/commit/20f92da345f32afc0808056277065662d335235e))
+* **HeaderNavigation:** register as flowComponent ([#3696](https://github.com/mittwald/flow/issues/3696)) ([a267d69](https://github.com/mittwald/flow/commit/a267d698de2133a9e1e31e7523b94ef560b18e30))
+* **ImageCropper:** register as flowComponent ([#3698](https://github.com/mittwald/flow/issues/3698)) ([8164cf7](https://github.com/mittwald/flow/commit/8164cf79ac7402727fe94e40491559683da677f0))
+* **Markdown:** register as flowComponent ([#3699](https://github.com/mittwald/flow/issues/3699)) ([5d17cea](https://github.com/mittwald/flow/commit/5d17cea70bd649332f1cc4ed0c87dc82665953fe))
+* **SkeletonText:** register as flowComponent ([#3685](https://github.com/mittwald/flow/issues/3685)) ([c9ea2b6](https://github.com/mittwald/flow/commit/c9ea2b616723f754ecf9ff4f59d6b0a954f692a1))
+* **Table:** register as flowComponent ([#3702](https://github.com/mittwald/flow/issues/3702)) ([923df79](https://github.com/mittwald/flow/commit/923df79b7e2ec5f39edd0df4afc9fad868bf2192))
+
+## [1.6.6](https://github.com/mittwald/flow/compare/1.6.5...1.6.6) (2026-11-23)
+
+### Code Refactoring
+
+* **CodeBlock:** register as flowComponent ([#3681](https://github.com/mittwald/flow/issues/3681)) ([d429cdc](https://github.com/mittwald/flow/commit/d429cdcc5961f2033796bae2b57bb3fdc9abc7c0))
+
 ## [1.6.5](https://github.com/mittwald/flow/compare/1.6.4...1.6.5) (2026-11-22)
 
 ### Bug Fixes

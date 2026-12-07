@@ -3,3 +3,16 @@ labeled-value:
     value: "{size-rem.xs}"
   value-to-action-spacing:
     value: "{size-rem.xs}"
+
+  # The value is the highlight, the label body text (#3739).
+  value-color:
+    default:
+      value: "{text.highlight-color.default}"
+    light:
+      value: "{text.highlight-color.light}"
+    dark:
+      value: "{text.highlight-color.dark}"
+    light-static:
+      value: "{text.highlight-color.light-static}"
+    dark-static:
+      value: "{text.highlight-color.dark-static}"

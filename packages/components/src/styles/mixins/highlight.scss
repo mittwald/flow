@@ -1,0 +1,10 @@
+/* The highlight of #3739: the element and any Text in it take the highlight
+   color, also when a props context gives the Text an alpha color (AccentBox). */
+@mixin highlight($color) {
+  color: $color;
+
+  --text--color--dark: var(--text--highlight-color--dark);
+  --text--color--light: var(--text--highlight-color--light);
+  --text--color--dark-static: var(--text--highlight-color--dark-static);
+  --text--color--light-static: var(--text--highlight-color--light-static);
+}

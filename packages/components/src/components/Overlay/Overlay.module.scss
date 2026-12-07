@@ -18,7 +18,7 @@
   height: var(--visual-viewport-height);
   isolation: isolate;
   background: var(--overlay--backdrop-color);
-  backdrop-filter: blur(var(--blur));
+  backdrop-filter: blur(var(--blur--subtle));
 
   &[data-entering] {
     animation: overlay-fade var(--transition--duration--slow);
@@ -65,6 +65,6 @@
 @media (prefers-contrast: more), (prefers-reduced-transparency) {
   .overlay {
     backdrop-filter: none;
-    background-color: var(--dark--color--600);
+    background-color: var(--dark--color--strong--300);
   }
 }

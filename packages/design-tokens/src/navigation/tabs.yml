@@ -19,12 +19,15 @@ tabs:
     pressed:
       value: "{neutral-soft-background-color.pressed}"
     selected:
-      value: "{neutral.color.100}"
+      value: "{elevation.color.100}"
   color:
     default:
       value: "{neutral-soft-content-color}"
     disabled:
       value: "{disabled-soft-content-color}"
+    # Selected is bold, so it takes the highlight (#3739)
+    selected:
+      value: "{neutral-soft-content-highlight-color}"
   font-weight:
     selected:
       value: "{font-weight.bold}"

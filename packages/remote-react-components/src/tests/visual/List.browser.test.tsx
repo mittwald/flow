@@ -410,11 +410,12 @@ test.skipIf(crossVersion({ below: listComparableFrom })).each(testEnvironments)(
 );
 
 test.skipIf(crossVersion({ below: listComparableFrom })).each(testEnvironments)(
-  "List edge cases - list view (%s)",
+  "List edge cases (%s)",
   async ({
     testScreenshot,
     render,
     components: {
+      Flex,
       typedList,
       ListItemView,
       Avatar,
@@ -423,9 +424,10 @@ test.skipIf(crossVersion({ below: listComparableFrom })).each(testEnvironments)(
       ContextMenu,
       Text,
       Content,
+      Badge,
     },
   }) => {
-    function Wrapper() {
+    function ListViewCase() {
       const List = typedList<{
         id: string;
         name: string;
@@ -467,9 +469,77 @@ test.skipIf(crossVersion({ below: listComparableFrom })).each(testEnvironments)(
       );
     }
 
-    await render(<Wrapper />);
+    function ColumnLayoutCase() {
+      const List = typedList<{
+        id: string;
+        name: string;
+        content: string;
+      }>();
 
-    await testScreenshot("List edge cases - list view");
+      return (
+        <List.List aria-label="list" getItemId={(i) => i.id}>
+          <List.StaticData
+            data={[
+              {
+                id: "1",
+                name: "LukeSkywalkerLukeSkywalkerLukeSkywalkerLukeSkywalkerLukeSkywalkerLukeSkywalkerLukeSkywalkerLukeSkywalkerLukeSkywalkerLukeSkywalkerLukeSkywalkerLukeSkywalker",
+                content:
+                  "ContentContentContentContentContentContentContentContentContentContent",
+              },
+            ]}
+          />
+          <List.Item showList={false} textValue={(i) => i.name}>
+            {(i) => (
+              <ListItemView m={[3, 1]}>
+                <Avatar>
+                  <Initials>{i.name}</Initials>
+                </Avatar>
+                <Heading>{i.name}</Heading>
+                <Content>{i.content}</Content>
+                <ContextMenu />
+              </ListItemView>
+            )}
+          </List.Item>
+        </List.List>
+      );
+    }
+
+    function WrappingBadgesCase() {
+      const List = typedList<{ id: string; name: string }>();
+
+      return (
+        <List.List aria-label="list" getItemId={(i) => i.id}>
+          <List.StaticData data={[{ id: "1", name: "Luke Skywalker" }]} />
+          <List.Item textValue={(i) => i.name}>
+            {(i) => (
+              <ListItemView>
+                <Heading>
+                  {i.name}
+                  <Badge>Jedi Knight of the Galactic Republic</Badge>
+                  <Badge>
+                    Member of the Rebel Alliance since the Battle of Yavin
+                  </Badge>
+                  <Badge>
+                    Pilot of Red Five in the attack on the first Death Star
+                  </Badge>
+                  <Badge>Son of Anakin Skywalker and Padmé Amidala</Badge>
+                </Heading>
+              </ListItemView>
+            )}
+          </List.Item>
+        </List.List>
+      );
+    }
+
+    await render(
+      <Flex direction="column" gap="m">
+        <ListViewCase />
+        <ColumnLayoutCase />
+        <WrappingBadgesCase />
+      </Flex>,
+    );
+
+    await testScreenshot("List edge cases");
   },
 );
 
@@ -538,62 +608,6 @@ test.skipIf(crossVersion({ below: listComparableFrom })).each(testEnvironments)(
     await render(<Wrapper />);
 
     await testScreenshot("List edge cases - tile view");
-  },
-);
-
-test.skipIf(crossVersion({ below: listComparableFrom })).each(testEnvironments)(
-  "List edge cases - column layout (%s)",
-  async ({
-    testScreenshot,
-    render,
-    components: {
-      typedList,
-      ListItemView,
-      Avatar,
-      Initials,
-      Heading,
-      ContextMenu,
-      Content,
-    },
-  }) => {
-    function Wrapper() {
-      const List = typedList<{
-        id: string;
-        name: string;
-        content: string;
-      }>();
-
-      return (
-        <List.List aria-label="list" getItemId={(i) => i.id}>
-          <List.StaticData
-            data={[
-              {
-                id: "1",
-                name: "LukeSkywalkerLukeSkywalkerLukeSkywalkerLukeSkywalkerLukeSkywalkerLukeSkywalkerLukeSkywalkerLukeSkywalkerLukeSkywalkerLukeSkywalkerLukeSkywalkerLukeSkywalker",
-                content:
-                  "ContentContentContentContentContentContentContentContentContentContent",
-              },
-            ]}
-          />
-          <List.Item showList={false} textValue={(i) => i.name}>
-            {(i) => (
-              <ListItemView m={[3, 1]}>
-                <Avatar>
-                  <Initials>{i.name}</Initials>
-                </Avatar>
-                <Heading>{i.name}</Heading>
-                <Content>{i.content}</Content>
-                <ContextMenu />
-              </ListItemView>
-            )}
-          </List.Item>
-        </List.List>
-      );
-    }
-
-    await render(<Wrapper />);
-
-    await testScreenshot("List edge cases - column layout");
   },
 );
 

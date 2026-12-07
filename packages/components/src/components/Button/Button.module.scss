@@ -1,6 +1,7 @@
 @use "@/styles/mixins/ellipsis";
 @use "@/styles/mixins/focus";
 @use "@/styles/mixins/avatarButton";
+@use "@/styles/mixins/hoverOverlay";
 @use "@/styles/mixins/skeleton";
 
 .button {
@@ -252,14 +253,22 @@
     background: none;
     height: fit-content;
 
-    &:hover:where(:not([data-readonly])) .image {
-      background: var(--button--dark-plain-background-color--hover);
-      filter: brightness(var(--image-button--brightness--hover));
+    @include hoverOverlay.layer;
+
+    &::after {
+      border-radius: 0;
     }
 
-    &[data-pressed]:where(:not([data-readonly])) .image {
-      background: var(--button--dark-plain-background-color--pressed);
-      filter: brightness(var(--image-button--brightness--pressed));
+    &:has(:global(.flow--image--rounded-corners))::after {
+      border-radius: var(--image--corner-radius);
+    }
+
+    &:hover:where(:not([data-readonly])) {
+      @include hoverOverlay.hovered;
+    }
+
+    &[data-pressed]:where(:not([data-readonly])) {
+      @include hoverOverlay.pressed;
     }
 
     .image {

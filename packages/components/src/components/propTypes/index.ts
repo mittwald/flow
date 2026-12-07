@@ -1,10 +1,12 @@
 import type { TextProps } from "@/components/Text";
+import type { TruncateProps } from "@/components/Truncate";
 import type { ButtonProps } from "@/components/Button";
 import type { IconProps } from "@/components/Icon";
 import type { LabelProps } from "@/components/Label";
 import type { ContentProps } from "@/components/Content";
 import type { LayoutCardProps } from "@/components/LayoutCard";
 import type { LinkProps } from "@/components/Link";
+import type { LegendProps } from "@/components/Legend";
 import type { LightBoxProps } from "@/components/LightBox";
 import type { FieldErrorProps } from "@/components/FieldError";
 import type { FieldDescriptionProps } from "@/components/FieldDescription";
@@ -27,7 +29,9 @@ import type { AvatarStackProps } from "@/components/AvatarStack";
 import type { InlineCodeProps } from "@/components/InlineCode";
 import type { BreadcrumbProps } from "@/components/Breadcrumb";
 import type { BigNumberProps } from "@/components/BigNumber";
+import type { LabeledValueProps } from "@/components/LabeledValue";
 import type { DonutChartProps } from "@/components/DonutChart";
+import type { SkeletonModeProps } from "@/components/SkeletonMode";
 import type { ActionProps } from "@/components/Action";
 import type {
   ContextMenuProps,
@@ -51,6 +55,7 @@ import type { TabProps, TabsProps, TabTitleProps } from "@/components/Tabs";
 import type { ModalProps, ModalTriggerProps } from "@/components/Modal";
 import type { SectionProps } from "@/components/Section";
 import type { SeparatorProps } from "@/components/Separator";
+import type { SkeletonProps } from "@/components/Skeleton";
 import type { SkeletonTextProps } from "@/components/SkeletonText";
 import type { SliderProps } from "@/components/Slider";
 import type { CounterBadgeProps } from "@/components/CounterBadge";
@@ -70,6 +75,7 @@ import type { DatePickerProps } from "@/components/DatePicker";
 import type * as Aria from "react-aria-components";
 import type { DateRangePickerProps } from "@/components/DateRangePicker";
 import type { TimeFieldProps } from "@/components/TimeField";
+import type { TooltipProps, TooltipTriggerProps } from "@/components/Tooltip";
 import type { ListSummaryProps } from "@/components/List/components/ListSummary/ListSummary";
 import type { SegmentedControlProps } from "@/components/SegmentedControl";
 import type { SegmentProps } from "@/components/SegmentedControl/components/Segment";
@@ -92,7 +98,9 @@ import type {
   DialogTriggerProps,
   MenuTriggerProps,
 } from "@/components/OverlayTrigger";
+import type { OverlayContentProps } from "@/components/Overlay";
 import type { ProgressBarProps } from "@/components/ProgressBar";
+import type { RangeCalendarProps } from "@/components/Calendar";
 import type { FileDropZoneProps } from "@/components/FileDropZone";
 import type { NavigationProps } from "@/components/Navigation";
 import type { NavigationGroupProps } from "@/components/Navigation/components/NavigationGroup";
@@ -107,6 +115,7 @@ import type { RatingProps } from "@/components/Rating";
 import type { RatingSegmentProps } from "@/components/Rating/components/RatingSegment";
 import type { CodeEditorProps } from "@/components/CodeEditor";
 import type { KbdProps } from "@/components/Kbd/Kbd";
+import type { ItemActionProps } from "@/components/ItemAction";
 import type { AccordionProps } from "@/components/Accordion";
 import type { AccordionGroupProps } from "@/components/AccordionGroup";
 import type { ChatProps } from "@/components/Chat";
@@ -136,6 +145,7 @@ export interface FlowComponentPropsTypes {
   Badge: BadgeProps;
   BigNumber: BigNumberProps;
   Breadcrumb: BreadcrumbProps;
+  SkeletonMode: SkeletonModeProps;
   Button: ButtonProps;
   CodeBlock: CodeBlockProps;
   CodeEditor: CodeEditorProps;
@@ -174,9 +184,12 @@ export interface FlowComponentPropsTypes {
   Image: ImageProps;
   ImageCropper: ImageCropperProps;
   Initials: InitialsProps;
+  ItemAction: ItemActionProps;
   InlineCode: InlineCodeProps;
   Label: LabelProps;
+  LabeledValue: LabeledValueProps;
   LayoutCard: LayoutCardProps;
+  Legend: LegendProps;
   LightBox: LightBoxProps;
   LightBoxGallery: LightBoxGalleryProps;
   LightBoxGalleryItem: LightBoxGalleryItemProps;
@@ -199,6 +212,7 @@ export interface FlowComponentPropsTypes {
   NumberField: NumberFieldProps;
   Option: OptionProps;
   Options: OptionsProps;
+  OverlayContent: OverlayContentProps;
   Popover: PopoverProps;
   PopoverTrigger: PopoverTriggerProps;
   PasswordCreationField: PasswordCreationFieldProps;
@@ -206,6 +220,7 @@ export interface FlowComponentPropsTypes {
   Radio: RadioProps;
   RadioButton: RadioButtonProps;
   RadioGroup: RadioGroupProps;
+  RangeCalendar: RangeCalendarProps;
   Rating: RatingProps;
   RatingSegment: RatingSegmentProps;
   SearchField: SearchFieldProps;
@@ -216,6 +231,7 @@ export interface FlowComponentPropsTypes {
   Select: SelectProps;
   Kbd: KbdProps;
   SectionHeader: SectionHeaderProps;
+  Skeleton: SkeletonProps;
   SkeletonText: SkeletonTextProps;
   Slider: SliderProps;
   Switch: SwitchProps;
@@ -227,6 +243,9 @@ export interface FlowComponentPropsTypes {
   TextArea: TextAreaProps;
   TextField: TextFieldProps;
   TimeField: TimeFieldProps;
+  Tooltip: TooltipProps;
+  TooltipTrigger: TooltipTriggerProps;
+  Truncate: TruncateProps;
 }
 
 const propsContextSupportingComponentsMap: Record<
@@ -250,6 +269,7 @@ const propsContextSupportingComponentsMap: Record<
   Badge: true,
   BigNumber: true,
   Breadcrumb: true,
+  SkeletonMode: true,
   Button: true,
   CodeBlock: true,
   CodeEditor: true,
@@ -288,10 +308,13 @@ const propsContextSupportingComponentsMap: Record<
   Image: true,
   ImageCropper: true,
   Initials: true,
+  ItemAction: true,
   InlineCode: true,
   Kbd: true,
   Label: true,
+  LabeledValue: true,
   LayoutCard: true,
+  Legend: true,
   LightBox: true,
   LightBoxGallery: true,
   LightBoxGalleryItem: true,
@@ -315,12 +338,14 @@ const propsContextSupportingComponentsMap: Record<
   Radio: true,
   Option: true,
   Options: true,
+  OverlayContent: true,
   Popover: true,
   PopoverTrigger: true,
   PasswordCreationField: true,
   ProgressBar: true,
   RadioButton: true,
   RadioGroup: true,
+  RangeCalendar: true,
   Rating: true,
   RatingSegment: true,
   SearchField: true,
@@ -330,6 +355,7 @@ const propsContextSupportingComponentsMap: Record<
   Segment: true,
   SegmentedControl: true,
   Select: true,
+  Skeleton: true,
   SkeletonText: true,
   Slider: true,
   Switch: true,
@@ -342,6 +368,9 @@ const propsContextSupportingComponentsMap: Record<
   TextArea: true,
   TextField: true,
   TimeField: true,
+  Tooltip: true,
+  TooltipTrigger: true,
+  Truncate: true,
 };
 
 export const propsContextSupportingComponents = Object.keys(

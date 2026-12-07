@@ -2,7 +2,7 @@
 .shell {
   container-type: inline-size;
   height: 100%;
-  background: var(--texture--grain), var(--color--background-gradient);
+  background: var(--texture--grain), var(--background-gradient--color);
   background-blend-mode: overlay, normal;
 }
 
@@ -17,7 +17,7 @@
 }
 
 /*
- * The wordmark rides on `currentColor` through a CSS mask, so it follows the
+ * The wordmark takes the highlight color through a CSS mask, so it follows the
  * theme. Swap the masked SVG for your own logo.
  */
 .logo {
@@ -27,7 +27,7 @@
 
   /* Extra breathing room between the wordmark and the navigation below it. */
   margin-block-end: var(--size-px--m);
-  background: currentcolor;
+  background: var(--text--highlight-color--default);
   mask: url("./mittwald.svg") no-repeat left center / contain;
   -webkit-mask: url("./mittwald.svg") no-repeat left center / contain;
 }

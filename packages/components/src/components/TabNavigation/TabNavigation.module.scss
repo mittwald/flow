@@ -13,6 +13,9 @@
     flex: 1 1 auto;
     min-width: 0;
     overflow-x: clip;
+
+    /* The height of a tab, also without links or link content */
+    min-height: calc(2 * var(--tab-navigation--padding) + 1lh);
   }
 
   .item {
@@ -50,6 +53,7 @@
 
     &[aria-current] {
       background-color: var(--tab-navigation--background-color--current);
+      color: var(--tab-navigation--current-color);
       font-weight: var(--tab-navigation--font-weight--current);
     }
   }
@@ -103,6 +107,7 @@
     &.current,
     &.current:hover {
       background-color: var(--tab-navigation--background-color--current);
+      color: var(--tab-navigation--current-color);
       font-weight: var(--tab-navigation--font-weight--current);
     }
   }
