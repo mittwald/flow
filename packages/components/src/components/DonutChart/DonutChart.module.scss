@@ -1,3 +1,4 @@
+@use "@/styles/mixins/highlight";
 @use "@/styles/mixins/skeleton";
 
 .donutChart {
@@ -34,6 +35,8 @@
     text-align: center;
     overflow-wrap: anywhere;
     padding: var(--donut-chart--padding--m);
+
+    @include highlight.highlight(var(--donut-chart--value-color));
   }
 
   &.size-l {

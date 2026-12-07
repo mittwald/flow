@@ -1,7 +1,26 @@
+# Body text runs in the brand's primary text color, headings and emphasis in
+# its highlight (#3739): content.200 and content.300, and strong.300 (72 %)
+# and strong.100 (100 %) of the alpha groups.
 text:
   color:
     default:
-      value: "{neutral.color.1100}"
+      value: "{content.color.200}"
+    light:
+      value: "{light.color.strong.300}"
+    dark:
+      value: "{dark.color.strong.300}"
+    light-static:
+      value: "{light-static.color.strong.300}"
+    dark-static:
+      value: "{dark-static.color.strong.300}"
+    disabled:
+      value: "{disabled-plain-content-color}"
+
+  # Emphasis (`<strong>`, `<b>`): highlight color, and bold, so it does not
+  # rely on color alone (WCAG 1.4.1).
+  highlight-color:
+    default:
+      value: "{content.color.300}"
     light:
       value: "{light-plain-content-color}"
     dark:
@@ -10,8 +29,6 @@ text:
       value: "{light-static-plain-content-color}"
     dark-static:
       value: "{dark-static-plain-content-color}"
-    disabled:
-      value: "{disabled-plain-content-color}"
 
   blockquote-border-width:
     value: "{border-width.300}"

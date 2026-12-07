@@ -1,7 +1,7 @@
 .page {
   /* Container-relative here; use 100dvh in a real full-page app. */
   height: 100%;
-  background: var(--texture--grain), var(--color--background-gradient);
+  background: var(--texture--grain), var(--background-gradient--color);
   background-blend-mode: overlay, normal;
 }
 
@@ -11,7 +11,7 @@
 }
 
 /*
- * The wordmark rides on `currentColor` through a CSS mask, so it follows the
+ * The wordmark takes the highlight color through a CSS mask, so it follows the
  * theme (dark on light, light on dark). Swap the masked SVG for your own logo.
  */
 .logo {
@@ -19,7 +19,7 @@
   width: 18rem;
   max-width: 100%;
   aspect-ratio: 300 / 57;
-  background: currentcolor;
+  background: var(--text--highlight-color--default);
   mask: url("./mittwald.svg") no-repeat center / contain;
   -webkit-mask: url("./mittwald.svg") no-repeat center / contain;
 }
