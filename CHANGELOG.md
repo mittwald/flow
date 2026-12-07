@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.12](https://github.com/mittwald/flow/compare/1.8.11...1.8.12) (2026-12-07)
+
+### Bug Fixes
+
+* **FileField:** keep the hidden file input out of tab order and a11y tree ([#3774](https://github.com/mittwald/flow/issues/3774)) ([4fbb5ff](https://github.com/mittwald/flow/commit/4fbb5ff0909445eee4762aa72e27286ba126ff93))
+
 ## [1.8.11](https://github.com/mittwald/flow/compare/1.8.10...1.8.11) (2026-12-07)
 
 ### Code Refactoring
