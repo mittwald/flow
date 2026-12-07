@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.9.0-next.7](https://github.com/mittwald/flow/compare/1.9.0-next.6...1.9.0-next.7) (2026-12-07)
+
+### Features
+
+* **Badge:** support the brand gradients ([cbb3837](https://github.com/mittwald/flow/commit/cbb38377406f325cc2e5139dee10df6b3766d81f)), closes [#3679](https://github.com/mittwald/flow/issues/3679)
+
+### Documentation
+
+* state the Component page spine in the agent guides ([#3717](https://github.com/mittwald/flow/issues/3717)) ([af598b4](https://github.com/mittwald/flow/commit/af598b49104d42440629770cdd64ff2e848f4e25))
+
 ## [1.9.0-next.6](https://github.com/mittwald/flow/compare/1.9.0-next.5...1.9.0-next.6) (2026-12-07)
 
 ### Features
