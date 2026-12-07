@@ -3,6 +3,56 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.13](https://github.com/mittwald/flow/compare/1.8.12...1.8.13) (2026-12-07)
+
+### Bug Fixes
+
+* **Button:** cut the CounterBadge out instead of ringing it ([#3771](https://github.com/mittwald/flow/issues/3771)) ([54e8d21](https://github.com/mittwald/flow/commit/54e8d211a61a25c2c208b078a49d2777563659e4))
+
+## [1.8.12](https://github.com/mittwald/flow/compare/1.8.11...1.8.12) (2026-12-07)
+
+**Note:** Version bump only for package @mittwald/flow-remote-react-components
+
+## [1.8.11](https://github.com/mittwald/flow/compare/1.8.10...1.8.11) (2026-12-07)
+
+### Code Refactoring
+
+* **CartesianChart:** register chart children as flowComponents ([#3706](https://github.com/mittwald/flow/issues/3706)) ([e653bcc](https://github.com/mittwald/flow/commit/e653bccdb6aa45b7cf5ae198a9350f3b3c2b1a82))
+
+## [1.8.10](https://github.com/mittwald/flow/compare/1.8.9...1.8.10) (2026-12-07)
+
+### Code Refactoring
+
+* **Tabs:** register Tab and TabTitle as flowComponent ([#3703](https://github.com/mittwald/flow/issues/3703)) ([a891c28](https://github.com/mittwald/flow/commit/a891c28d6d8612ad1d2fa75a58fc4b9dfe6f2935))
+
+## [1.8.9](https://github.com/mittwald/flow/compare/1.8.8...1.8.9) (2026-12-07)
+
+### Bug Fixes
+
+* **Modal:** name the dialog by its title only, or by an IllustratedMessage heading ([46bb9f9](https://github.com/mittwald/flow/commit/46bb9f91211a98e8fd4c1e5865ccd7428ddd3b7e))
+
+## [1.8.8](https://github.com/mittwald/flow/compare/1.8.7...1.8.8) (2026-12-07)
+
+### Code Refactoring
+
+* **Overlay:** regenerate remote OverlayContent as &quot;layout&quot; ([a1a23c0](https://github.com/mittwald/flow/commit/a1a23c0f0666b4dfac9480907f65c669454f94f9)), closes [#3428](https://github.com/mittwald/flow/issues/3428)
+
+## [1.8.7](https://github.com/mittwald/flow/compare/1.8.6...1.8.7) (2026-12-07)
+
+### Code Refactoring
+
+* **SkeletonMode:** register as flowComponent ([#3707](https://github.com/mittwald/flow/issues/3707)) ([94d28f8](https://github.com/mittwald/flow/commit/94d28f82c197e4a4059accdb3c52401ccf802a69))
+
+## [1.8.6](https://github.com/mittwald/flow/compare/1.8.5...1.8.6) (2026-12-07)
+
+**Note:** Version bump only for package @mittwald/flow-remote-react-components
+
+## [1.8.5](https://github.com/mittwald/flow/compare/1.8.4...1.8.5) (2026-12-07)
+
+### Code Refactoring
+
+* **Truncate:** register as flowComponent ([#3686](https://github.com/mittwald/flow/issues/3686)) ([6168ab7](https://github.com/mittwald/flow/commit/6168ab70111d93d18bc2f8ce13ced8f94ac62ff3))
+
 ## [1.8.4](https://github.com/mittwald/flow/compare/1.8.3...1.8.4) (2026-12-07)
 
 ### Bug Fixes

@@ -3,6 +3,61 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.13](https://github.com/mittwald/flow/compare/1.8.12...1.8.13) (2026-12-07)
+
+### Bug Fixes
+
+* **Button:** cut the CounterBadge out instead of ringing it ([#3771](https://github.com/mittwald/flow/issues/3771)) ([54e8d21](https://github.com/mittwald/flow/commit/54e8d211a61a25c2c208b078a49d2777563659e4))
+
+## [1.8.12](https://github.com/mittwald/flow/compare/1.8.11...1.8.12) (2026-12-07)
+
+### Bug Fixes
+
+* **FileField:** keep the hidden file input out of tab order and a11y tree ([#3774](https://github.com/mittwald/flow/issues/3774)) ([4fbb5ff](https://github.com/mittwald/flow/commit/4fbb5ff0909445eee4762aa72e27286ba126ff93))
+
+## [1.8.11](https://github.com/mittwald/flow/compare/1.8.10...1.8.11) (2026-12-07)
+
+### Code Refactoring
+
+* **CartesianChart:** register chart children as flowComponents ([#3706](https://github.com/mittwald/flow/issues/3706)) ([e653bcc](https://github.com/mittwald/flow/commit/e653bccdb6aa45b7cf5ae198a9350f3b3c2b1a82))
+
+## [1.8.10](https://github.com/mittwald/flow/compare/1.8.9...1.8.10) (2026-12-07)
+
+### Code Refactoring
+
+* **Tabs:** register Tab and TabTitle as flowComponent ([#3703](https://github.com/mittwald/flow/issues/3703)) ([a891c28](https://github.com/mittwald/flow/commit/a891c28d6d8612ad1d2fa75a58fc4b9dfe6f2935))
+
+## [1.8.9](https://github.com/mittwald/flow/compare/1.8.8...1.8.9) (2026-12-07)
+
+### Bug Fixes
+
+* **Modal:** name the dialog by its title only, or by an IllustratedMessage heading ([46bb9f9](https://github.com/mittwald/flow/commit/46bb9f91211a98e8fd4c1e5865ccd7428ddd3b7e))
+
+## [1.8.8](https://github.com/mittwald/flow/compare/1.8.7...1.8.8) (2026-12-07)
+
+### Code Refactoring
+
+* **Overlay:** reference the deprecation issue in the plain-FC comments ([229617c](https://github.com/mittwald/flow/commit/229617cbfc09b1d36058db3a11b7c80a32778bd0)), closes [#3428](https://github.com/mittwald/flow/issues/3428)
+* **Overlay:** register OverlayContent as flowComponent ([5db02a6](https://github.com/mittwald/flow/commit/5db02a69ebfc74fb2bdb780652b7187a8a75c4a8)), closes [#3428](https://github.com/mittwald/flow/issues/3428)
+
+## [1.8.7](https://github.com/mittwald/flow/compare/1.8.6...1.8.7) (2026-12-07)
+
+### Code Refactoring
+
+* **SkeletonMode:** register as flowComponent ([#3707](https://github.com/mittwald/flow/issues/3707)) ([94d28f8](https://github.com/mittwald/flow/commit/94d28f82c197e4a4059accdb3c52401ccf802a69))
+
+## [1.8.6](https://github.com/mittwald/flow/compare/1.8.5...1.8.6) (2026-12-07)
+
+### Bug Fixes
+
+* **components:** hover avatars and image buttons like AccentBox ([#3762](https://github.com/mittwald/flow/issues/3762)) ([eda5c30](https://github.com/mittwald/flow/commit/eda5c3047b6b88f71a206bef718354be4ace312e))
+
+## [1.8.5](https://github.com/mittwald/flow/compare/1.8.4...1.8.5) (2026-12-07)
+
+### Code Refactoring
+
+* **Truncate:** register as flowComponent ([#3686](https://github.com/mittwald/flow/issues/3686)) ([6168ab7](https://github.com/mittwald/flow/commit/6168ab70111d93d18bc2f8ce13ced8f94ac62ff3))
+
 ## [1.8.4](https://github.com/mittwald/flow/compare/1.8.3...1.8.4) (2026-12-07)
 
 ### Bug Fixes
