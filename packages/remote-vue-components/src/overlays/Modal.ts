@@ -8,6 +8,7 @@ import {
   Div,
   Header,
   Heading,
+  IllustratedMessage,
   OverlayContent,
   Section,
   Text,
@@ -92,11 +93,12 @@ const styles = {
  */
 const withHeaderChrome = (
   heading: VNode,
+  titleId: string,
   closeLabel: string,
   showCloseButton: boolean | undefined,
 ): VNode =>
   withSlotContent(heading, (title) => [
-    h(Div, { class: styles.headerTitle }, () => title),
+    h(Div, { id: titleId, class: styles.headerTitle }, () => title),
     h(ClearPropsContext, null, () =>
       h(Action, { closeModal: { bypassConfirmation: true } }, () =>
         h(
@@ -309,12 +311,13 @@ export const Modal = defineComponent({
 
     const language = useLanguage();
     /*
-     * The dialog is labelled by its own heading, so the two need an id they
-     * agree on. Flow generates one with `useId`; `useId` exists in Vue too,
-     * and both sides end up with an id the host rewrites anyway — what has to
-     * match is that the heading carries one at all.
+     * The dialog is labelled by the title of its heading, else by the heading
+     * of an `IllustratedMessage`. Flow generates the ids with `useId`; both
+     * sides end up with ids the host rewrites anyway — what has to match is
+     * which elements carry one.
      */
-    const headingId = useId();
+    const headingTitleId = useId();
+    const illustratedMessageHeadingId = useId();
     /*
      * Three ways to own the state, in Flow's order of precedence: a
      * controller the app passes, the controller of a surrounding trigger, or
@@ -348,15 +351,44 @@ export const Modal = defineComponent({
       () => props.confirmOnClose,
     );
 
+    /*
+     * Flow's props context names `IllustratedMessage` for the whole modal, so
+     * it reaches one inside a `Section` too.
+     */
+    const illustratedMessageRules: ChildRules = (child) =>
+      child.type === IllustratedMessage
+        ? {
+            children: (grandChild) =>
+              grandChild.type === Heading
+                ? { props: { id: illustratedMessageHeadingId } }
+                : undefined,
+          }
+        : undefined;
+
+    const contentRules: ChildRules = (child) => {
+      const rule = illustratedMessageRules(child) ?? nestedHeadingRules(child);
+      const nested = rule?.children;
+      return child.type === Section && nested
+        ? {
+            ...rule,
+            children: (grandChild) =>
+              illustratedMessageRules(grandChild) ?? nested(grandChild),
+          }
+        : rule;
+    };
+
     /* Flow's props context for the modal's children, rule for rule. */
     const childRules: ChildRules = (child) => {
       if (child.type === Heading) {
-        return { props: { class: styles.header, level: 2, id: headingId } };
+        return { props: { class: styles.header, level: 2 } };
+      }
+      if (child.type === IllustratedMessage) {
+        return illustratedMessageRules(child);
       }
       if (child.type === Content) {
         return {
           props: { class: styles.content },
-          children: nestedHeadingRules,
+          children: contentRules,
         };
       }
       if (child.type === ColumnLayout) {
@@ -413,9 +445,15 @@ export const Modal = defineComponent({
         childRules,
       ).map((child) =>
         child.type === Heading
-          ? withHeaderChrome(child, texts.close, props.showCloseButton)
+          ? withHeaderChrome(
+              child,
+              headingTitleId,
+              texts.close,
+              props.showCloseButton,
+            )
           : child,
       );
+      const hasHeading = children.some((child) => child.type === Heading);
 
       if (controller.value.confirmOnClose.value) {
         children.push(h(ConfirmCloseModal, { parent: controller.value }));
@@ -429,7 +467,9 @@ export const Modal = defineComponent({
             class: className,
             isOpen: props.isOpen ?? controller.value.isOpen.value,
             isDismissable: props.isDismissable,
-            "aria-labelledby": headingId,
+            "aria-labelledby": hasHeading
+              ? headingTitleId
+              : illustratedMessageHeadingId,
             onOpenChange: controller.value.setOpen,
           },
           () => children,
