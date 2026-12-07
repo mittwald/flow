@@ -1,31 +1,35 @@
+@use "@/styles/mixins/hoverOverlay";
+
 @mixin avatarButton {
   &:has(.avatar) {
     padding: 0;
     background: none;
     width: fit-content;
     position: relative;
+    isolation: isolate;
     border-radius: var(--corner-radius--round);
 
     .avatar {
-      transition-property: filter;
-      transition-duration: var(--transition--duration--default);
+      @include hoverOverlay.layer;
     }
 
     .icon {
       opacity: 0;
       position: absolute;
+      z-index: 1;
       width: 70%;
       height: 70%;
       top: 15%;
       inset-inline-start: 15%;
       color: var(--image-button--hover-icon-color);
+      filter: drop-shadow(var(--image-button--hover-icon-shadow));
       transition-property: opacity;
       transition-duration: var(--transition--duration--default);
     }
 
     &:hover {
       .avatar {
-        filter: brightness(var(--image-button--brightness--hover));
+        @include hoverOverlay.hovered;
       }
 
       .icon {
@@ -35,7 +39,7 @@
 
     &[data-pressed] {
       .avatar {
-        filter: brightness(var(--image-button--brightness--pressed));
+        @include hoverOverlay.pressed;
       }
 
       .icon {
