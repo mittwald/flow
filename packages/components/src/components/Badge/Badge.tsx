@@ -27,6 +27,10 @@ import {
 export const badgeColors = [
   "neutral",
   ...decorativeColors,
+  "gradient-navy",
+  "gradient-sage",
+  "gradient-lilac",
+  "gradient-salmon",
   "success",
   "warning",
   "danger",
