@@ -433,6 +433,12 @@ export const SURFACE_CONTENT = [
     on: CONTENT_SURFACES,
   },
   {
+    // CodeEditor lint markers in the editor, their icons in the tooltip
+    kind: "ui",
+    tokens: ["code-editor.lint-color.*"],
+    on: ["form-control.background-color.*", "popover.background-color"],
+  },
+  {
     kind: "text",
     tokens: ["notification.*-heading-color"],
     on: ["notification.$1-background-color.*"],
