@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.15](https://github.com/mittwald/flow/compare/1.8.14...1.8.15) (2026-12-07)
+
+### Bug Fixes
+
+* **Form:** skip native constraint validation by default ([9d6c38b](https://github.com/mittwald/flow/commit/9d6c38b5b7f24f1ec482706b9b1882548bf417ef))
+
 ## [1.8.14](https://github.com/mittwald/flow/compare/1.8.13...1.8.14) (2026-12-07)
 
 ### Bug Fixes
