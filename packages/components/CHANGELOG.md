@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.11](https://github.com/mittwald/flow/compare/1.8.10...1.8.11) (2026-12-07)
+
+### Code Refactoring
+
+* **CartesianChart:** register chart children as flowComponents ([#3706](https://github.com/mittwald/flow/issues/3706)) ([e653bcc](https://github.com/mittwald/flow/commit/e653bccdb6aa45b7cf5ae198a9350f3b3c2b1a82))
+
 ## [1.8.10](https://github.com/mittwald/flow/compare/1.8.9...1.8.10) (2026-12-07)
 
 ### Code Refactoring
