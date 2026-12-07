@@ -103,8 +103,8 @@ test.each(testEnvironments)(
   },
 );
 
-// Navigation renders an ItemAction from 1.8.0-next.7.
-test.skipIf(crossVersion({ below: "1.8.0-next.7" })).each(testEnvironments)(
+// Navigation renders an ItemAction from 1.9.0-next.6.
+test.skipIf(crossVersion({ below: "1.9.0-next.6" })).each(testEnvironments)(
   "Navigation with item actions (%s)",
   async ({
     testScreenshot,
