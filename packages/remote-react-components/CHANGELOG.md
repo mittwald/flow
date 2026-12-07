@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.2](https://github.com/mittwald/flow/compare/1.8.1...1.8.2) (2026-12-07)
+
+### Code Refactoring
+
+* **LabeledValue:** register as flowComponent ([#3694](https://github.com/mittwald/flow/issues/3694)) ([d030e14](https://github.com/mittwald/flow/commit/d030e144f03621cc50a8bc4b2019cad54801a86d))
+
+## [1.8.1](https://github.com/mittwald/flow/compare/1.8.0...1.8.1) (2026-12-07)
+
+**Note:** Version bump only for package @mittwald/flow-remote-react-components
+
 ## [1.8.0](https://github.com/mittwald/flow/compare/1.8.0-next.8...1.8.0) (2026-12-03)
 
 ### Miscellaneous Chores

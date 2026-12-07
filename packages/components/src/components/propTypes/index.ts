@@ -28,6 +28,7 @@ import type { AvatarStackProps } from "@/components/AvatarStack";
 import type { InlineCodeProps } from "@/components/InlineCode";
 import type { BreadcrumbProps } from "@/components/Breadcrumb";
 import type { BigNumberProps } from "@/components/BigNumber";
+import type { LabeledValueProps } from "@/components/LabeledValue";
 import type { DonutChartProps } from "@/components/DonutChart";
 import type { ActionProps } from "@/components/Action";
 import type {
@@ -52,6 +53,7 @@ import type { TabsProps } from "@/components/Tabs";
 import type { ModalProps, ModalTriggerProps } from "@/components/Modal";
 import type { SectionProps } from "@/components/Section";
 import type { SeparatorProps } from "@/components/Separator";
+import type { SkeletonProps } from "@/components/Skeleton";
 import type { SkeletonTextProps } from "@/components/SkeletonText";
 import type { SliderProps } from "@/components/Slider";
 import type { CounterBadgeProps } from "@/components/CounterBadge";
@@ -71,6 +73,7 @@ import type { DatePickerProps } from "@/components/DatePicker";
 import type * as Aria from "react-aria-components";
 import type { DateRangePickerProps } from "@/components/DateRangePicker";
 import type { TimeFieldProps } from "@/components/TimeField";
+import type { TooltipProps, TooltipTriggerProps } from "@/components/Tooltip";
 import type { ListSummaryProps } from "@/components/List/components/ListSummary/ListSummary";
 import type { SegmentedControlProps } from "@/components/SegmentedControl";
 import type { SegmentProps } from "@/components/SegmentedControl/components/Segment";
@@ -180,6 +183,7 @@ export interface FlowComponentPropsTypes {
   ItemAction: ItemActionProps;
   InlineCode: InlineCodeProps;
   Label: LabelProps;
+  LabeledValue: LabeledValueProps;
   LayoutCard: LayoutCardProps;
   Legend: LegendProps;
   LightBox: LightBoxProps;
@@ -222,6 +226,7 @@ export interface FlowComponentPropsTypes {
   Select: SelectProps;
   Kbd: KbdProps;
   SectionHeader: SectionHeaderProps;
+  Skeleton: SkeletonProps;
   SkeletonText: SkeletonTextProps;
   Slider: SliderProps;
   Switch: SwitchProps;
@@ -232,6 +237,8 @@ export interface FlowComponentPropsTypes {
   TextArea: TextAreaProps;
   TextField: TextFieldProps;
   TimeField: TimeFieldProps;
+  Tooltip: TooltipProps;
+  TooltipTrigger: TooltipTriggerProps;
 }
 
 const propsContextSupportingComponentsMap: Record<
@@ -297,6 +304,7 @@ const propsContextSupportingComponentsMap: Record<
   InlineCode: true,
   Kbd: true,
   Label: true,
+  LabeledValue: true,
   LayoutCard: true,
   Legend: true,
   LightBox: true,
@@ -338,6 +346,7 @@ const propsContextSupportingComponentsMap: Record<
   Segment: true,
   SegmentedControl: true,
   Select: true,
+  Skeleton: true,
   SkeletonText: true,
   Slider: true,
   Switch: true,
@@ -349,6 +358,8 @@ const propsContextSupportingComponentsMap: Record<
   TextArea: true,
   TextField: true,
   TimeField: true,
+  Tooltip: true,
+  TooltipTrigger: true,
 };
 
 export const propsContextSupportingComponents = Object.keys(
