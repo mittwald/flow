@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.9](https://github.com/mittwald/flow/compare/1.8.8...1.8.9) (2026-12-07)
+
+### Bug Fixes
+
+* **Modal:** name the dialog by its title only, or by an IllustratedMessage heading ([46bb9f9](https://github.com/mittwald/flow/commit/46bb9f91211a98e8fd4c1e5865ccd7428ddd3b7e))
+
 ## [1.8.8](https://github.com/mittwald/flow/compare/1.8.7...1.8.8) (2026-12-07)
 
 ### Code Refactoring
