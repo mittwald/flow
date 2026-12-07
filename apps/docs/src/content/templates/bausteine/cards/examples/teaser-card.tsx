@@ -19,7 +19,6 @@ import {
         alt=""
         width={64}
         height={64}
-        style={{ borderRadius: 12 }}
         src="https://flow.mittwald.de/assets/mittwald_logo_rgb.jpg"
       />
       <Heading>Flow</Heading>
