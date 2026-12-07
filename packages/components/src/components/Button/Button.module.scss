@@ -326,11 +326,11 @@
   }
 
   &:has(.counterBadge[data-digits="2"]) {
-    --counter-badge-cutout-width: 1.625rem;
+    --counter-badge-cutout-width: var(--counter-badge--width-2-digits);
   }
 
   &:has(.counterBadge[data-digits="3"]) {
-    --counter-badge-cutout-width: 2rem;
+    --counter-badge-cutout-width: var(--counter-badge--width-3-digits);
   }
 
   &:has(.counterBadge):where(:not(:has(.avatar, .image))) {
