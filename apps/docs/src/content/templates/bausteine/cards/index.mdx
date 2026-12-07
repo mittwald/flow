@@ -1,0 +1,102 @@
+---
+title: Cards
+description:
+  Bewährte Kompositionen aus einer AccentBox und ihrem Inhalt für wiederkehrende
+  Anwendungsfälle wie Kennzahlen, Werbung, Hinweise und Einstiege.
+---
+
+<LiveCodeEditor example="info-card-feedback" editorCollapsed />
+
+---
+
+# Verwendung
+
+Verwende eine Card, wenn du Inhalte mit einer
+[AccentBox](/components/structure/accent-box) hervorhebst. Wähle die Card nach
+ihrem Zweck aus.
+
+- **[Metric Card](#metric-card)** zeigt eine Kennzahl, etwa auf einem
+  [Dashboard](/templates/seiten/dashboard).
+- **[Promo Card](#promo-card)** bewirbt ein Angebot oder eine Funktion.
+- **[Info Card](#info-card)** gibt einen ergänzenden Hinweis oder Tipp.
+- **[Teaser Card](#teaser-card)** ist als Einstieg in eine untergeordnete Seite
+  gedacht.
+
+---
+
+# Aufbau
+
+- **AccentBox:** Jede Card ist eine AccentBox. Der Hintergrund bestimmt, wie
+  viel Aufmerksamkeit eine Card bekommt.
+- **Inhalt:** Die Cards zeigen Muster, die sich in der Praxis bewährt haben. Sie
+  sind kein festes Regelwerk. Nimm sie als Ausgangspunkt und passe den Inhalt an
+  deinen Anwendungsfall an.
+- **Anordnung:** Ein [ColumnLayout](/components/structure/column-layout) ordnet
+  mehrere Cards nebeneinander an.
+
+---
+
+# Metric Card
+
+Die Metric Card zeigt eine einzelne Kennzahl. Mehrere Metric Cards stehen meist
+in einer Reihe auf einem [Dashboard](/templates/seiten/dashboard).
+
+- **Hintergrund:** `neutral` (Default). Der zurückhaltende Hintergrund zieht
+  wenig Aufmerksamkeit auf sich und lenkt den Blick auf die Zahl.
+- **Kennzahl:** Eine [BigNumber](/components/data-visualisation/big-number)
+  zeigt Wert und Label.
+- **Trend (optional):** Ein [Icon](/components/content/icon) neben dem Wert
+  zeigt die Entwicklung. Gib dem Icon ein `aria-label`, das den Trend benennt.
+
+<LiveCodeEditor example="metric-card" editorCollapsed />
+
+---
+
+# Promo Card
+
+Die Promo Card bewirbt ein Angebot oder eine Funktion und fordert zu einer
+Aktion auf.
+
+- **Hintergrund:** ein Gradient, etwa `gradient-salmon`. Der Gradient zieht die
+  meiste Aufmerksamkeit auf sich, damit die Card auf der Seite hervorsticht.
+- **Inhalt:** Hebe einzelne Wörter im Text mit `<strong>` hervor. Fordere Nutzer
+  mit einem [Link](/components/navigation/link) oder einem
+  [Button](/components/actions/button) zu einer Aktion auf.
+- **Navigation:** Ein Link mit `slot="action"` macht die ganze Card klickbar.
+
+<LiveCodeEditor example="promo-card" editorCollapsed />
+
+---
+
+# Info Card
+
+Die Info Card gibt einen ergänzenden Hinweis, einen Tipp oder ruft zu Feedback
+auf. Für kritische Informationen, die Nutzer nicht übersehen dürfen, nutze einen
+[Alert](/components/status/alert).
+
+- **Hintergrund:** `blue` oder `navy`. Die ruhigen Farben heben den Hinweis vom
+  Inhalt ab, ohne mit ihm um Aufmerksamkeit zu konkurrieren.
+- **Inhalt:** Halte dich kurz. Ein [Icon](/components/content/icon) in der
+  Heading verdeutlicht das Thema. Verlinke weiterführende Informationen mit
+  einem [Link](/components/navigation/link).
+
+<LiveCodeEditor example="info-card" editorCollapsed />
+
+---
+
+# Teaser Card
+
+Die Teaser Card ist als Einstieg in eine untergeordnete Seite gedacht, etwa eine
+Detailseite.
+
+- **Hintergrund:** ein Bild über `backgroundImage`. Das Bild zieht viel
+  Aufmerksamkeit auf sich. Wähle `color` so, dass der Inhalt auf dem Bild
+  ausreichend Kontrast hat.
+- **Inhalt:** Ein kleines Bild wie ein Logo, eine Heading und ein kurzer Text
+  machen neugierig auf die weiterführende Seite.
+- **Navigation:** Ein [Link](/components/navigation/link) mit `slot="action"`
+  macht die ganze Card klickbar und führt zur weiterführenden Seite. Ein
+  [Button](/components/actions/button) kann eine zweite Aktion auslösen, etwa
+  das Installieren. Er bleibt neben der klickbaren Card bedienbar.
+
+<LiveCodeEditor example="teaser-card" editorCollapsed />
