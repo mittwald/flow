@@ -42,8 +42,13 @@ describe("contentColored", () => {
   });
 
   test("repeats the entries below Text", () => {
-    const { Text, ...entries } = colored;
+    const { Text, Markdown: ignoredMarkdown, ...entries } = colored;
     expect(Text).toEqual(entries);
+  });
+
+  test("repeats the entries and Text below Markdown", () => {
+    const { Markdown, ...entries } = colored;
+    expect(Markdown).toEqual(entries);
   });
 
   test("returns the same context for the same color", () => {

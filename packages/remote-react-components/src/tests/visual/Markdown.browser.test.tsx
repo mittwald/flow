@@ -28,6 +28,11 @@ test.each(testEnvironments)(
             </AccentBox>
           </Wrap>
         ))}
+        <AccentBox backgroundColor="sage">
+          <Markdown>
+            {"`Inline code` takes the content color of the box"}
+          </Markdown>
+        </AccentBox>
       </Flex>,
     );
 
