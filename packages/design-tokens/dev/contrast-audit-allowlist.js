@@ -33,8 +33,11 @@ export const ALLOWLIST = [
   },
   {
     reason:
-      "Light and dark: content on the soft status tints of Notification (#3754). Notification takes the soft status background of Alert: default `quiet.100`, hover `quiet.200`, pressed `quiet.300`. Light: these sit on Brand 200/300/400, so the status headings reach 4.30–4.31 on warning hover and danger pressed, and the lowest AA tones (`content.color.100`, `unavailable.color.strong.100`) 3.84 on danger pressed. Dark: they sit on Brand 1700/1600/1500, so the status headings reach 4.32–4.45 on pressed and the link 2.64–3.60. Unavailable pressed is `mittwald-neutral.1100` (#666B72), the disabled text tone: its heading reaches 3.15 there, as on the unavailable soft button. UX accepts hover/pressed below AA.",
+      "Light and dark: content on the soft status tints of Notification (#3754). Notification takes the soft status background of Alert: default `quiet.100`, hover `quiet.200`, pressed `quiet.300`. Light: these sit on Brand 200/300/400, so the status headings reach 4.30–4.31 on warning hover and danger pressed, and the lowest AA tones (`content.color.100`, `unavailable.color.strong.100`) 3.84 on danger pressed. Dark: they sit on Brand 1700/1600/1500, so the status headings reach 4.32–4.45 on pressed and the link 2.64–3.60. Unavailable pressed is `mittwald-neutral.1100` (#666B72), the disabled text tone: its heading reaches 3.15 there, as on the unavailable soft button. Body text (`text.color.default`, `content.color.200`, #C1C7D0 in dark since #3739) reaches 3.15–4.27 on warning, success and unavailable pressed. UX accepts hover/pressed below AA; default stays AA.",
     pairs: {
+      "dark text.color.default on notification.warning-background-color.pressed": 4.27,
+      "dark text.color.default on notification.success-background-color.pressed": 3.79,
+      "dark text.color.default on notification.unavailable-background-color.pressed": 3.15,
       "light heading.color-unavailable on notification.danger-background-color.pressed": 3.84,
       "light alert-text.unavailable-color on notification.danger-background-color.pressed": 3.84,
       "light kbd.content-color-plain.default on notification.danger-background-color.pressed": 3.84,

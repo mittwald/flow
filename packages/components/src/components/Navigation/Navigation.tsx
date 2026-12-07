@@ -52,7 +52,7 @@ export const Navigation = flowComponent("Navigation", (props) => {
     },
     Badge: { className: styles.badge },
     AlertBadge: { className: styles.badge },
-    CounterBadge: { className: styles.badge },
+    CounterBadge: { className: clsx(styles.badge, styles.counterBadge) },
     ItemAction: {
       className: styles.itemAction,
       tunnel: {

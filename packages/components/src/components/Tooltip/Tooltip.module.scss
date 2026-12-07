@@ -11,6 +11,10 @@
 
   --translate-origin-length: var(--tooltip--tooltip-to-trigger-spacing) / 2;
 
+  /* Emphasis keeps the tooltip color: the highlight is made for the page
+     surface, not for the tooltip's */
+  --emphasis-color: currentcolor;
+
   /**
    * React Aria sets `data-placement` once it has computed a position, and
    * renders the overlay at `top: 0; left: 0` of the viewport until then. It

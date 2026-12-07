@@ -13,9 +13,11 @@ ist und auch in kleinen Größen gut lesbar bleibt. Die einheitliche Verwendung
 sorgt für ein ruhiges, konsistentes Erscheinungsbild.
 
 Für Fließtexte wird **Regular**, für Überschriften und Hervorhebungen **Bold**
-eingesetzt. Eine Zeilenhöhe (line height) von 150 Prozent zur Schriftgröße (font
-size) verbessert die Lesbarkeit und unterstützt die Barrierefreiheit.
-Abweichungen sind nur in Ausnahmefällen vorgesehen.
+eingesetzt. Überschriften und Hervorhebungen heben sich zusätzlich durch einen
+höheren Kontrast vom Fließtext ab, siehe [Textfarbe](#textfarbe). Eine
+Zeilenhöhe (line height) von 150 Prozent zur Schriftgröße (font size) verbessert
+die Lesbarkeit und unterstützt die Barrierefreiheit. Abweichungen sind nur in
+Ausnahmefällen vorgesehen.
 
 Alle Schriftgrößen werden in **REM** definiert. So bleiben Texte skalierbar,
 reagieren auf Zoom und berücksichtigen individuelle Systemeinstellungen.
@@ -51,7 +53,8 @@ eingesetzt werden. H1 ist die oberste inhaltliche Ebene einer Seite.
 [Text](/components/content/text) wird für Fließtexte, Beschreibungen und längere
 Inhalte verwendet. Small eignet sich für unterstützende oder sekundäre
 Informationen. Um Inhalte übersichtlich und schnell erfassbar zu gestalten,
-lassen sich zentrale Informationen durch Bold gezielt hervorheben.
+lassen sich zentrale Informationen mit `<strong>` gezielt hervorheben. Sie
+erscheinen in Bold und in der Highlight-Farbe.
 
 | Preview                                       | REM       | Token              |
 | --------------------------------------------- | --------- | ------------------ |
@@ -79,3 +82,32 @@ eingesetzt.
 | Preview | REM       | Token              |
 | ------- | --------- | ------------------ |
 | `code`  | 0,875 rem | `font-size-text-s` |
+
+---
+
+# Textfarbe
+
+Die Marke mittwald betont Überschriften durch Kontrast, nicht durch Farbe. Flow
+nutzt dafür zwei Textfarben:
+
+| Rolle     | Einsatz                                               | Token               |
+| --------- | ----------------------------------------------------- | ------------------- |
+| Text      | Fließtext, Labels                                     | `content.color.200` |
+| Highlight | Headings, Hervorhebungen, der Wert eines LabeledValue | `content.color.300` |
+
+- Was Bold ist, ist Highlight. Das gilt für ausgewählte und aktuelle Einträge
+  (Tabs, Menü, Navigation), für Werte und Kennzahlen (BigNumber, ProgressBar,
+  DonutChart, Slider) und für Tabellenköpfe.
+- Labels sind die Ausnahme. Sie sind Bold, bleiben aber in der Textfarbe, damit
+  sie optisch hinter den Inhalt zurücktreten.
+- Hebe einzelne Wörter mit `<strong>` hervor. Sie erscheinen in Highlight und
+  Bold. Die Farbe allein reicht nicht aus, weil sich Text und Highlight zu wenig
+  unterscheiden, um eine Hervorhebung ohne Bold erkennbar zu machen (WCAG
+  1.4.1).
+- In Links, farbigem Text (Color, AlertText), Tooltips und deaktivierten
+  Elementen behält eine Hervorhebung deren Farbe und ist nur Bold.
+- Auf farbigen Hintergründen gilt dieselbe Aufteilung mit den
+  [Light und Dark Colors](/foundations/design/colors#light-und-dark-color):
+  Fließtext in `strong.300`, Headings und Hervorhebungen in `strong.100`.
+- Alle Textfarben erfüllen WCAG 2.2 AA auf den Flächen von Flow, im Light und im
+  Dark Theme.

@@ -3,52 +3,98 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
-## [1.8.0-next.6](https://github.com/mittwald/flow/compare/1.8.0-next.5...1.8.0-next.6) (2026-12-02)
+## [1.9.0-next.5](https://github.com/mittwald/flow/compare/1.8.15...1.9.0-next.5) (2026-12-07)
 
-**Note:** Version bump only for package @mittwald/flow-icons
-
-## [1.8.0-next.5](https://github.com/mittwald/flow/compare/1.8.0-next.4...1.8.0-next.5) (2026-12-02)
-
-**Note:** Version bump only for package @mittwald/flow-icons
-
-## [1.8.0-next.4](https://github.com/mittwald/flow/compare/1.8.0-next.3...1.8.0-next.4) (2026-11-26)
-
-**Note:** Version bump only for package @mittwald/flow-icons
-
-## [1.8.0-next.3](https://github.com/mittwald/flow/compare/1.7.3...1.8.0-next.3) (2026-11-26)
-
-## [1.8.0-next.2](https://github.com/mittwald/flow/compare/1.7.2...1.8.0-next.2) (2026-11-25)
+## [1.9.0-next.4](https://github.com/mittwald/flow/compare/1.8.5...1.9.0-next.4) (2026-12-07)
 
 ### Miscellaneous Chores
 
-* **release:** bump version to 1.8.0-next.2 ([412672a](https://github.com/mittwald/flow/commit/412672a7061ce18f4941ea638eb6a40974066f27))
+* **release:** bump version to 1.9.0-next.4 ([fbd359d](https://github.com/mittwald/flow/commit/fbd359dc042ca3e00e2963d3daf5ac1210b216ed))
 
-## [1.8.0-next.1](https://github.com/mittwald/flow/compare/1.7.1...1.8.0-next.1) (2026-11-24)
-
-### Miscellaneous Chores
-
-* **release:** bump version to 1.8.0-next.1 ([97c3f05](https://github.com/mittwald/flow/commit/97c3f05c3ca66db9e6bd903d69330da97c96d33b))
-
-## [1.8.0-next.0](https://github.com/mittwald/flow/compare/1.7.0...1.8.0-next.0) (2026-11-24)
+## [1.9.0-next.3](https://github.com/mittwald/flow/compare/1.8.2...1.9.0-next.3) (2026-12-07)
 
 ### Miscellaneous Chores
 
-* **release:** bump version to 1.8.0-next.0 ([f40d784](https://github.com/mittwald/flow/commit/f40d784344aa2327360cefc0129e8131c24b0a48))
+* **release:** bump version to 1.9.0-next.3 ([1365274](https://github.com/mittwald/flow/commit/136527442d03a15cb4c7ef5a67d5b33e45462923))
 
-## [1.8.0-next.2](https://github.com/mittwald/flow/compare/1.8.0-next.1...1.8.0-next.2) (2026-11-25)
+## [1.9.0-next.2](https://github.com/mittwald/flow/compare/1.8.1...1.9.0-next.2) (2026-12-07)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.9.0-next.2 ([b4de8b0](https://github.com/mittwald/flow/commit/b4de8b0f2e7cc0f49ea34a64aa3075e088b9d795))
+
+## [1.9.0-next.1](https://github.com/mittwald/flow/compare/1.9.0-next.0...1.9.0-next.1) (2026-12-04)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.9.0-next.1 ([3aa2655](https://github.com/mittwald/flow/commit/3aa265524fc938f604fe27f1fd525bef2100d754))
+
+## [1.9.0-next.0](https://github.com/mittwald/flow/compare/1.8.0...1.9.0-next.0) (2026-12-03)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.9.0-next.0 ([4338e40](https://github.com/mittwald/flow/commit/4338e40824ab470ffe133b28710c3ebdcbb95ca7))
+
+## [1.9.0-next.4](https://github.com/mittwald/flow/compare/1.9.0-next.3...1.9.0-next.4) (2026-12-07)
 
 **Note:** Version bump only for package @mittwald/flow-icons
 
-## [1.8.0-next.1](https://github.com/mittwald/flow/compare/1.8.0-next.0...1.8.0-next.1) (2026-11-24)
+## [1.9.0-next.3](https://github.com/mittwald/flow/compare/1.8.2...1.9.0-next.3) (2026-12-07)
 
-**Note:** Version bump only for package @mittwald/flow-icons
-
-## [1.8.0-next.0](https://github.com/mittwald/flow/compare/1.7.0-next.8...1.8.0-next.0) (2026-11-24)
+## [1.9.0-next.2](https://github.com/mittwald/flow/compare/1.8.1...1.9.0-next.2) (2026-12-07)
 
 ### Miscellaneous Chores
 
-* **release:** bump version to 1.7.0 ([b9c42a0](https://github.com/mittwald/flow/commit/b9c42a0a9e3029303ca7dcb027f8819698584fc9))
-* **sync:** take the stable changelogs from main ([9313c8b](https://github.com/mittwald/flow/commit/9313c8bccda3c189540522c4d9788be617d54a0d))
+* **release:** bump version to 1.9.0-next.2 ([b4de8b0](https://github.com/mittwald/flow/commit/b4de8b0f2e7cc0f49ea34a64aa3075e088b9d795))
+
+## [1.9.0-next.1](https://github.com/mittwald/flow/compare/1.9.0-next.0...1.9.0-next.1) (2026-12-04)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.9.0-next.1 ([3aa2655](https://github.com/mittwald/flow/commit/3aa265524fc938f604fe27f1fd525bef2100d754))
+
+## [1.9.0-next.0](https://github.com/mittwald/flow/compare/1.8.0...1.9.0-next.0) (2026-12-03)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.9.0-next.0 ([4338e40](https://github.com/mittwald/flow/commit/4338e40824ab470ffe133b28710c3ebdcbb95ca7))
+
+## [1.9.0-next.2](https://github.com/mittwald/flow/compare/1.9.0-next.1...1.9.0-next.2) (2026-12-07)
+
+**Note:** Version bump only for package @mittwald/flow-icons
+
+## [1.9.0-next.1](https://github.com/mittwald/flow/compare/1.9.0-next.0...1.9.0-next.1) (2026-12-04)
+
+**Note:** Version bump only for package @mittwald/flow-icons
+
+## [1.9.0-next.0](https://github.com/mittwald/flow/compare/1.8.0-next.8...1.9.0-next.0) (2026-12-03)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.8.0 ([3d4e427](https://github.com/mittwald/flow/commit/3d4e427193ed89c8332419178bf50c2dc8063c73))
+* **sync:** take the stable changelogs from main ([df0d3cd](https://github.com/mittwald/flow/commit/df0d3cd152418cc40db9e3b3f3cb8a2fc45a8401))
+
+## [1.8.0](https://github.com/mittwald/flow/compare/1.8.0-next.8...1.8.0) (2026-12-03)
+
+### Miscellaneous Chores
+
+* **sync:** take the stable changelogs from main ([df0d3cd](https://github.com/mittwald/flow/commit/df0d3cd152418cc40db9e3b3f3cb8a2fc45a8401))
+
+## [1.7.4](https://github.com/mittwald/flow/compare/1.7.3...1.7.4) (2026-11-26)
+
+**Note:** Version bump only for package @mittwald/flow-icons
+
+## [1.7.3](https://github.com/mittwald/flow/compare/1.7.2...1.7.3) (2026-11-25)
+
+**Note:** Version bump only for package @mittwald/flow-icons
+
+## [1.7.2](https://github.com/mittwald/flow/compare/1.7.1...1.7.2) (2026-11-25)
+
+**Note:** Version bump only for package @mittwald/flow-icons
+
+## [1.7.1](https://github.com/mittwald/flow/compare/1.7.0...1.7.1) (2026-11-24)
+
+**Note:** Version bump only for package @mittwald/flow-icons
 
 ## [1.7.0](https://github.com/mittwald/flow/compare/1.6.11...1.7.0) (2026-11-24)
 

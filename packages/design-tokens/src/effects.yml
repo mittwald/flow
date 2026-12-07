@@ -3,6 +3,17 @@ shadow:
     value: "{dark-static.color.quiet.200} 0 {size-px.xxs} {size-px.xs}"
   overlay:
     value: "{dark-static.color.quiet.200} 0 {size-px.s} {size-px.m}"
+hover-overlay:
+  color:
+    hover:
+      value: "{dark.color.quiet.100}"
+    pressed:
+      value: "{dark.color.quiet.200}"
+  color-image:
+    hover:
+      value: "{dark-static.color.quiet.100}"
+    pressed:
+      value: "{dark-static.color.quiet.200}"
 # Backdrop blur behind translucent surfaces. subtle keeps the page behind a
 # modal overlay recognizable; intense frosts a small surface such as the header
 # navigation. A stronger blur on a full-page backdrop makes users dizzy.

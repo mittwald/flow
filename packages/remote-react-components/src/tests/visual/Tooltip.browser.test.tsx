@@ -31,12 +31,16 @@ test.each(testEnvironments)(
   async ({
     testScreenshot,
     render,
-    components: { Tooltip, TooltipTrigger, Button },
+    components: { Tooltip, TooltipTrigger, Button, Text },
   }) => {
     await render(
       <TooltipTrigger isOpen>
         <Button>Button</Button>
-        <Tooltip>Tooltip</Tooltip>
+        <Tooltip>
+          <Text>
+            Tooltip with <strong>Emphasis</strong>
+          </Text>
+        </Tooltip>
       </TooltipTrigger>,
     );
 

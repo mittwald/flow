@@ -25,9 +25,9 @@ test.each(testEnvironments)(
           <IconStar />
           <Text>Link</Text>
         </Link>
-        <Link>
+        <Link aria-current="page">
           <IconStar />
-          <Text>Link</Text>
+          <Text>Current link</Text>
         </Link>
         <NavigationGroup>
           <Label>NavigationGroup</Label>

@@ -28,6 +28,11 @@ test.each(testEnvironments)(
             </AccentBox>
           </Wrap>
         ))}
+        <AccentBox backgroundColor="sage">
+          <Markdown>
+            {"`Inline code` takes the content color of the box"}
+          </Markdown>
+        </AccentBox>
       </Flex>,
     );
 
@@ -101,8 +106,8 @@ test.each(testEnvironments)(
           <Markdown>
             {"| Type | Version | Usage |\n" +
               "| --- | --- | --- |\n" +
-              "| CMS | 6.4 | WordPress, Shopware, TYPO3 |\n" +
-              "| Shop | 6.5 | Shopware, Magento |\n"}
+              "| **CMS** | 6.4 | WordPress, Shopware, TYPO3 |\n" +
+              "| Shop | 6.5 | Shopware, [**Magento**](https://example.com) |\n"}
           </Markdown>
         </ColumnLayout>
       </Flex>,

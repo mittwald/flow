@@ -5,12 +5,25 @@
 }
 
 .text,
-.ul {
+.ul,
+.ol {
   max-width: var(--max-text-width);
 }
 
-.ul {
+/* The Text around a list only provides its styles (highlight for bold) and
+   adds no box. */
+.list {
+  display: contents;
+}
+
+/* `.list .ul` outranks the list padding of the surrounding Text. */
+.list .ul {
   list-style-type: disc;
+  padding-inline-start: var(--size-rem--m);
+}
+
+.list .ol {
+  list-style-type: decimal;
   padding-inline-start: var(--size-rem--m);
 }
 

@@ -1,6 +1,7 @@
 inline-code:
+  # em: follows the font size of the surrounding text (14px in 16px text).
   font-size:
-    value: "{font-size-text.s}"
+    value: "0.875em"
   padding-x:
     value: "{size-px.xs}"
   padding-y:
@@ -9,8 +10,10 @@ inline-code:
     value: "{corner-radius.s}"
   background-color:
     value: "{neutral-soft-background-color.default}"
+  # Highlight, like bold text (#3739). The alpha variants below already take
+  # strong.100, their highlight.
   content-color:
-    value: "{neutral-soft-content-color}"
+    value: "{neutral-soft-content-highlight-color}"
 
   # Dark
   dark-background-color:

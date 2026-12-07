@@ -7,6 +7,9 @@ progress-bar:
     value: "{font-size-text.s}"
   value-font-weight:
     value: "{font-weight.bold}"
+  # The value is the highlight (#3739)
+  value-color:
+    value: "{text.highlight-color.default}"
   spacing-y:
     value: "{size-rem.xs}"
   spacing-x:

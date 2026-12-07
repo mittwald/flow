@@ -71,6 +71,16 @@
     border-width: var(--form-control--border-width);
     border-color: var(--form-control--border-color--default);
     border-style: solid;
+    transition-property: color, background-color, border-color, transform;
+    transition-duration:
+      var(--transition--duration--default),
+      var(--transition--duration--default),
+      var(--transition--duration--default), var(--transition--duration--fast);
+    transition-timing-function: ease, ease, ease, ease-out;
+
+    &:not([data-hovered], [data-pressed]) {
+      background-color: var(--form-control--background-color--default);
+    }
   }
 
   &[aria-invalid] {
@@ -91,6 +101,7 @@
     .decrementButton,
     .incrementButton {
       border-color: var(--form-control--border-color--disabled);
+      background-color: var(--form-control--background-color--disabled);
     }
   }
 

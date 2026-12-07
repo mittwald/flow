@@ -10,6 +10,9 @@ slider:
     value: "{size-rem.m}"
   value-font-weight:
     value: "{font-weight.bold}"
+  # The value is bold, so it takes the highlight (#3739)
+  value-color:
+    value: "{text.highlight-color.default}"
 
   # Track
   track-color:

@@ -5,7 +5,6 @@ import {
   AvatarStack,
   Button,
   CodeBlock,
-  Color,
   Content,
   Flex,
   Heading,
@@ -65,13 +64,6 @@ export const ContentDemo = defineComponent({
       <Section>
         <Heading level={3}>CodeBlock</Heading>
         <CodeBlock language="yaml" code={hyperdriveConfig} />
-      </Section>
-
-      <Section>
-        <Heading level={3}>Color</Heading>
-        <Text>
-          Join the <Color color="lilac">Rebel Alliance</Color> today.
-        </Text>
       </Section>
 
       <Section>

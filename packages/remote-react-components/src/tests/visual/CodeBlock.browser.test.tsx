@@ -9,7 +9,7 @@ test.each(testEnvironments)(
   async ({
     testScreenshot,
     render,
-    components: { AccentBox, CodeBlock, Flex, Color, Text },
+    components: { AccentBox, CodeBlock, Flex, Text },
   }) => {
     await render(
       <Flex direction="column" gap="m">
@@ -25,10 +25,6 @@ test.each(testEnvironments)(
 
         <CodeBlock>
           A long time ago in a galaxy far, far away, the Rebels.
-          <br />
-          <Color color="danger">
-            A long time ago in a galaxy far, far away, the Rebels.
-          </Color>
           <br />A long time ago in a galaxy far, far away, the Rebels.
         </CodeBlock>
 

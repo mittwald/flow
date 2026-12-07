@@ -1,7 +1,6 @@
 "use client";
 import {
   AccentBox,
-  Color,
   ColumnLayout,
   Flex,
   Heading,
@@ -74,8 +73,11 @@ export const HomePage: FC = () => {
       >
         <Flex direction="column" align="center" gap="xl">
           <Flex direction="column" align="center" gap="l">
-            <FlowLogo aria-hidden className={styles.logo} />
-            <Heading level={1}>mStudio Design System</Heading>
+            <Heading level={1} className={styles.visuallyHidden}>
+              Flow
+            </Heading>
+            <FlowLogo className={styles.logo} />
+            <Text className={styles.tagline}>mStudio Design System</Text>
           </Flex>
           <div className={styles.bandContent}>
             <LayoutCard>
@@ -130,9 +132,12 @@ export const HomePage: FC = () => {
               <div className={styles.imageContainer}>
                 <Image src={developerTile.src} />
               </div>
-              <Color color="light-static" className={styles.imageTileIcon}>
-                <IconCode size="l" aria-hidden />
-              </Color>
+              <IconCode
+                size="l"
+                color="light-static"
+                className={styles.imageTileIcon}
+                aria-hidden
+              />
             </ColumnLayout>
           </AccentBox>
         </LayoutCard>
@@ -160,9 +165,12 @@ export const HomePage: FC = () => {
               <div className={styles.imageContainer}>
                 <Image src={extensionsTile.src} />
               </div>
-              <Color color="dark-static" className={styles.imageTileIcon}>
-                <IconExtension size="l" aria-hidden />
-              </Color>
+              <IconExtension
+                size="l"
+                color="dark-static"
+                className={styles.imageTileIcon}
+                aria-hidden
+              />
             </ColumnLayout>
           </AccentBox>
         </LayoutCard>
