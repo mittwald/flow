@@ -1,8 +1,10 @@
 import { render } from "vitest-browser-react";
-import { page } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 import * as Aria from "react-aria-components";
 import { Button } from "@/components/Button";
 import { FileField } from "@/components/FileField";
+import { Form, typedField } from "@/integrations/react-hook-form";
+import { useForm } from "react-hook-form";
 
 /*
  * A list row with an href is a react-aria GridListItem link, and react-aria
@@ -34,4 +36,64 @@ test("Hidden input's click keeps its default action inside a link row", async ()
 
   expect(inputClick).toBeDefined();
   expect(inputClick?.defaultPrevented).toBe(false);
+});
+
+test("Tab moves from the trigger to the next control, past the hidden input", async () => {
+  render(
+    <>
+      <FileField>
+        <Button aria-label="Attach file">+</Button>
+      </FileField>
+      <input aria-label="Next" />
+    </>,
+  );
+
+  const trigger = page.getByRole("button", { name: "Attach file" });
+  await expect.element(trigger).toBeInTheDocument();
+
+  trigger.element().focus();
+  await userEvent.tab();
+  await expect.element(page.getByLabelText("Next")).toHaveFocus();
+  expect(page.getByRole("button").all()).toHaveLength(1);
+});
+
+test("A native invalid submit focuses the trigger, not the hidden input", async () => {
+  render(
+    <form onSubmit={(event) => event.preventDefault()}>
+      <FileField isInvalid validationBehavior="native">
+        <Button>Select file</Button>
+      </FileField>
+      <Button type="submit">Submit</Button>
+    </form>,
+  );
+
+  await userEvent.click(page.getByRole("button", { name: "Submit" }));
+
+  await expect
+    .element(page.getByRole("button", { name: "Select file" }))
+    .toHaveFocus();
+});
+
+test("react-hook-form focuses the trigger of a FileField with an error", async () => {
+  const TestForm = () => {
+    const form = useForm();
+    const Field = typedField(form);
+    return (
+      <Form form={form} onSubmit={() => undefined}>
+        <Field name="file" rules={{ required: "Is required!" }}>
+          <FileField>
+            <Button>Select file</Button>
+          </FileField>
+        </Field>
+        <Button type="submit">Submit</Button>
+      </Form>
+    );
+  };
+  render(<TestForm />);
+
+  await userEvent.click(page.getByRole("button", { name: "Submit" }));
+
+  await expect
+    .element(page.getByRole("button", { name: "Select file" }))
+    .toHaveFocus();
 });

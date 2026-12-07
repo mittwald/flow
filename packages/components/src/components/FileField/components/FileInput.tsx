@@ -1,5 +1,5 @@
 import type { FC, PropsWithChildren, Ref } from "react";
-import { type ChangeEvent } from "react";
+import { type ChangeEvent, useRef } from "react";
 import * as Aria from "react-aria-components";
 import { useObjectRef } from "@react-aria/utils";
 import type { PropsContext } from "@/lib/propsContext";
@@ -15,13 +15,22 @@ export interface FileInputProps extends PropsWithChildren {
   isDisabled?: boolean;
   ref?: Ref<HTMLInputElement>;
   isReadOnly?: boolean;
+  "aria-describedby"?: string;
 }
 
 /** @internal */
 export const FileInput: FC<FileInputProps> = (props) => {
-  const { children, isDisabled, onChange, isReadOnly, ref, ...restInputProps } =
-    props;
+  const {
+    children,
+    isDisabled,
+    onChange,
+    isReadOnly,
+    ref,
+    "aria-describedby": ariaDescribedBy,
+    ...restInputProps
+  } = props;
   const inputRef = useObjectRef(ref);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const { visuallyHiddenProps } = useVisuallyHidden();
 
   const handlePress = () => {
@@ -38,10 +47,12 @@ export const FileInput: FC<FileInputProps> = (props) => {
 
   const propsContext: PropsContext = {
     Button: {
+      ref: triggerRef,
       onPress: handlePress,
       className: styles.trigger,
       isDisabled,
       isReadOnly,
+      "aria-describedby": ariaDescribedBy,
     },
     FieldDescription: { className: styles.fieldDescription },
   };
@@ -53,9 +64,12 @@ export const FileInput: FC<FileInputProps> = (props) => {
         {...restInputProps}
         {...visuallyHiddenProps}
         type="file"
+        tabIndex={-1}
+        aria-hidden
         disabled={isDisabled}
         ref={inputRef}
         onChange={handleChange}
+        onFocus={() => triggerRef.current?.focus()}
         onClick={(event) => event.stopPropagation()}
       />
     </PropsContextProvider>
