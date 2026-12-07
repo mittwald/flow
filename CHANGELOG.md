@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.9.0-next.6](https://github.com/mittwald/flow/compare/1.9.0-next.5...1.9.0-next.6) (2026-12-07)
+
+### Features
+
+* **Color:** deprecate in favor of strong and Icon color ([6ac5733](https://github.com/mittwald/flow/commit/6ac5733b67a5f1212f5ff095da6d502ead7504c2)), closes [#3761](https://github.com/mittwald/flow/issues/3761)
+
+### Tests
+
+* update visual regression screenshots ([480ac4f](https://github.com/mittwald/flow/commit/480ac4f901a1e85a7624b279d6cf9e79834fa749))
+
 ## [1.9.0-next.5](https://github.com/mittwald/flow/compare/1.8.15...1.9.0-next.5) (2026-12-07)
 
 ## [1.9.0-next.4](https://github.com/mittwald/flow/compare/1.8.5...1.9.0-next.4) (2026-12-07)
