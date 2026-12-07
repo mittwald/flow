@@ -34,11 +34,11 @@ notification:
     value: "{info-outline-content-color}"
   info-background-color:
     default:
-      value: "{elevation.color.100}"
+      value: "{info-soft-background-color.default}"
     hover:
-      value: "{info-outline-background-color.hover}"
+      value: "{info-soft-background-color.hover}"
     pressed:
-      value: "{info-outline-background-color.pressed}"
+      value: "{info-soft-background-color.pressed}"
 
   # Warning
   warning-border-color:
@@ -47,11 +47,11 @@ notification:
     value: "{warning-outline-content-color}"
   warning-background-color:
     default:
-      value: "{elevation.color.100}"
+      value: "{warning-soft-background-color.default}"
     hover:
-      value: "{warning-outline-background-color.hover}"
+      value: "{warning-soft-background-color.hover}"
     pressed:
-      value: "{warning-outline-background-color.pressed}"
+      value: "{warning-soft-background-color.pressed}"
 
   # Danger
   danger-border-color:
@@ -60,11 +60,11 @@ notification:
     value: "{danger-outline-content-color}"
   danger-background-color:
     default:
-      value: "{elevation.color.100}"
+      value: "{danger-soft-background-color.default}"
     hover:
-      value: "{danger-outline-background-color.hover}"
+      value: "{danger-soft-background-color.hover}"
     pressed:
-      value: "{danger-outline-background-color.pressed}"
+      value: "{danger-soft-background-color.pressed}"
 
   # Success
   success-border-color:
@@ -73,11 +73,11 @@ notification:
     value: "{success-outline-content-color}"
   success-background-color:
     default:
-      value: "{elevation.color.100}"
+      value: "{success-soft-background-color.default}"
     hover:
-      value: "{success-outline-background-color.hover}"
+      value: "{success-soft-background-color.hover}"
     pressed:
-      value: "{success-outline-background-color.pressed}"
+      value: "{success-soft-background-color.pressed}"
 
   # Unavailable
   unavailable-border-color:
@@ -86,8 +86,8 @@ notification:
     value: "{unavailable-outline-content-color}"
   unavailable-background-color:
     default:
-      value: "{elevation.color.100}"
+      value: "{unavailable-soft-background-color.default}"
     hover:
-      value: "{unavailable-outline-background-color.hover}"
+      value: "{unavailable-soft-background-color.hover}"
     pressed:
-      value: "{unavailable-outline-background-color.pressed}"
+      value: "{unavailable-soft-background-color.pressed}"

@@ -49,6 +49,9 @@
 
 .resultTitle {
   font-weight: 600;
+
+  /* Bold is highlight (#3739) */
+  color: var(--text--highlight-color--default);
 }
 
 .meta {

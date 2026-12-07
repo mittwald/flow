@@ -12,6 +12,9 @@ tab-navigation:
       value: "{elevation.color.100}"
   color:
     value: "{neutral-soft-content-color}"
+  # Current is bold, so it takes the highlight (#3739)
+  current-color:
+    value: "{neutral-soft-content-highlight-color}"
   font-weight:
     current:
       value: "{font-weight.bold}"

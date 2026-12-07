@@ -26,6 +26,9 @@
   &[data-disabled] {
     color: var(--text--color--disabled);
 
+    /* Emphasis in a disabled label stays disabled */
+    --emphasis-color: currentcolor;
+
     .icon {
       color: var(--choice--icon-color--disabled);
     }

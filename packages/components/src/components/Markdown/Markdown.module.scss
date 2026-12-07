@@ -35,6 +35,7 @@
     background-color: var(--table--background-color);
 
     thead {
+      color: var(--table--header-color);
       font-weight: var(--table--header-font-weight);
     }
 
@@ -50,6 +51,12 @@
 
     th {
       border-block-end-width: var(--table--header-border-width);
+    }
+
+    /* A cell holds no Text, so its emphasis takes the highlight here (#3739):
+       only as a direct child, so a bold link keeps the link color */
+    td > :where(strong, b) {
+      color: var(--emphasis-color, var(--text--highlight-color--default));
     }
 
     tbody tr {

@@ -39,6 +39,7 @@ import type {
   XAxisProps,
   YAxisProps,
 } from "@/components/CartesianChart";
+import type { LabeledValueProps } from "@/components/LabeledValue";
 import type { DonutChartProps } from "@/components/DonutChart";
 import type { ActionProps } from "@/components/Action";
 import type {
@@ -63,6 +64,7 @@ import type { TabsProps } from "@/components/Tabs";
 import type { ModalProps, ModalTriggerProps } from "@/components/Modal";
 import type { SectionProps } from "@/components/Section";
 import type { SeparatorProps } from "@/components/Separator";
+import type { SkeletonProps } from "@/components/Skeleton";
 import type { SkeletonTextProps } from "@/components/SkeletonText";
 import type { SliderProps } from "@/components/Slider";
 import type { CounterBadgeProps } from "@/components/CounterBadge";
@@ -120,6 +122,7 @@ import type { RatingProps } from "@/components/Rating";
 import type { RatingSegmentProps } from "@/components/Rating/components/RatingSegment";
 import type { CodeEditorProps } from "@/components/CodeEditor";
 import type { KbdProps } from "@/components/Kbd/Kbd";
+import type { ItemActionProps } from "@/components/ItemAction";
 import type { AccordionProps } from "@/components/Accordion";
 import type { AccordionGroupProps } from "@/components/AccordionGroup";
 import type { ChatProps } from "@/components/Chat";
@@ -196,8 +199,10 @@ export interface FlowComponentPropsTypes {
   Image: ImageProps;
   ImageCropper: ImageCropperProps;
   Initials: InitialsProps;
+  ItemAction: ItemActionProps;
   InlineCode: InlineCodeProps;
   Label: LabelProps;
+  LabeledValue: LabeledValueProps;
   LayoutCard: LayoutCardProps;
   Legend: LegendProps;
   LightBox: LightBoxProps;
@@ -240,6 +245,7 @@ export interface FlowComponentPropsTypes {
   Select: SelectProps;
   Kbd: KbdProps;
   SectionHeader: SectionHeaderProps;
+  Skeleton: SkeletonProps;
   SkeletonText: SkeletonTextProps;
   Slider: SliderProps;
   Switch: SwitchProps;
@@ -320,9 +326,11 @@ const propsContextSupportingComponentsMap: Record<
   Image: true,
   ImageCropper: true,
   Initials: true,
+  ItemAction: true,
   InlineCode: true,
   Kbd: true,
   Label: true,
+  LabeledValue: true,
   LayoutCard: true,
   Legend: true,
   LightBox: true,
@@ -364,6 +372,7 @@ const propsContextSupportingComponentsMap: Record<
   Segment: true,
   SegmentedControl: true,
   Select: true,
+  Skeleton: true,
   SkeletonText: true,
   Slider: true,
   Switch: true,

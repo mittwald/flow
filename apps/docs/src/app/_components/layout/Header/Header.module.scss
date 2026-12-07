@@ -1,8 +1,8 @@
 .header {
-  backdrop-filter: blur(5px);
+  backdrop-filter: blur(var(--blur--intense));
   background-color: color-mix(
     in srgb,
-    var(--elevation--color--200) 40%,
+    var(--elevation--color--200) 80%,
     transparent
   );
   position: sticky;
@@ -70,7 +70,7 @@
 /* Matches the dark background gradient's first stop, not the neutral token. */
 [data-theme="dark"] {
   .header {
-    background-color: color-mix(in srgb, #121518 40%, transparent);
+    background-color: color-mix(in srgb, #121518 70%, transparent);
   }
 }
 

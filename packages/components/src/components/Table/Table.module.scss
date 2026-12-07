@@ -22,6 +22,7 @@
   background-color: var(--table--background-color);
 
   .column {
+    color: var(--table--header-color);
     font-weight: var(--table--header-font-weight);
   }
 
@@ -39,6 +40,13 @@
     // stylelint-disable-next-line selector-max-type -- consumer content
     > svg {
       vertical-align: bottom;
+    }
+
+    /* Emphasis outside a Text takes the highlight, like inside one (#3739):
+       only as a direct child, so colored elements keep their color */
+    // stylelint-disable-next-line selector-max-type -- consumer content
+    > :where(strong, b) {
+      color: var(--emphasis-color, var(--text--highlight-color--default));
     }
 
     &.horizontal-align-center {

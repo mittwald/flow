@@ -66,8 +66,18 @@ export const createCustomComponents = () => {
       </Text>
     ),
 
+    // A Text, so a `**bold**` in a tight list item (no `<p>`) gets the
+    // highlight color like one in a paragraph.
     ul: ({ children }: PropsWithChildren) => (
-      <ul className={styles.ul}>{children}</ul>
+      <Text elementType="div" className={styles.list}>
+        <ul className={styles.ul}>{children}</ul>
+      </Text>
+    ),
+
+    ol: ({ children }: PropsWithChildren) => (
+      <Text elementType="div" className={styles.list}>
+        <ol className={styles.ol}>{children}</ol>
+      </Text>
     ),
 
     li: ({ children }: PropsWithChildren) => <li>{children}</li>,

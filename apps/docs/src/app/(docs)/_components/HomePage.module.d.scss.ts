@@ -7,6 +7,8 @@ declare const classNames: {
   readonly bandContent: "bandContent";
   readonly wideBandContent: "wideBandContent";
   readonly logo: "logo";
+  readonly tagline: "tagline";
+  readonly visuallyHidden: "visuallyHidden";
   readonly overviewTiles: "overviewTiles";
   readonly "flow--column-layout": "flow--column-layout";
   readonly imageTile: "imageTile";

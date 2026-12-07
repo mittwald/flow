@@ -25,7 +25,13 @@ menu-item:
     disabled:
       value: "{disabled-plain-content-color}"
     current:
-      value: "{text.color.default}"
+      value: "{neutral-plain-content-highlight-color}"
+
+  # Current is bold, so it takes the highlight (#3739). Covers Menu,
+  # ContextMenu and Navigation.
+  color:
+    current:
+      value: "{neutral-plain-content-highlight-color}"
 
   background-color:
     default:

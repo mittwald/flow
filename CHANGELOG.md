@@ -3,6 +3,57 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.0](https://github.com/mittwald/flow/compare/1.8.0-next.8...1.8.0) (2026-12-03)
+
+### Documentation
+
+* **releases:** add the 1.8.0 release-note figures ([36e1a2f](https://github.com/mittwald/flow/commit/36e1a2f172502c1930e20a1bffc7794ba76d460d))
+
+### Miscellaneous Chores
+
+* **sync:** take the stable changelogs from main ([df0d3cd](https://github.com/mittwald/flow/commit/df0d3cd152418cc40db9e3b3f3cb8a2fc45a8401))
+
+## [1.7.4](https://github.com/mittwald/flow/compare/1.7.3...1.7.4) (2026-11-26)
+
+### Bug Fixes
+
+* **Badge:** reduce the height to 22px ([#3736](https://github.com/mittwald/flow/issues/3736)) ([8d02056](https://github.com/mittwald/flow/commit/8d02056fa6adcdf3afd8acbad0e067a542d33413))
+
+### Tests
+
+* **Image:** update the darwin baselines of &quot;Image in a column&quot; ([#3737](https://github.com/mittwald/flow/issues/3737)) ([83cf2c6](https://github.com/mittwald/flow/commit/83cf2c604bc7a91fc64fe8b9458d3b00caa2f237))
+
+## [1.7.3](https://github.com/mittwald/flow/compare/1.7.2...1.7.3) (2026-11-25)
+
+### Bug Fixes
+
+* **Badge:** draw no border around a pressable badge ([#3726](https://github.com/mittwald/flow/issues/3726)) ([88bb1ea](https://github.com/mittwald/flow/commit/88bb1ea7e54a4e9a12c75d6a8e32b7c1e86b0afc))
+
+### Documentation
+
+* **releases:** draw the figure frame around the image, not into it ([#3683](https://github.com/mittwald/flow/issues/3683)) ([b5838a3](https://github.com/mittwald/flow/commit/b5838a3450e82765a63866d3ff10176a5d9c7854))
+
+## [1.7.2](https://github.com/mittwald/flow/compare/1.7.1...1.7.2) (2026-11-25)
+
+### Bug Fixes
+
+* **docs:** make the header background less transparent ([#3734](https://github.com/mittwald/flow/issues/3734)) ([7ac0a4b](https://github.com/mittwald/flow/commit/7ac0a4be34bf5e5c7ec81a292dcf564be7d636d2))
+
+### Documentation
+
+* show the favicon in white and blue, add SVG and Apple touch icons ([#3735](https://github.com/mittwald/flow/issues/3735)) ([3b273e4](https://github.com/mittwald/flow/commit/3b273e4a5b7d496ed3452b59a2e7e9600f4253e4))
+* use the dark color for the header navigation and actions ([#3715](https://github.com/mittwald/flow/issues/3715)) ([f8785ea](https://github.com/mittwald/flow/commit/f8785ea2c4484903d79875e70ce629101483d93a))
+
+### Styles
+
+* **LayoutCard:** let a sole Alert fill the card ([#3727](https://github.com/mittwald/flow/issues/3727)) ([8fdfa76](https://github.com/mittwald/flow/commit/8fdfa7681dcc1014b0ea1a11ba772230df8b1239))
+
+## [1.7.1](https://github.com/mittwald/flow/compare/1.7.0...1.7.1) (2026-11-24)
+
+### Build System
+
+* **lint:** migrate linting from ESLint to oxlint ([#3714](https://github.com/mittwald/flow/issues/3714)) ([aa09e0b](https://github.com/mittwald/flow/commit/aa09e0b61219a4a778a0128ad5e00a5a6fb25a4d))
+
 ## [1.7.0](https://github.com/mittwald/flow/compare/1.6.11...1.7.0) (2026-11-24)
 
 ### Features
