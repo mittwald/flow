@@ -42,6 +42,11 @@
       margin-inline-start: auto;
       flex-shrink: 0;
     }
+
+    .counterBadge {
+      border-color: transparent;
+      background-clip: padding-box;
+    }
   }
 
   // A consumer-placed `Separator`, which is a plain FC — Navigation's props

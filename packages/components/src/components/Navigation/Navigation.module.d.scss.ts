@@ -8,5 +8,6 @@ declare const classNames: {
   readonly controlIcon: "controlIcon";
   readonly avatar: "avatar";
   readonly badge: "badge";
+  readonly counterBadge: "counterBadge";
 };
 export default classNames;
