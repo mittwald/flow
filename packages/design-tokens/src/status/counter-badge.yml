@@ -7,6 +7,10 @@ counter-badge:
     value: 1.25rem
   height-empty:
     value: 0.75rem
+  width-2-digits:
+    value: 1.625rem
+  width-3-digits:
+    value: 2rem
   padding-inline:
     value: "{size-rem.xs}"
   background-color:

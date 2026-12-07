@@ -1,4 +1,5 @@
 import type { TextProps } from "@/components/Text";
+import type { TruncateProps } from "@/components/Truncate";
 import type { ButtonProps } from "@/components/Button";
 import type { IconProps } from "@/components/Icon";
 import type { LabelProps } from "@/components/Label";
@@ -28,8 +29,20 @@ import type { AvatarStackProps } from "@/components/AvatarStack";
 import type { InlineCodeProps } from "@/components/InlineCode";
 import type { BreadcrumbProps } from "@/components/Breadcrumb";
 import type { BigNumberProps } from "@/components/BigNumber";
+import type {
+  AreaProps,
+  BarProps,
+  CartesianGridProps,
+  ChartGridProps,
+  ChartLegendProps,
+  ChartTooltipProps,
+  LineProps,
+  XAxisProps,
+  YAxisProps,
+} from "@/components/CartesianChart";
 import type { LabeledValueProps } from "@/components/LabeledValue";
 import type { DonutChartProps } from "@/components/DonutChart";
+import type { SkeletonModeProps } from "@/components/SkeletonMode";
 import type { ActionProps } from "@/components/Action";
 import type {
   ContextMenuProps,
@@ -49,7 +62,7 @@ import type { CheckboxGroupProps } from "@/components/CheckboxGroup";
 import type { CheckboxProps } from "@/components/Checkbox";
 import type { CheckboxButtonProps } from "@/components/CheckboxButton";
 import type { TableProps } from "@/components/Table";
-import type { TabsProps } from "@/components/Tabs";
+import type { TabProps, TabsProps, TabTitleProps } from "@/components/Tabs";
 import type { ModalProps, ModalTriggerProps } from "@/components/Modal";
 import type { SectionProps } from "@/components/Section";
 import type { SeparatorProps } from "@/components/Separator";
@@ -73,6 +86,7 @@ import type { DatePickerProps } from "@/components/DatePicker";
 import type * as Aria from "react-aria-components";
 import type { DateRangePickerProps } from "@/components/DateRangePicker";
 import type { TimeFieldProps } from "@/components/TimeField";
+import type { TooltipProps, TooltipTriggerProps } from "@/components/Tooltip";
 import type { ListSummaryProps } from "@/components/List/components/ListSummary/ListSummary";
 import type { SegmentedControlProps } from "@/components/SegmentedControl";
 import type { SegmentProps } from "@/components/SegmentedControl/components/Segment";
@@ -95,6 +109,7 @@ import type {
   DialogTriggerProps,
   MenuTriggerProps,
 } from "@/components/OverlayTrigger";
+import type { OverlayContentProps } from "@/components/Overlay";
 import type { ProgressBarProps } from "@/components/ProgressBar";
 import type { RangeCalendarProps } from "@/components/Calendar";
 import type { FileDropZoneProps } from "@/components/FileDropZone";
@@ -140,7 +155,17 @@ export interface FlowComponentPropsTypes {
   Autocomplete: AutocompleteProps;
   Badge: BadgeProps;
   BigNumber: BigNumberProps;
+  Area: AreaProps;
+  Bar: BarProps;
+  CartesianGrid: CartesianGridProps;
+  ChartGrid: ChartGridProps;
+  ChartLegend: ChartLegendProps;
+  ChartTooltip: ChartTooltipProps;
+  Line: LineProps;
+  XAxis: XAxisProps;
+  YAxis: YAxisProps;
   Breadcrumb: BreadcrumbProps;
+  SkeletonMode: SkeletonModeProps;
   Button: ButtonProps;
   CodeBlock: CodeBlockProps;
   CodeEditor: CodeEditorProps;
@@ -207,6 +232,7 @@ export interface FlowComponentPropsTypes {
   NumberField: NumberFieldProps;
   Option: OptionProps;
   Options: OptionsProps;
+  OverlayContent: OverlayContentProps;
   Popover: PopoverProps;
   PopoverTrigger: PopoverTriggerProps;
   PasswordCreationField: PasswordCreationFieldProps;
@@ -231,11 +257,15 @@ export interface FlowComponentPropsTypes {
   Switch: SwitchProps;
   Table: TableProps;
   Tabs: TabsProps;
-  TabTitle: TabsProps;
+  Tab: TabProps;
+  TabTitle: TabTitleProps;
   Text: TextProps;
   TextArea: TextAreaProps;
   TextField: TextFieldProps;
   TimeField: TimeFieldProps;
+  Tooltip: TooltipProps;
+  TooltipTrigger: TooltipTriggerProps;
+  Truncate: TruncateProps;
 }
 
 const propsContextSupportingComponentsMap: Record<
@@ -258,7 +288,17 @@ const propsContextSupportingComponentsMap: Record<
   Combine: true,
   Badge: true,
   BigNumber: true,
+  Area: true,
+  Bar: true,
+  CartesianGrid: true,
+  ChartGrid: true,
+  ChartLegend: true,
+  ChartTooltip: true,
+  Line: true,
+  XAxis: true,
+  YAxis: true,
   Breadcrumb: true,
+  SkeletonMode: true,
   Button: true,
   CodeBlock: true,
   CodeEditor: true,
@@ -327,6 +367,7 @@ const propsContextSupportingComponentsMap: Record<
   Radio: true,
   Option: true,
   Options: true,
+  OverlayContent: true,
   Popover: true,
   PopoverTrigger: true,
   PasswordCreationField: true,
@@ -349,12 +390,16 @@ const propsContextSupportingComponentsMap: Record<
   Switch: true,
   Table: true,
   Tabs: true,
+  Tab: true,
   TabTitle: true,
   TestComponent: true,
   Text: true,
   TextArea: true,
   TextField: true,
   TimeField: true,
+  Tooltip: true,
+  TooltipTrigger: true,
+  Truncate: true,
 };
 
 export const propsContextSupportingComponents = Object.keys(

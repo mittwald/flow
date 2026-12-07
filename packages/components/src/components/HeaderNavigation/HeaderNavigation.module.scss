@@ -70,8 +70,7 @@
         color: var(--header-navigation--color-#{$color});
       }
 
-      .link:not(:has(> .button)),
-      .button {
+      .link:not(:has(> .button)) {
         &:hover:not([aria-current]) {
           background-color: var(
             --header-navigation--background-color-#{$color}--hover
@@ -83,7 +82,24 @@
             --header-navigation--background-color-#{$color}--pressed
           );
         }
+      }
 
+      .button {
+        &:hover:not([aria-current]) {
+          --button-background-color: var(
+            --header-navigation--background-color-#{$color}--hover
+          );
+        }
+
+        &[data-pressed]:not([aria-current]) {
+          --button-background-color: var(
+            --header-navigation--background-color-#{$color}--pressed
+          );
+        }
+      }
+
+      .link:not(:has(> .button)),
+      .button {
         &[aria-current] {
           &::after {
             background-color: var(--header-navigation--color-#{$color});
