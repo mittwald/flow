@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.8](https://github.com/mittwald/flow/compare/1.8.7...1.8.8) (2026-12-07)
+
+### Code Refactoring
+
+* **Overlay:** reference the deprecation issue in the plain-FC comments ([229617c](https://github.com/mittwald/flow/commit/229617cbfc09b1d36058db3a11b7c80a32778bd0)), closes [#3428](https://github.com/mittwald/flow/issues/3428)
+* **Overlay:** register OverlayContent as flowComponent ([5db02a6](https://github.com/mittwald/flow/commit/5db02a69ebfc74fb2bdb780652b7187a8a75c4a8)), closes [#3428](https://github.com/mittwald/flow/issues/3428)
+
 ## [1.8.7](https://github.com/mittwald/flow/compare/1.8.6...1.8.7) (2026-12-07)
 
 ### Code Refactoring

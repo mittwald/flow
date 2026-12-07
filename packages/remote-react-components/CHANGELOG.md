@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.8](https://github.com/mittwald/flow/compare/1.8.7...1.8.8) (2026-12-07)
+
+### Code Refactoring
+
+* **Overlay:** regenerate remote OverlayContent as &quot;layout&quot; ([a1a23c0](https://github.com/mittwald/flow/commit/a1a23c0f0666b4dfac9480907f65c669454f94f9)), closes [#3428](https://github.com/mittwald/flow/issues/3428)
+
 ## [1.8.7](https://github.com/mittwald/flow/compare/1.8.6...1.8.7) (2026-12-07)
 
 ### Code Refactoring
