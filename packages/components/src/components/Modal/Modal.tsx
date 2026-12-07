@@ -1,4 +1,12 @@
-import { type PropsWithChildren, type ReactNode, Suspense, useId } from "react";
+import {
+  type FC,
+  type PropsWithChildren,
+  type ReactNode,
+  Suspense,
+  useId,
+  useLayoutEffect,
+  useState,
+} from "react";
 import styles from "./Modal.module.scss";
 import clsx from "clsx";
 import {
@@ -66,6 +74,17 @@ export interface ModalProps
   confirmOnClose?: boolean;
 }
 
+const TitleRegistration: FC<{ onMountChange: (isMounted: boolean) => void }> = (
+  props,
+) => {
+  const { onMountChange } = props;
+  useLayoutEffect(() => {
+    onMountChange(true);
+    return () => onMountChange(false);
+  }, [onMountChange]);
+  return null;
+};
+
 export const Modal = flowComponent("Modal", (props) => {
   const {
     size = "s",
@@ -105,7 +124,9 @@ export const Modal = flowComponent("Modal", (props) => {
     className,
   );
 
-  const generatedId = useId();
+  const headingTitleId = useId();
+  const illustratedMessageHeadingId = useId();
+  const [hasTitle, setHasTitle] = useState(false);
 
   const closeButtonClassName = clsx(
     styles.closeButton,
@@ -115,7 +136,10 @@ export const Modal = flowComponent("Modal", (props) => {
 
   const header = (children: ReactNode) => (
     <>
-      <DivView className={styles.headerTitle}>{children}</DivView>
+      <DivView id={headingTitleId} className={styles.headerTitle}>
+        {children}
+      </DivView>
+      <TitleRegistration onMountChange={setHasTitle} />
       <ClearPropsContext>
         <ClearPropsContextView>
           <Action closeModal={{ bypassConfirmation: true }}>
@@ -135,6 +159,10 @@ export const Modal = flowComponent("Modal", (props) => {
 
   const nestedHeadingLevel = 3;
 
+  const illustratedMessageProps: PropsContext = {
+    IllustratedMessage: { Heading: { id: illustratedMessageHeadingId } },
+  };
+
   const nestedHeadingProps: PropsContext = {
     Heading: { level: nestedHeadingLevel },
     Section: {
@@ -146,8 +174,10 @@ export const Modal = flowComponent("Modal", (props) => {
   };
 
   const propsContext: PropsContext = {
+    ...illustratedMessageProps,
     Content: {
       ...nestedHeadingProps,
+      ...illustratedMessageProps,
       className: styles.content,
     },
     ColumnLayout: {
@@ -162,7 +192,6 @@ export const Modal = flowComponent("Modal", (props) => {
       className: styles.header,
       level: 2,
       children: dynamic((props) => header(props.children)),
-      id: generatedId,
     },
     ActionGroup: {
       className: styles.actionGroup,
@@ -213,7 +242,7 @@ export const Modal = flowComponent("Modal", (props) => {
       className={rootClassName}
       controller={controller}
       ref={ref}
-      aria-labelledby={generatedId}
+      aria-labelledby={hasTitle ? headingTitleId : illustratedMessageHeadingId}
       {...overlayProps}
     >
       <PropsContextProvider props={propsContext}>
