@@ -1,8 +1,5 @@
 image-button:
-  brightness:
-    hover:
-      value: 62.5%
-    pressed:
-      value: 50%
   hover-icon-color:
     value: "{light-static-plain-content-color}"
+  hover-icon-shadow:
+    value: "{dark-static.color.strong.300} 0 {size-px.xxxs} {size-px.xs}"

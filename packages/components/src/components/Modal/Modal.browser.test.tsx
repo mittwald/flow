@@ -3,6 +3,7 @@ import ActionGroup from "@/components/ActionGroup";
 import Button from "@/components/Button";
 import Content from "@/components/Content";
 import Heading from "@/components/Heading";
+import IllustratedMessage from "@/components/IllustratedMessage";
 import Label from "@/components/Label";
 import ModalTrigger from "@/components/Modal/components/ModalTrigger";
 import Skeleton from "@/components/Skeleton";
@@ -12,7 +13,7 @@ import TextField from "@/components/TextField";
 import { Field, Form, SubmitButton } from "@/integrations/react-hook-form";
 import { ComponentDefaultsProvider } from "@/components/ComponentDefaultsProvider";
 import { type OverlayController, useModalController } from "@/lib/controller";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { useForm } from "react-hook-form";
 import { render } from "vitest-browser-react";
 import { page, userEvent } from "vitest/browser";
@@ -1222,3 +1223,57 @@ test.each([
     }
   },
 );
+
+describe("accessible name", () => {
+  test("is the Heading of the Modal without the close button", async () => {
+    const dom = await render(
+      <Modal isOpen>
+        <Heading>Modal title</Heading>
+        <Content>
+          <Heading>Nested heading</Heading>
+        </Content>
+      </Modal>,
+    );
+
+    await expect
+      .element(dom.getByRole("dialog"))
+      .toHaveAccessibleName("Modal title");
+  });
+
+  test("is only the Heading of the Modal next to an IllustratedMessage", async () => {
+    const dom = await render(
+      <Modal isOpen>
+        <Heading>Modal title</Heading>
+        <Content>
+          <IllustratedMessage>
+            <Heading>Deletion failed</Heading>
+          </IllustratedMessage>
+        </Content>
+      </Modal>,
+    );
+
+    await expect
+      .element(dom.getByRole("dialog"))
+      .toHaveAccessibleName("Modal title");
+  });
+
+  test.each([
+    ["in Content", (message: ReactNode) => <Content>{message}</Content>],
+    ["directly in the Modal", (message: ReactNode) => message],
+  ])("is the Heading of an IllustratedMessage %s", async (_, wrap) => {
+    const dom = await render(
+      <Modal isOpen>
+        {wrap(
+          <IllustratedMessage>
+            <Heading>Deletion failed</Heading>
+            <Text>Please try again later.</Text>
+          </IllustratedMessage>,
+        )}
+      </Modal>,
+    );
+
+    await expect
+      .element(dom.getByRole("dialog"))
+      .toHaveAccessibleName("Deletion failed");
+  });
+});

@@ -3,6 +3,62 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.9](https://github.com/mittwald/flow/compare/1.8.8...1.8.9) (2026-12-07)
+
+### Bug Fixes
+
+* **Modal:** name the dialog by its title only, or by an IllustratedMessage heading ([46bb9f9](https://github.com/mittwald/flow/commit/46bb9f91211a98e8fd4c1e5865ccd7428ddd3b7e))
+
+## [1.8.8](https://github.com/mittwald/flow/compare/1.8.7...1.8.8) (2026-12-07)
+
+### Code Refactoring
+
+* **Overlay:** reference the deprecation issue in the plain-FC comments ([229617c](https://github.com/mittwald/flow/commit/229617cbfc09b1d36058db3a11b7c80a32778bd0)), closes [#3428](https://github.com/mittwald/flow/issues/3428)
+* **Overlay:** regenerate remote OverlayContent as &quot;layout&quot; ([a1a23c0](https://github.com/mittwald/flow/commit/a1a23c0f0666b4dfac9480907f65c669454f94f9)), closes [#3428](https://github.com/mittwald/flow/issues/3428)
+* **Overlay:** register OverlayContent as flowComponent ([5db02a6](https://github.com/mittwald/flow/commit/5db02a69ebfc74fb2bdb780652b7187a8a75c4a8)), closes [#3428](https://github.com/mittwald/flow/issues/3428)
+
+## [1.8.7](https://github.com/mittwald/flow/compare/1.8.6...1.8.7) (2026-12-07)
+
+### Code Refactoring
+
+* **SkeletonMode:** register as flowComponent ([#3707](https://github.com/mittwald/flow/issues/3707)) ([94d28f8](https://github.com/mittwald/flow/commit/94d28f82c197e4a4059accdb3c52401ccf802a69))
+
+## [1.8.6](https://github.com/mittwald/flow/compare/1.8.5...1.8.6) (2026-12-07)
+
+### Bug Fixes
+
+* **components:** hover avatars and image buttons like AccentBox ([#3762](https://github.com/mittwald/flow/issues/3762)) ([eda5c30](https://github.com/mittwald/flow/commit/eda5c3047b6b88f71a206bef718354be4ace312e))
+
+## [1.8.5](https://github.com/mittwald/flow/compare/1.8.4...1.8.5) (2026-12-07)
+
+### Code Refactoring
+
+* **Truncate:** register as flowComponent ([#3686](https://github.com/mittwald/flow/issues/3686)) ([6168ab7](https://github.com/mittwald/flow/commit/6168ab70111d93d18bc2f8ce13ced8f94ac62ff3))
+
+## [1.8.4](https://github.com/mittwald/flow/compare/1.8.3...1.8.4) (2026-12-07)
+
+### Bug Fixes
+
+* **SkeletonMode:** render empty-link bars in TabNavigation at text height ([#3630](https://github.com/mittwald/flow/issues/3630)) ([8f237dd](https://github.com/mittwald/flow/commit/8f237dd97c635e1cc5abd071b32bcab1be32f85a))
+
+## [1.8.3](https://github.com/mittwald/flow/compare/1.8.2...1.8.3) (2026-12-07)
+
+### Code Refactoring
+
+* **Tooltip:** register Tooltip and TooltipTrigger as flowComponent ([#3704](https://github.com/mittwald/flow/issues/3704)) ([71b6ae7](https://github.com/mittwald/flow/commit/71b6ae759c47d15f0e7659f496765688627e21e0))
+
+## [1.8.2](https://github.com/mittwald/flow/compare/1.8.1...1.8.2) (2026-12-07)
+
+### Code Refactoring
+
+* **LabeledValue:** register as flowComponent ([#3694](https://github.com/mittwald/flow/issues/3694)) ([d030e14](https://github.com/mittwald/flow/commit/d030e144f03621cc50a8bc4b2019cad54801a86d))
+
+## [1.8.1](https://github.com/mittwald/flow/compare/1.8.0...1.8.1) (2026-12-07)
+
+### Code Refactoring
+
+* **Skeleton:** register as flowComponent ([#3684](https://github.com/mittwald/flow/issues/3684)) ([d50c824](https://github.com/mittwald/flow/commit/d50c824ab62ed5f7615e776fc97c016af338ceb8))
+
 ## [1.8.0](https://github.com/mittwald/flow/compare/1.8.0-next.8...1.8.0) (2026-12-03)
 
 ### Documentation

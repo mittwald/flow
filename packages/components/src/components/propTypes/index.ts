@@ -1,4 +1,5 @@
 import type { TextProps } from "@/components/Text";
+import type { TruncateProps } from "@/components/Truncate";
 import type { ButtonProps } from "@/components/Button";
 import type { IconProps } from "@/components/Icon";
 import type { LabelProps } from "@/components/Label";
@@ -41,6 +42,7 @@ import type {
 } from "@/components/CartesianChart";
 import type { LabeledValueProps } from "@/components/LabeledValue";
 import type { DonutChartProps } from "@/components/DonutChart";
+import type { SkeletonModeProps } from "@/components/SkeletonMode";
 import type { ActionProps } from "@/components/Action";
 import type {
   ContextMenuProps,
@@ -84,6 +86,7 @@ import type { DatePickerProps } from "@/components/DatePicker";
 import type * as Aria from "react-aria-components";
 import type { DateRangePickerProps } from "@/components/DateRangePicker";
 import type { TimeFieldProps } from "@/components/TimeField";
+import type { TooltipProps, TooltipTriggerProps } from "@/components/Tooltip";
 import type { ListSummaryProps } from "@/components/List/components/ListSummary/ListSummary";
 import type { SegmentedControlProps } from "@/components/SegmentedControl";
 import type { SegmentProps } from "@/components/SegmentedControl/components/Segment";
@@ -106,6 +109,7 @@ import type {
   DialogTriggerProps,
   MenuTriggerProps,
 } from "@/components/OverlayTrigger";
+import type { OverlayContentProps } from "@/components/Overlay";
 import type { ProgressBarProps } from "@/components/ProgressBar";
 import type { RangeCalendarProps } from "@/components/Calendar";
 import type { FileDropZoneProps } from "@/components/FileDropZone";
@@ -161,6 +165,7 @@ export interface FlowComponentPropsTypes {
   XAxis: XAxisProps;
   YAxis: YAxisProps;
   Breadcrumb: BreadcrumbProps;
+  SkeletonMode: SkeletonModeProps;
   Button: ButtonProps;
   CodeBlock: CodeBlockProps;
   CodeEditor: CodeEditorProps;
@@ -227,6 +232,7 @@ export interface FlowComponentPropsTypes {
   NumberField: NumberFieldProps;
   Option: OptionProps;
   Options: OptionsProps;
+  OverlayContent: OverlayContentProps;
   Popover: PopoverProps;
   PopoverTrigger: PopoverTriggerProps;
   PasswordCreationField: PasswordCreationFieldProps;
@@ -256,6 +262,9 @@ export interface FlowComponentPropsTypes {
   TextArea: TextAreaProps;
   TextField: TextFieldProps;
   TimeField: TimeFieldProps;
+  Tooltip: TooltipProps;
+  TooltipTrigger: TooltipTriggerProps;
+  Truncate: TruncateProps;
 }
 
 const propsContextSupportingComponentsMap: Record<
@@ -288,6 +297,7 @@ const propsContextSupportingComponentsMap: Record<
   XAxis: true,
   YAxis: true,
   Breadcrumb: true,
+  SkeletonMode: true,
   Button: true,
   CodeBlock: true,
   CodeEditor: true,
@@ -356,6 +366,7 @@ const propsContextSupportingComponentsMap: Record<
   Radio: true,
   Option: true,
   Options: true,
+  OverlayContent: true,
   Popover: true,
   PopoverTrigger: true,
   PasswordCreationField: true,
@@ -384,6 +395,9 @@ const propsContextSupportingComponentsMap: Record<
   TextArea: true,
   TextField: true,
   TimeField: true,
+  Tooltip: true,
+  TooltipTrigger: true,
+  Truncate: true,
 };
 
 export const propsContextSupportingComponents = Object.keys(
