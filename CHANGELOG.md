@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.7](https://github.com/mittwald/flow/compare/1.8.6...1.8.7) (2026-12-07)
+
+### Code Refactoring
+
+* **SkeletonMode:** register as flowComponent ([#3707](https://github.com/mittwald/flow/issues/3707)) ([94d28f8](https://github.com/mittwald/flow/commit/94d28f82c197e4a4059accdb3c52401ccf802a69))
+
 ## [1.8.6](https://github.com/mittwald/flow/compare/1.8.5...1.8.6) (2026-12-07)
 
 ### Bug Fixes
