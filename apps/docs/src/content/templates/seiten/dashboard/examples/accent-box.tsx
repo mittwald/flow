@@ -6,13 +6,11 @@ import {
   Flex,
   Header,
   Heading,
-  Icon,
   LayoutCard,
   Link,
   Section,
   Text,
 } from "@mittwald/flow-react-components";
-import { IconHeartHandshake } from "@tabler/icons-react";
 
 export default () => {
   return (
@@ -80,25 +78,22 @@ export default () => {
         </LayoutCard>
       </ColumnLayout>
       <LayoutCard>
-        <AccentBox color="dark">
-          <Icon>
-            <IconHeartHandshake />
-          </Icon>
-          <Section>
-            <Heading>
-              Entwickle deine eigene Extension
-            </Heading>
-            <Text>
-              Du hast Lust als Organisation deine eigene
-              Extension zu bauen und sie der Community
-              bereitzustellen? Du hast vorab noch Fragen
-              rund um die Contribution? Lass uns drüber
-              quatschen.
-            </Text>
-            <Link href="#" target="_blank">
+        <AccentBox backgroundColor="gradient-navy">
+          <Flex align="center" wrap="wrap" gap="m">
+            <Flex direction="column" grow>
+              <Heading size="l">
+                Entwickle deine eigene Extension
+              </Heading>
+              <Text>
+                Veröffentliche{" "}
+                <strong>eigene Features</strong> im mStudio
+                und stelle sie allen Organisationen bereit.
+              </Text>
+            </Flex>
+            <Button color="secondary" variant="outline">
               Contributor werden
-            </Link>
-          </Section>
+            </Button>
+          </Flex>
         </AccentBox>
       </LayoutCard>
     </ColumnLayout>
