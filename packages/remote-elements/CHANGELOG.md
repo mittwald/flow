@@ -3,6 +3,48 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.10](https://github.com/mittwald/flow/compare/1.8.9...1.8.10) (2026-12-07)
+
+**Note:** Version bump only for package @mittwald/flow-remote-elements
+
+## [1.8.9](https://github.com/mittwald/flow/compare/1.8.8...1.8.9) (2026-12-07)
+
+### Bug Fixes
+
+* **Modal:** name the dialog by its title only, or by an IllustratedMessage heading ([46bb9f9](https://github.com/mittwald/flow/commit/46bb9f91211a98e8fd4c1e5865ccd7428ddd3b7e))
+
+## [1.8.8](https://github.com/mittwald/flow/compare/1.8.7...1.8.8) (2026-12-07)
+
+**Note:** Version bump only for package @mittwald/flow-remote-elements
+
+## [1.8.7](https://github.com/mittwald/flow/compare/1.8.6...1.8.7) (2026-12-07)
+
+**Note:** Version bump only for package @mittwald/flow-remote-elements
+
+## [1.8.6](https://github.com/mittwald/flow/compare/1.8.5...1.8.6) (2026-12-07)
+
+**Note:** Version bump only for package @mittwald/flow-remote-elements
+
+## [1.8.5](https://github.com/mittwald/flow/compare/1.8.4...1.8.5) (2026-12-07)
+
+**Note:** Version bump only for package @mittwald/flow-remote-elements
+
+## [1.8.4](https://github.com/mittwald/flow/compare/1.8.3...1.8.4) (2026-12-07)
+
+**Note:** Version bump only for package @mittwald/flow-remote-elements
+
+## [1.8.3](https://github.com/mittwald/flow/compare/1.8.2...1.8.3) (2026-12-07)
+
+**Note:** Version bump only for package @mittwald/flow-remote-elements
+
+## [1.8.2](https://github.com/mittwald/flow/compare/1.8.1...1.8.2) (2026-12-07)
+
+**Note:** Version bump only for package @mittwald/flow-remote-elements
+
+## [1.8.1](https://github.com/mittwald/flow/compare/1.8.0...1.8.1) (2026-12-07)
+
+**Note:** Version bump only for package @mittwald/flow-remote-elements
+
 ## [1.8.0](https://github.com/mittwald/flow/compare/1.8.0-next.8...1.8.0) (2026-12-03)
 
 ### Miscellaneous Chores
