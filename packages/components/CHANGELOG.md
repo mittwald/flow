@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.16](https://github.com/mittwald/flow/compare/1.8.15...1.8.16) (2026-12-07)
+
+### Bug Fixes
+
+* **FileField:** name and describe the trigger by the field&#x27;s label and description ([#3782](https://github.com/mittwald/flow/issues/3782)) ([dd23be5](https://github.com/mittwald/flow/commit/dd23be5566863ee9982d7715f141232c70adbc32))
+
 ## [1.8.15](https://github.com/mittwald/flow/compare/1.8.14...1.8.15) (2026-12-07)
 
 ### Bug Fixes
