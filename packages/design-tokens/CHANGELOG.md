@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.14](https://github.com/mittwald/flow/compare/1.8.13...1.8.14) (2026-12-07)
+
+### Bug Fixes
+
+* **InlineCode:** size relative to the surrounding text ([#3775](https://github.com/mittwald/flow/issues/3775)) ([041faf3](https://github.com/mittwald/flow/commit/041faf3484dffa560900a0f883b1e8edbe2db186))
+
 ## [1.8.13](https://github.com/mittwald/flow/compare/1.8.12...1.8.13) (2026-12-07)
 
 ### Bug Fixes
