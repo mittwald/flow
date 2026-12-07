@@ -1,6 +1,5 @@
 import {
   AccentBox,
-  Color,
   Flex,
   Heading,
   LayoutCard,
@@ -13,14 +12,11 @@ import {
     <Flex align="center" wrap="wrap" gap="m">
       <Flex direction="column" grow>
         <Heading size="l">
-          <Color color="lilac">mStudio Extension</Color>{" "}
-          selber entwickeln
+          mStudio Extension selber entwickeln
         </Heading>
         <Text>
           <strong>
-            Veröffentliche{" "}
-            <Color color="lilac">eigene Features</Color> im
-            mStudio
+            Veröffentliche eigene Features im mStudio
           </strong>
         </Text>
       </Flex>
