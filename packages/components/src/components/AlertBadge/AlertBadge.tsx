@@ -6,6 +6,9 @@ import { Text } from "@/components/Text";
 import type { PropsWithStatus, PropsWithClassName } from "@/lib/types/props";
 import type { FlowComponentProps } from "@/lib/componentFactory/flowComponent";
 import { flowComponent } from "@/lib/componentFactory/flowComponent";
+import type { PressEvent } from "@react-types/shared";
+import { Button } from "@/components/Button";
+import ClearPropsContext from "@/lib/propsContext/components/ClearPropsContext";
 import {
   SkeletonModeReset,
   useSkeletonMode,
@@ -16,11 +19,14 @@ export interface AlertBadgeProps
     PropsWithChildren,
     PropsWithStatus,
     FlowComponentProps<HTMLSpanElement>,
-    PropsWithClassName {}
+    PropsWithClassName {
+  /** Handler that is called when the badge is pressed. */
+  onPress?: (e: PressEvent) => void;
+}
 
 /** @flr-generate all */
 export const AlertBadge = flowComponent("AlertBadge", (props) => {
-  const { children, className, status = "info", ref, ...rest } = props;
+  const { children, className, status = "info", ref, onPress, ...rest } = props;
 
   const isSkeleton = useSkeletonMode();
 
@@ -31,6 +37,13 @@ export const AlertBadge = flowComponent("AlertBadge", (props) => {
     className,
   );
 
+  const content = (
+    <>
+      <AlertIcon size="s" status={status} />
+      <Text className={styles.text}>{children}</Text>
+    </>
+  );
+
   return (
     <span
       className={rootClassName}
@@ -39,8 +52,13 @@ export const AlertBadge = flowComponent("AlertBadge", (props) => {
       inert={isSkeleton || undefined}
     >
       <SkeletonModeReset>
-        <AlertIcon size="s" status={status} />
-        <Text className={styles.text}>{children}</Text>
+        {!onPress && <span className={styles.content}>{content}</span>}
+        {onPress && (
+          <Button unstyled className={styles.button} onPress={onPress}>
+            {/* Keeps the Button's icon and text styles off the badge content */}
+            <ClearPropsContext>{content}</ClearPropsContext>
+          </Button>
+        )}
       </SkeletonModeReset>
     </span>
   );

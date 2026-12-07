@@ -13,6 +13,8 @@ export const AlertBadge = createFlowRemoteComponent(
     slotProps: {
       wrapper: "flr-slot-root-wrapper",
     },
-    eventProps: {},
+    eventProps: {
+      onPress: { event: "press" } as never,
+    },
   },
 );

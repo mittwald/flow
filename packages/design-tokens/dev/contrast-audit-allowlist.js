@@ -33,6 +33,13 @@ export const ALLOWLIST = [
   },
   {
     reason:
+      "Dark: unavailable AlertBadge pressed (#3744). A pressable AlertBadge takes the soft status states like Badge, so the unavailable one lands on the same pressed surface (`mittwald-neutral.1100`, #666B72) at 3.15, only while it is pressed. UX accepts hover/pressed below AA; default stays AA.",
+    pairs: {
+      "dark alert-badge.unavailable-content-color on alert-badge.unavailable-background-color.pressed": 3.15,
+    },
+  },
+  {
+    reason:
       "Light and dark: content on the soft status tints of Notification (#3754). Notification takes the soft status background of Alert: default `quiet.100`, hover `quiet.200`, pressed `quiet.300`. Light: these sit on Brand 200/300/400, so the status headings reach 4.30–4.31 on warning hover and danger pressed, and the lowest AA tones (`content.color.100`, `unavailable.color.strong.100`) 3.84 on danger pressed. Dark: they sit on Brand 1700/1600/1500, so the status headings reach 4.32–4.45 on pressed and the link 2.64–3.60. Unavailable pressed is `mittwald-neutral.1100` (#666B72), the disabled text tone: its heading reaches 3.15 there, as on the unavailable soft button. Body text (`text.color.default`, `content.color.200`, #C1C7D0 in dark since #3739) reaches 3.15–4.27 on warning, success and unavailable pressed. UX accepts hover/pressed below AA; default stays AA.",
     pairs: {
       "dark text.color.default on notification.warning-background-color.pressed": 4.27,
@@ -152,6 +159,9 @@ export const ALLOWLIST = [
       "dark warning-soft-content-color on warning-soft-background-color.pressed": 4.32,
       "dark warning-plain-content-color on warning-plain-background-color.pressed": 4.38,
       "dark badge.warning-content-color on badge.warning-background-color.pressed": 4.32,
+      "dark alert-badge.info-content-color on alert-badge.info-background-color.pressed": 4.38,
+      "dark alert-badge.success-content-color on alert-badge.success-background-color.pressed": 4.45,
+      "dark alert-badge.warning-content-color on alert-badge.warning-background-color.pressed": 4.32,
     },
   },
   {
@@ -395,6 +405,9 @@ export const ALLOWLIST = [
       "light badge.danger-content-color on badge.danger-background-color.pressed": 4.3,
       "light badge.warning-content-color on badge.warning-background-color.hover": 4.31,
       "light badge.warning-content-color on badge.warning-background-color.pressed": 3.89,
+      "light alert-badge.warning-content-color on alert-badge.warning-background-color.hover": 4.31,
+      "light alert-badge.warning-content-color on alert-badge.warning-background-color.pressed": 3.89,
+      "light alert-badge.danger-content-color on alert-badge.danger-background-color.pressed": 4.3,
       "light alert-text.warning-color on notification.info-background-color.pressed": 3.82,
       "light alert-text.warning-color on notification.warning-background-color.pressed": 3.89,
       "light alert-text.warning-color on notification.danger-background-color.pressed": 3.44,

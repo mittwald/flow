@@ -24,3 +24,7 @@ export default meta;
 type Story = StoryObj<typeof AlertBadge>;
 
 export const Default: Story = {};
+
+export const WithOnPress: Story = {
+  args: { status: "warning", onPress: () => alert("pressed!") },
+};
