@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.5](https://github.com/mittwald/flow/compare/1.8.4...1.8.5) (2026-12-07)
+
+### Code Refactoring
+
+* **Truncate:** register as flowComponent ([#3686](https://github.com/mittwald/flow/issues/3686)) ([6168ab7](https://github.com/mittwald/flow/commit/6168ab70111d93d18bc2f8ce13ced8f94ac62ff3))
+
 ## [1.8.4](https://github.com/mittwald/flow/compare/1.8.3...1.8.4) (2026-12-07)
 
 ### Bug Fixes
