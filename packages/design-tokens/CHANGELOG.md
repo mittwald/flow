@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.6](https://github.com/mittwald/flow/compare/1.8.5...1.8.6) (2026-12-07)
+
+### Bug Fixes
+
+* **components:** hover avatars and image buttons like AccentBox ([#3762](https://github.com/mittwald/flow/issues/3762)) ([eda5c30](https://github.com/mittwald/flow/commit/eda5c3047b6b88f71a206bef718354be4ace312e))
+
 ## [1.8.5](https://github.com/mittwald/flow/compare/1.8.4...1.8.5) (2026-12-07)
 
 **Note:** Version bump only for package @mittwald/flow-design-tokens
