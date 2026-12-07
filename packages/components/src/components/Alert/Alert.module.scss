@@ -15,6 +15,12 @@
   row-gap: var(--alert--spacing);
   width: 100%;
 
+  --edge-direction: to right;
+
+  &:dir(rtl) {
+    --edge-direction: to left;
+  }
+
   .icon {
     height: var(--heading-line-height);
     width: var(--heading-line-height);
@@ -33,15 +39,7 @@
     border-radius: inherit;
     pointer-events: none;
     mask-image: linear-gradient(
-      to right,
-      #000 var(--alert--border-x-start-width),
-      transparent 0
-    );
-  }
-
-  &:dir(rtl)::before {
-    mask-image: linear-gradient(
-      to left,
+      var(--edge-direction),
       #000 var(--alert--border-x-start-width),
       transparent 0
     );
@@ -67,7 +65,12 @@
 
   @mixin status($status) {
     &.#{$status} {
-      background-color: var(--alert--#{$status}-background-color);
+      /* Off the start edge: under its antialiased corner it shows as a rim */
+      background-image: linear-gradient(
+        var(--edge-direction),
+        transparent var(--alert--border-x-start-width),
+        var(--alert--#{$status}-background-color) 0
+      );
 
       &::before {
         background-color: var(--alert--#{$status}-border-color);
@@ -87,7 +90,7 @@
 
   /* SkeletonMode: no status color while the content loads */
   &.skeleton {
-    background-color: transparent;
+    background-image: none;
 
     &::before {
       background-color: skeleton.$background-color;
