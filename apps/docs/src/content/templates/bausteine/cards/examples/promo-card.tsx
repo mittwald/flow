@@ -21,9 +21,10 @@ import {
           Entwickle deine eigene Extension
         </Heading>
         <Text>
-          Veröffentliche <strong>eigene Features</strong> im
-          mStudio und stelle sie allen Organisationen
-          bereit.
+          Entwickle <strong>eigene Features</strong>,
+          optimiere deine Workflows und teile deine Ideen
+          mit der Community. Deiner Kreativität sind keine
+          Grenzen gesetzt!
         </Text>
       </Section>
     </Flex>
