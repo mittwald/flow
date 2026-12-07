@@ -1,4 +1,5 @@
 import type { TextProps } from "@/components/Text";
+import type { TruncateProps } from "@/components/Truncate";
 import type { ButtonProps } from "@/components/Button";
 import type { IconProps } from "@/components/Icon";
 import type { LabelProps } from "@/components/Label";
@@ -239,6 +240,7 @@ export interface FlowComponentPropsTypes {
   TimeField: TimeFieldProps;
   Tooltip: TooltipProps;
   TooltipTrigger: TooltipTriggerProps;
+  Truncate: TruncateProps;
 }
 
 const propsContextSupportingComponentsMap: Record<
@@ -360,6 +362,7 @@ const propsContextSupportingComponentsMap: Record<
   TimeField: true,
   Tooltip: true,
   TooltipTrigger: true,
+  Truncate: true,
 };
 
 export const propsContextSupportingComponents = Object.keys(

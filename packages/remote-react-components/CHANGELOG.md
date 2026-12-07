@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.4](https://github.com/mittwald/flow/compare/1.8.3...1.8.4) (2026-12-07)
+
+### Bug Fixes
+
+* **SkeletonMode:** render empty-link bars in TabNavigation at text height ([#3630](https://github.com/mittwald/flow/issues/3630)) ([8f237dd](https://github.com/mittwald/flow/commit/8f237dd97c635e1cc5abd071b32bcab1be32f85a))
+
+## [1.8.3](https://github.com/mittwald/flow/compare/1.8.2...1.8.3) (2026-12-07)
+
+### Code Refactoring
+
+* **Tooltip:** register Tooltip and TooltipTrigger as flowComponent ([#3704](https://github.com/mittwald/flow/issues/3704)) ([71b6ae7](https://github.com/mittwald/flow/commit/71b6ae759c47d15f0e7659f496765688627e21e0))
+
 ## [1.8.2](https://github.com/mittwald/flow/compare/1.8.1...1.8.2) (2026-12-07)
 
 ### Code Refactoring
