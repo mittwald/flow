@@ -1,5 +1,6 @@
 import { crossVersion, testEnvironments } from "@/tests/lib/environments";
-import { test } from "vitest";
+import { expect, test } from "vitest";
+import { waitForFocusInTheScenario } from "@/tests/lib/scenarioFocus";
 import { page, userEvent } from "vitest/browser";
 
 test.each(testEnvironments)(
@@ -157,9 +158,13 @@ test.skipIf(crossVersion({ below: "1.9.0-next.6" })).each(testEnvironments)(
     );
 
     await userEvent.tab();
+    await waitForFocusInTheScenario();
     await testScreenshot("Navigation item actions - link focused");
 
     await userEvent.tab();
+    await expect
+      .element(page.getByRole("button", { name: "Pin" }).first())
+      .toHaveFocus();
     await testScreenshot("Navigation item actions - action focused");
   },
 );
