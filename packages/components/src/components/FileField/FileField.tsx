@@ -1,15 +1,15 @@
 import { useFormValidation } from "@react-aria/form";
 import { useFormValidationState } from "@react-stately/form";
-import type { PropsWithChildren } from "react";
+import { type PropsWithChildren, useCallback, useId, useState } from "react";
 import type * as Aria from "react-aria-components";
 import { FieldErrorContext } from "react-aria-components";
 import type { FileInputOnChangeHandler } from "@/components/FileField/components/FileInput";
 import { FileInput } from "@/components/FileField/components/FileInput";
 import type { FlowComponentProps } from "@/lib/componentFactory/flowComponent";
 import { flowComponent } from "@/lib/componentFactory/flowComponent";
-import { PropsContextProvider } from "@/lib/propsContext";
+import { type PropsContext, PropsContextProvider } from "@/lib/propsContext";
 import { useObjectRef } from "@react-aria/utils";
-import { useFieldComponent } from "@/lib/hooks/useFieldComponent";
+import { joinIds, useFieldComponent } from "@/lib/hooks/useFieldComponent";
 import styles from "./FileField.module.scss";
 import clsx from "clsx";
 
@@ -53,6 +53,27 @@ export const FileField = flowComponent("FileField", (props) => {
 
   const inputRef = useObjectRef(ref);
 
+  const labelId = useId();
+  const descriptionId = useId();
+  const [hasLabel, setHasLabel] = useState(false);
+  const [hasDescription, setHasDescription] = useState(false);
+  const labelRef = useCallback((element: Element | null) => {
+    setHasLabel(!!element);
+  }, []);
+  const descriptionRef = useCallback((element: Element | null) => {
+    setHasDescription(!!element);
+  }, []);
+
+  const propsContext: PropsContext = {
+    ...fieldPropsContext,
+    Label: { ...fieldPropsContext.Label, id: labelId, ref: labelRef },
+    FieldDescription: {
+      ...fieldPropsContext.FieldDescription,
+      id: descriptionId,
+      ref: descriptionRef,
+    },
+  };
+
   const formValidationState = useFormValidationState({
     value: undefined,
     validationBehavior,
@@ -63,7 +84,11 @@ export const FileField = flowComponent("FileField", (props) => {
 
   const inputProps = {
     ...restInputProps,
-    "aria-describedby": controlProps["aria-describedby"],
+    "aria-describedby": joinIds(
+      hasDescription && descriptionId,
+      controlProps["aria-describedby"],
+    ),
+    "aria-labelledby": hasLabel ? labelId : undefined,
     "aria-invalid": formValidationState.displayValidation.isInvalid,
     value: undefined,
   };
@@ -81,7 +106,7 @@ export const FileField = flowComponent("FileField", (props) => {
     >
       <FieldErrorContext.Provider value={formValidationState.displayValidation}>
         <FieldErrorCaptureContext>
-          <PropsContextProvider props={fieldPropsContext}>
+          <PropsContextProvider props={propsContext}>
             <div
               data-readonly={isReadOnly}
               data-required={!!isRequired || undefined}
