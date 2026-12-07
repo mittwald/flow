@@ -3,7 +3,7 @@ import { isDarkVisualTheme } from "@/tests/lib/visualTheme";
 import { test } from "vitest";
 import { page } from "vitest/browser";
 
-const themeScopeSince = "1.9.0-next.2";
+const themeScopeSince = "1.9.0-next.7";
 
 type Theme = "light" | "dark" | "system";
 

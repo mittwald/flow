@@ -21,6 +21,7 @@ import { declaredPackages, packageEntries, remoteExports } from "./remoteScope";
 const targets: Record<string, string[]> = {
   "segmented-control-deprecated": ["SegmentedControl", "Segment"],
   "align-to-combine": ["Align", "AlignProps"],
+  "color-deprecated": ["Color"],
   "button-color-accent-to-success": ["Button", "SubmitButton"],
   "color-props-brand-palette": [
     "Badge",

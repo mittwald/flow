@@ -1,4 +1,5 @@
 @use "@/styles/mixins/focus";
+@use "@/styles/mixins/hoverOverlay";
 
 .item {
   position: relative;
@@ -48,11 +49,6 @@
     &[data-pressed] {
       background-color: var(--list-item--background-color--pressed);
     }
-  }
-
-  :global(.flow--avatar) {
-    transition-property: filter;
-    transition-duration: var(--transition--duration--default);
   }
 
   /* Elements */
@@ -108,18 +104,22 @@
       outline-offset: var(--size-px--xxs);
     }
 
+    :global(.flow--avatar) {
+      @include hoverOverlay.layer;
+    }
+
     &:where(.hasAction) {
       &:not(.isSelected) {
         &:hover {
           :global(.flow--avatar) {
-            filter: brightness(var(--image-button--brightness--hover));
+            @include hoverOverlay.hovered;
           }
         }
       }
 
       &[data-pressed] {
         :global(.flow--avatar) {
-          filter: brightness(var(--image-button--brightness--pressed));
+          @include hoverOverlay.pressed;
         }
       }
     }

@@ -10,6 +10,7 @@ import {
 } from "@/lib/types/props";
 import clsx from "clsx";
 import { useDeprecatedColor } from "@/lib/hooks/useDeprecatedColor";
+import { useWarnDeprecation } from "@/components/DeprecationWarningProvider";
 
 const flowColors = [
   ...decorativeColors,
@@ -35,8 +36,16 @@ export interface ColorProps extends PropsWithChildren, PropsWithClassName {
   color?: FlowWithCustomColor;
 }
 
-/** @flr-generate all */
+/**
+ * @deprecated Use `<strong>` for text, or the `color` prop of `Icon`.
+ * @flr-generate all
+ */
 export const Color: FC<ColorProps> = (props) => {
+  const warnDeprecation = useWarnDeprecation();
+  warnDeprecation(
+    "The 'Color' component is deprecated and will be removed in a future release. Use '<strong>' instead to emphasize text, or the 'color' prop of 'Icon' to color an icon.",
+  );
+
   const { children, className, color: colorFromProps = "blue" } = props;
   const color =
     useDeprecatedColor(colorFromProps, deprecatedDecorativeColors) ?? "blue";

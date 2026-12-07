@@ -23,6 +23,8 @@ export const CounterBadge = flowComponent("CounterBadge", (props) => {
     className,
   );
 
+  const content = count && count > 99 ? "99+" : count;
+
   return (
     <span
       className={rootClassName}
@@ -30,8 +32,9 @@ export const CounterBadge = flowComponent("CounterBadge", (props) => {
       aria-hidden
       ref={ref}
       inert={isSkeleton || undefined}
+      data-digits={content === undefined ? 0 : String(content).length}
     >
-      {count && count > 99 ? "99+" : count}
+      {content}
     </span>
   );
 });

@@ -3,6 +3,93 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.9.0-next.6](https://github.com/mittwald/flow/compare/1.9.0-next.5...1.9.0-next.6) (2026-12-07)
+
+### Features
+
+* **Color:** deprecate in favor of strong and Icon color ([6ac5733](https://github.com/mittwald/flow/commit/6ac5733b67a5f1212f5ff095da6d502ead7504c2)), closes [#3761](https://github.com/mittwald/flow/issues/3761)
+
+## [1.9.0-next.5](https://github.com/mittwald/flow/compare/1.8.15...1.9.0-next.5) (2026-12-07)
+
+## [1.9.0-next.4](https://github.com/mittwald/flow/compare/1.8.5...1.9.0-next.4) (2026-12-07)
+
+### Bug Fixes
+
+* **NumberField:** give the stepper buttons the form control background ([9130a16](https://github.com/mittwald/flow/commit/9130a16b29eba263e9c7531932cfdf91fc20a88f))
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.9.0-next.4 ([fbd359d](https://github.com/mittwald/flow/commit/fbd359dc042ca3e00e2963d3daf5ac1210b216ed))
+
+## [1.9.0-next.3](https://github.com/mittwald/flow/compare/1.8.2...1.9.0-next.3) (2026-12-07)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.9.0-next.3 ([1365274](https://github.com/mittwald/flow/commit/136527442d03a15cb4c7ef5a67d5b33e45462923))
+
+## [1.9.0-next.2](https://github.com/mittwald/flow/compare/1.8.1...1.9.0-next.2) (2026-12-07)
+
+### Bug Fixes
+
+* **Markdown:** take the content color of a surrounding surface ([0a178e3](https://github.com/mittwald/flow/commit/0a178e38b46ee34435327ab593f6c8dc03b53405)), closes [#3720](https://github.com/mittwald/flow/issues/3720)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.9.0-next.2 ([b4de8b0](https://github.com/mittwald/flow/commit/b4de8b0f2e7cc0f49ea34a64aa3075e088b9d795))
+
+## [1.9.0-next.1](https://github.com/mittwald/flow/compare/1.9.0-next.0...1.9.0-next.1) (2026-12-04)
+
+### Features
+
+* **BigNumber:** support icons before and after the number ([20727ae](https://github.com/mittwald/flow/commit/20727ae07185e812eebb7b3441096b79346ab24c)), closes [#3663](https://github.com/mittwald/flow/issues/3663)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.9.0-next.1 ([3aa2655](https://github.com/mittwald/flow/commit/3aa265524fc938f604fe27f1fd525bef2100d754))
+
+## [1.9.0-next.0](https://github.com/mittwald/flow/compare/1.8.0...1.9.0-next.0) (2026-12-03)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.9.0-next.0 ([4338e40](https://github.com/mittwald/flow/commit/4338e40824ab470ffe133b28710c3ebdcbb95ca7))
+
+## [1.9.0-next.4](https://github.com/mittwald/flow/compare/1.9.0-next.3...1.9.0-next.4) (2026-12-07)
+
+### Bug Fixes
+
+* **Markdown:** take the content color of a surrounding surface ([0a178e3](https://github.com/mittwald/flow/commit/0a178e38b46ee34435327ab593f6c8dc03b53405)), closes [#3720](https://github.com/mittwald/flow/issues/3720)
+* **NumberField:** give the stepper buttons the form control background ([9130a16](https://github.com/mittwald/flow/commit/9130a16b29eba263e9c7531932cfdf91fc20a88f))
+
+## [1.9.0-next.3](https://github.com/mittwald/flow/compare/1.8.2...1.9.0-next.3) (2026-12-07)
+
+## [1.9.0-next.2](https://github.com/mittwald/flow/compare/1.8.1...1.9.0-next.2) (2026-12-07)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.9.0-next.2 ([b4de8b0](https://github.com/mittwald/flow/commit/b4de8b0f2e7cc0f49ea34a64aa3075e088b9d795))
+
+## [1.9.0-next.1](https://github.com/mittwald/flow/compare/1.9.0-next.0...1.9.0-next.1) (2026-12-04)
+
+### Features
+
+* **BigNumber:** support icons before and after the number ([20727ae](https://github.com/mittwald/flow/commit/20727ae07185e812eebb7b3441096b79346ab24c)), closes [#3663](https://github.com/mittwald/flow/issues/3663)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.9.0-next.1 ([3aa2655](https://github.com/mittwald/flow/commit/3aa265524fc938f604fe27f1fd525bef2100d754))
+
+## [1.9.0-next.0](https://github.com/mittwald/flow/compare/1.8.0...1.9.0-next.0) (2026-12-03)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.9.0-next.0 ([4338e40](https://github.com/mittwald/flow/commit/4338e40824ab470ffe133b28710c3ebdcbb95ca7))
+
+## [1.9.0-next.2](https://github.com/mittwald/flow/compare/1.9.0-next.1...1.9.0-next.2) (2026-12-07)
+
+### Code Refactoring
+
+* **Skeleton:** register as flowComponent ([#3684](https://github.com/mittwald/flow/issues/3684)) ([d50c824](https://github.com/mittwald/flow/commit/d50c824ab62ed5f7615e776fc97c016af338ceb8))
+
 ## [1.9.0-next.1](https://github.com/mittwald/flow/compare/1.9.0-next.0...1.9.0-next.1) (2026-12-04)
 
 ### Features

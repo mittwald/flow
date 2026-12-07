@@ -1,7 +1,38 @@
 @use "@/styles/mixins/ellipsis";
 @use "@/styles/mixins/focus";
 @use "@/styles/mixins/avatarButton";
+@use "@/styles/mixins/hoverOverlay";
 @use "@/styles/mixins/skeleton";
+
+/* `$inset`: how far `$target`'s edges lie inside the button's padding box. */
+@mixin counter-badge-cutout($target, $inset) {
+  $r: calc(var(--counter-badge-cutout-height) / 2);
+  $x: calc(#{$r} - var(--counter-badge-cutout-offset) - #{$inset});
+  $y: calc(#{$r} - var(--counter-badge-cutout-offset) - #{$inset});
+  $stretch: calc(
+    var(--counter-badge-cutout-width) - var(--counter-badge-cutout-height)
+  );
+
+  @each $side, $dir in (right: "", left: ":dir(rtl)") {
+    &#{$dir}#{$target} {
+      mask:
+        linear-gradient(#000 0 0),
+        radial-gradient(
+          circle #{$r} at #{$side} #{$x} top #{$y},
+          #000 calc(100% - 0.5px),
+          #0000
+        ),
+        radial-gradient(
+          circle #{$r} at #{$side} calc(#{$x} + #{$stretch}) top #{$y},
+          #000 calc(100% - 0.5px),
+          #0000
+        ),
+        linear-gradient(#000 0 0) #{$side} #{$x} top calc(#{$y} - #{$r}) /
+          #{$stretch} calc(#{$r} * 2) no-repeat;
+      mask-composite: subtract, add, add;
+    }
+  }
+}
 
 .button {
   position: relative;
@@ -23,10 +54,17 @@
   align-items: center;
   grid-template-areas: "content";
   width: fit-content;
+  background-color: var(--button-background-color);
+
+  /* stylelint-disable-next-line length-zero-no-unit -- a calc() operand */
+  --counter-badge-cutout-border-width: 0px;
 
   &:where(.outline) {
+    --counter-badge-cutout-border-width: var(--button--border-width);
+
     border-width: var(--button--border-width);
     border-style: var(--button--border-style);
+    border-color: var(--button-border-color);
     padding-block: calc(var(--button--padding-y) - var(--button--border-width));
     padding-inline: calc(
       var(--button--padding-x) - var(--button--border-width)
@@ -73,8 +111,11 @@
 
   .counterBadge {
     position: absolute;
-    top: calc(var(--size-px--xxs) * -1);
-    inset-inline-end: calc(var(--size-px--xxs) * -1);
+    top: calc(var(--counter-badge-cutout-offset) * -1);
+    inset-inline-end: calc(var(--counter-badge-cutout-offset) * -1);
+    width: var(--counter-badge-cutout-width);
+    border-color: transparent;
+    background-clip: padding-box;
   }
 
   /* States */
@@ -151,19 +192,20 @@
 
   @mixin variant($color, $variant) {
     &:where(.#{$color}.#{$variant}) {
-      background-color: var(
+      --button-background-color: var(
         --button--#{$color}-#{$variant}-background-color--default
       );
+
       color: var(--button--#{$color}-#{$variant}-content-color--default);
 
       &:hover:where(:not([data-readonly])) {
-        background-color: var(
+        --button-background-color: var(
           --button--#{$color}-#{$variant}-background-color--hover
         );
       }
 
       &[data-pressed]:where(:not([data-readonly])) {
-        background-color: var(
+        --button-background-color: var(
           --button--#{$color}-#{$variant}-background-color--pressed
         );
       }
@@ -174,9 +216,10 @@
       &.isPending,
       &.isFailed,
       &.isSucceeded {
-        background-color: var(
+        --button-background-color: var(
           --button--#{$color}-#{$variant}-background-color--disabled
         );
+
         color: var(--button--#{$color}-#{$variant}-content-color--disabled);
       }
     }
@@ -220,7 +263,7 @@
   @mixin outline($color, $variant) {
     &:where(.#{$color}.#{$variant}) {
       &.outline {
-        border-color: var(
+        --button-border-color: var(
           --button--#{$color}-#{$variant}-border-color--default
         );
 
@@ -229,7 +272,7 @@
         &.ariaDisabled,
         &.isPending,
         &.isFailed {
-          border-color: var(
+          --button-border-color: var(
             --button--#{$color}-#{$variant}-border-color--disabled
           );
         }
@@ -252,19 +295,99 @@
     background: none;
     height: fit-content;
 
-    &:hover:where(:not([data-readonly])) .image {
-      background: var(--button--dark-plain-background-color--hover);
-      filter: brightness(var(--image-button--brightness--hover));
+    @include hoverOverlay.layer;
+
+    &::after {
+      border-radius: 0;
     }
 
-    &[data-pressed]:where(:not([data-readonly])) .image {
-      background: var(--button--dark-plain-background-color--pressed);
-      filter: brightness(var(--image-button--brightness--pressed));
+    &:has(:global(.flow--image--rounded-corners))::after {
+      border-radius: var(--image--corner-radius);
+    }
+
+    &:hover:where(:not([data-readonly])) {
+      @include hoverOverlay.hovered;
+    }
+
+    &[data-pressed]:where(:not([data-readonly])) {
+      @include hoverOverlay.pressed;
     }
 
     .image {
       width: 100%;
     }
+  }
+
+  /* CounterBadge cutout. The surface moves to ::before, because a mask on the
+     button would also cut the badge and the focus ring. */
+
+  &:has(.counterBadge) {
+    --counter-badge-cutout-height: var(--counter-badge--height);
+    --counter-badge-cutout-width: var(--counter-badge--height);
+    --counter-badge-cutout-offset: calc(
+      var(--size-px--xxs) + var(--counter-badge-cutout-border-width)
+    );
+  }
+
+  &:has(.counterBadge[data-digits="0"]) {
+    --counter-badge-cutout-height: var(--counter-badge--height-empty);
+    --counter-badge-cutout-width: var(--counter-badge--height-empty);
+  }
+
+  &:has(.counterBadge[data-digits="2"]) {
+    --counter-badge-cutout-width: var(--counter-badge--width-2-digits);
+  }
+
+  &:has(.counterBadge[data-digits="3"]) {
+    --counter-badge-cutout-width: var(--counter-badge--width-3-digits);
+  }
+
+  &:has(.counterBadge):where(:not(:has(.avatar, .image))) {
+    isolation: isolate;
+    background-color: transparent;
+    border-color: transparent;
+
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: calc(var(--counter-badge-cutout-border-width) * -1);
+      border-radius: inherit;
+      border: var(--counter-badge-cutout-border-width)
+        var(--button--border-style) var(--button-border-color, transparent);
+      background-color: var(--button-background-color);
+      transition-property: background-color, border-color;
+      transition-duration: var(--transition--duration--default);
+    }
+
+    $border: var(--counter-badge-cutout-border-width);
+
+    @include counter-badge-cutout(
+      "::before",
+      calc(var(--counter-badge-cutout-border-width) * -1)
+    );
+
+    /* The icon cutout assumes the icon at the padding, not centered in a
+       stretched button */
+    &:where(:has(.icon):not(:has(.text), .hasText)) {
+      height: fit-content;
+
+      @include counter-badge-cutout(
+        " .icon",
+        calc(var(--button--padding-icon-only) - $border)
+      );
+    }
+
+    &:where(.size-s:has(.icon):not(:has(.text), .hasText)) {
+      @include counter-badge-cutout(
+        " .icon",
+        calc(var(--button--padding-s-icon-only) - $border)
+      );
+    }
+  }
+
+  &:has(.counterBadge):where(:has(.avatar)) {
+    @include counter-badge-cutout(" .avatar", 0%);
   }
 
   /* SkeletonMode — after the variants, so the surface wins over their colors */
