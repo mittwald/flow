@@ -1,9 +1,10 @@
 import type { FC, PropsWithChildren, Ref } from "react";
-import { type ChangeEvent, useRef } from "react";
+import { type ChangeEvent, useId, useRef } from "react";
 import * as Aria from "react-aria-components";
 import { useObjectRef } from "@react-aria/utils";
 import type { PropsContext } from "@/lib/propsContext";
-import { PropsContextProvider } from "@/lib/propsContext";
+import { dynamic, PropsContextProvider } from "@/lib/propsContext";
+import { joinIds } from "@/lib/hooks/useFieldComponent";
 import styles from "./FileInput.module.scss";
 import { useVisuallyHidden } from "react-aria";
 
@@ -16,6 +17,7 @@ export interface FileInputProps extends PropsWithChildren {
   ref?: Ref<HTMLInputElement>;
   isReadOnly?: boolean;
   "aria-describedby"?: string;
+  "aria-labelledby"?: string;
 }
 
 /** @internal */
@@ -27,10 +29,12 @@ export const FileInput: FC<FileInputProps> = (props) => {
     isReadOnly,
     ref,
     "aria-describedby": ariaDescribedBy,
+    "aria-labelledby": ariaLabelledBy,
     ...restInputProps
   } = props;
   const inputRef = useObjectRef(ref);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const triggerId = useId();
   const { visuallyHiddenProps } = useVisuallyHidden();
 
   const handlePress = () => {
@@ -53,6 +57,13 @@ export const FileInput: FC<FileInputProps> = (props) => {
       isDisabled,
       isReadOnly,
       "aria-describedby": ariaDescribedBy,
+      id: dynamic((p) => p.id ?? triggerId),
+      // The button's own id keeps its text in the name next to the label.
+      "aria-labelledby": dynamic((p) =>
+        ariaLabelledBy
+          ? joinIds(ariaLabelledBy, p["aria-labelledby"] ?? p.id ?? triggerId)
+          : p["aria-labelledby"],
+      ),
     },
     FieldDescription: { className: styles.fieldDescription },
   };

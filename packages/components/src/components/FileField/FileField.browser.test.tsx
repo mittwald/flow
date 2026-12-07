@@ -3,6 +3,9 @@ import { page, userEvent } from "vitest/browser";
 import * as Aria from "react-aria-components";
 import { Button } from "@/components/Button";
 import { FileField } from "@/components/FileField";
+import { FieldDescription } from "@/components/FieldDescription";
+import { FieldError } from "@/components/FieldError";
+import { Label } from "@/components/Label";
 import { Form, typedField } from "@/integrations/react-hook-form";
 import { useForm } from "react-hook-form";
 
@@ -96,4 +99,55 @@ test("react-hook-form focuses the trigger of a FileField with an error", async (
   await expect
     .element(page.getByRole("button", { name: "Select file" }))
     .toHaveFocus();
+});
+
+test("The trigger's name holds the label and the button text", async () => {
+  render(
+    <FileField>
+      <Label>Avatar</Label>
+      <Button>Select file</Button>
+    </FileField>,
+  );
+
+  await expect
+    .element(
+      page.getByRole("button", { name: "Avatar (optional) Select file" }),
+    )
+    .toBeInTheDocument();
+});
+
+test("The trigger is described by the description, the error and the consumer's ids", async () => {
+  render(
+    <>
+      <span id="hint">Max 2 MB</span>
+      <FileField isInvalid aria-describedby="hint">
+        <Label>Avatar</Label>
+        <Button>Select file</Button>
+        <FieldDescription>PNG or JPEG</FieldDescription>
+        <FieldError>Too large</FieldError>
+      </FileField>
+    </>,
+  );
+
+  const trigger = page.getByRole("button", {
+    name: "Avatar (optional) Select file",
+  });
+  await expect
+    .element(trigger)
+    .toHaveAccessibleDescription(
+      'PNG or JPEG Status "error" Too large Max 2 MB',
+    );
+});
+
+test("Without label and description the trigger keeps its own name only", async () => {
+  render(
+    <FileField>
+      <Button>Select file</Button>
+    </FileField>,
+  );
+
+  const trigger = page.getByRole("button", { name: "Select file" });
+  await expect.element(trigger).toBeInTheDocument();
+  expect(trigger.element().hasAttribute("aria-labelledby")).toBe(false);
+  expect(trigger.element().hasAttribute("aria-describedby")).toBe(false);
 });
