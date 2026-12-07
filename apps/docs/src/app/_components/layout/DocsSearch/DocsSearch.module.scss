@@ -44,21 +44,24 @@
 
 .result:hover,
 .result.active {
-  background-color: var(--neutral--color--200);
+  background-color: var(--elevation--color--200);
 }
 
 .resultTitle {
   font-weight: 600;
+
+  /* Bold is highlight (#3739) */
+  color: var(--text--highlight-color--default);
 }
 
 .meta {
   font-size: var(--font-size-text--s);
-  color: var(--neutral--color--800);
+  color: var(--content--color--200);
 }
 
 .snippet {
   font-size: var(--font-size-text--s);
-  color: var(--neutral--color--800);
+  color: var(--content--color--200);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   line-clamp: 2;

@@ -67,6 +67,9 @@ jobs:
         run: pnpm nx build docs
         env:
           NEXT_BASE_PATH: ""
+          # Only this build reads GitHub Releases for /releases, and it fails
+          # when that fetch does.
+          FLOW_DOCS_FETCH_RELEASES: "1"
 
       - name: Check the docs carry no FontAwesome token
         if: matrix.image_suffix == 'docs'
