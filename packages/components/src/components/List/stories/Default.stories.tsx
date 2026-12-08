@@ -413,32 +413,45 @@ export const WithDateRangeFilter: Story = {
       date: string;
     }>();
 
+    const now = DateTime.now();
+
     return (
-      <List.List batchSize={5} aria-label="Invoices">
-        <List.StaticData
-          data={[
-            { id: "RG100000", date: DateTime.now().toISO() },
-            { id: "RG100001", date: DateTime.now().minus({ day: 7 }).toISO() },
-            { id: "RG100002", date: DateTime.now().minus({ day: 14 }).toISO() },
-          ]}
-        />
-        <List.Filter
-          property="date"
-          name="Date"
-          mode="dateRange"
-          dateRangeOptions={{ maxValue: today(getLocalTimeZone()) }}
-        />
-        <List.Item textValue={(invoice) => invoice.id}>
-          {(invoice) => (
-            <ListItemView>
-              <Heading>{invoice.id}</Heading>
-              <Text>
-                {DateTime.fromISO(invoice.date).toFormat("dd.MM.yyyy")}
-              </Text>
-            </ListItemView>
-          )}
-        </List.Item>
-      </List.List>
+      <SettingsProvider type="localStorage" storageKey="listStory">
+        <List.List
+          batchSize={5}
+          aria-label="Invoices"
+          settingStorageKey="invoices"
+        >
+          <List.StaticData
+            data={[
+              { id: "RG100000", date: now.toISO() },
+              { id: "RG100001", date: now.minus({ day: 1 }).toISO() },
+              { id: "RG100002", date: now.minus({ day: 7 }).toISO() },
+              { id: "RG100003", date: now.minus({ month: 1 }).toISO() },
+            ]}
+          />
+          <List.Filter
+            property="date"
+            name="Date"
+            mode="dateRange"
+            dateRangeOptions={{
+              maxValue: today(getLocalTimeZone()),
+              withDatePickerPresets: true,
+            }}
+            autosave
+          />
+          <List.Item textValue={(invoice) => invoice.id}>
+            {(invoice) => (
+              <ListItemView>
+                <Heading>{invoice.id}</Heading>
+                <Text>
+                  {DateTime.fromISO(invoice.date).toFormat("dd.MM.yyyy")}
+                </Text>
+              </ListItemView>
+            )}
+          </List.Item>
+        </List.List>
+      </SettingsProvider>
     );
   },
 };

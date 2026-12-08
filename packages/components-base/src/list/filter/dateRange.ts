@@ -1,6 +1,8 @@
 import {
   CalendarDate,
   CalendarDateTime,
+  parseDate,
+  parseDateTime,
   ZonedDateTime,
 } from "@internationalized/date";
 import type { ColumnDef, Row } from "@tanstack/table-core";
@@ -29,6 +31,54 @@ export const isListDateRange = (value: unknown): value is ListDateRange =>
   !!value && typeof value === "object" && "start" in value && "end" in value;
 
 const hasTime = (date: ListDateParts) => "hour" in date;
+
+const openSide = "..";
+
+const serializeListDate = (date?: ListDateParts): string =>
+  !date
+    ? openSide
+    : hasTime(date)
+      ? new CalendarDateTime(
+          date.year,
+          date.month,
+          date.day,
+          date.hour,
+          date.minute,
+          date.second,
+        ).toString()
+      : new CalendarDate(date.year, date.month, date.day).toString();
+
+const parseListDate = (
+  value: string,
+): CalendarDate | CalendarDateTime | undefined =>
+  value === openSide
+    ? undefined
+    : value.includes("T")
+      ? parseDateTime(value)
+      : parseDate(value);
+
+/**
+ * The range as the settings store keeps it: an ISO 8601 interval of its local
+ * dates, `2026-01-01/2026-01-31`, with `..` for an open side.
+ */
+export const serializeListDateRange = (range: ListDateRange): string =>
+  `${serializeListDate(range.start)}/${serializeListDate(range.end)}`;
+
+/** `null` for anything `serializeListDateRange` did not write. */
+export const parseListDateRange = (value: unknown): ListDateRange | null => {
+  if (typeof value !== "string") {
+    return null;
+  }
+  const [start, end, ...rest] = value.split("/");
+  if (start === undefined || end === undefined || rest.length > 0) {
+    return null;
+  }
+  try {
+    return { start: parseListDate(start), end: parseListDate(end) };
+  } catch {
+    return null;
+  }
+};
 
 /**
  * The date as a local point in time. A `ZonedDateTime` is the instant it names;
