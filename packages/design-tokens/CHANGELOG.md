@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.9.0-next.9](https://github.com/mittwald/flow/compare/1.9.0-next.8...1.9.0-next.9) (2026-12-08)
+
+### Features
+
+* **ThemeScope:** render a page section in a fixed theme ([87dd24b](https://github.com/mittwald/flow/commit/87dd24ba59ca7d0942719fbf29808262c656eeba)), closes [#3643](https://github.com/mittwald/flow/issues/3643)
+
 ## [1.9.0-next.8](https://github.com/mittwald/flow/compare/1.9.0-next.7...1.9.0-next.8) (2026-12-07)
 
 **Note:** Version bump only for package @mittwald/flow-design-tokens
