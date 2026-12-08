@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.9.0-next.11](https://github.com/mittwald/flow/compare/1.9.0-next.10...1.9.0-next.11) (2026-12-08)
+
+### Bug Fixes
+
+* **List:** restore date range filters from settings ([#3786](https://github.com/mittwald/flow/issues/3786)) ([3398515](https://github.com/mittwald/flow/commit/3398515a64333d884896ea6bc976771fe8d9df47))
+
+## [1.8.16](https://github.com/mittwald/flow/compare/1.9.0-next.7...1.8.16) (2026-12-07)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.8.16 ([35a1b16](https://github.com/mittwald/flow/commit/35a1b1639db3269d12fe4e069647b53ecccd9e99))
+
 ## [1.9.0-next.10](https://github.com/mittwald/flow/compare/1.9.0-next.9...1.9.0-next.10) (2026-12-08)
 
 ### Features
