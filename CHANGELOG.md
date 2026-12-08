@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.9.0-next.12](https://github.com/mittwald/flow/compare/1.9.0-next.11...1.9.0-next.12) (2026-12-08)
+
+### Features
+
+* **CodeEditor:** style linter diagnostics with Flow tokens ([beced0c](https://github.com/mittwald/flow/commit/beced0cb7fc322c88cb62f006955a89d37adcb26))
+
+### Tests
+
+* **design-tokens:** rate CodeEditor lint colors in the contrast audit ([5686299](https://github.com/mittwald/flow/commit/5686299c1768a707d6705534cc016788fb43fddb))
+* update visual regression screenshots ([ee1fd75](https://github.com/mittwald/flow/commit/ee1fd75c7317cf290d5f1b124616327acec2e3d2))
+
 ## [1.9.0-next.11](https://github.com/mittwald/flow/compare/1.9.0-next.10...1.9.0-next.11) (2026-12-08)
 
 ### Bug Fixes
