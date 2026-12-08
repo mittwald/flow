@@ -1,6 +1,5 @@
 {
   "approvedProviders": ["claude", "codex"],
-  "home": "coab-0x7e7/frontend/home",
   "kind": "code",
   "language": "en",
   "reviewSteps": {
