@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.9.0-next.14](https://github.com/mittwald/flow/compare/1.9.0-next.13...1.9.0-next.14) (2026-12-08)
+
+### Code Refactoring
+
+* **Notification:** register as flowComponent ([#3695](https://github.com/mittwald/flow/issues/3695)) ([8e69201](https://github.com/mittwald/flow/commit/8e692012a64cb47077cb79ebd5f223489e179abd))
+
+## [1.8.18](https://github.com/mittwald/flow/compare/1.9.0-next.12...1.8.18) (2026-12-08)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.8.18 ([b4816ad](https://github.com/mittwald/flow/commit/b4816ad8d4e3f4b83784c79a0690c34111d1798c))
+
 ## [1.9.0-next.13](https://github.com/mittwald/flow/compare/1.9.0-next.12...1.9.0-next.13) (2026-12-08)
 
 **Note:** Version bump only for package @mittwald/flow-react-components
