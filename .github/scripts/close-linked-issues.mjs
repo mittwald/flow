@@ -3,7 +3,7 @@
 // Close the issues a merged pull request says it closes, on a standing line
 // that is not the default branch.
 //
-// Called from `close-linked-issues.yml` after a PR merges into `next`. GitHub
+// Called from `close-linked-issues.yml` on every push to `next`. GitHub
 // resolves `Closes #123` only on the DEFAULT branch, so on `next` the keyword
 // is read, the link is shown, and nothing happens — see
 // `close-linked-issues-lib.mjs` for the full reasoning and the contract.
@@ -13,18 +13,17 @@
 //
 // Usage: node .github/scripts/close-linked-issues.mjs
 //   REPO       owner/name
-//   PR_NUMBER  the merged pull request
-//   PR_BODY    its body (may be empty)
-//   BASE_REF   the branch it merged into
+//   SHA        the pushed commit
+//   BASE_REF   the branch it was pushed to
 
 import { execFileSync } from "node:child_process";
 import { appendFileSync } from "node:fs";
 import { collectClosingReferences } from "./close-linked-issues-lib.mjs";
 
-const { REPO, PR_NUMBER, PR_BODY, BASE_REF, GITHUB_STEP_SUMMARY } = process.env;
+const { REPO, SHA, BASE_REF, GITHUB_STEP_SUMMARY } = process.env;
 
-if (!REPO || !PR_NUMBER || !BASE_REF) {
-  console.error("::error::REPO, PR_NUMBER and BASE_REF are required.");
+if (!REPO || !SHA || !BASE_REF) {
+  console.error("::error::REPO, SHA and BASE_REF are required.");
   process.exit(1);
 }
 
@@ -41,6 +40,54 @@ const note = (/** @type {string} */ line) => {
   console.log(line);
   summary.push(line);
 };
+
+const writeSummary = () => {
+  if (GITHUB_STEP_SUMMARY) {
+    appendFileSync(
+      GITHUB_STEP_SUMMARY,
+      `### Linked issues\n\n${summary.join("\n")}\n`,
+    );
+  }
+};
+
+// `commits/{sha}/pulls` also lists every open pull request whose branch
+// contains the commit. Only the one this push merged has it as merge commit.
+/**
+ * @type {{ number: number; body: string | null; head: string; base: string }
+ *   | undefined}
+ */
+const pullRequest = gh([
+  "api",
+  `repos/${REPO}/commits/${SHA}/pulls`,
+  "--paginate",
+  "--jq",
+  `.[] | select(.merged_at != null and .merge_commit_sha == "${SHA}") | {number, body, head: .head.ref, base: .base.ref}`,
+])
+  .split("\n")
+  .filter(Boolean)
+  .map((line) => JSON.parse(line))
+  .find((candidate) => candidate.base === BASE_REF);
+
+if (!pullRequest) {
+  note(
+    `${SHA} is not the merge of a pull request into \`${BASE_REF}\` — nothing to close.`,
+  );
+  writeSummary();
+  process.exit(0);
+}
+
+// A sync PR (`sync/main-to-next`) carries `main`'s commits a second time.
+// GitHub closed those issues when they reached `main`, so there is nothing left
+// to do — and an issue that was deliberately REOPENED since would be closed
+// again by the replay.
+if (pullRequest.head.startsWith("sync/")) {
+  note(`#${pullRequest.number} is a sync pull request — skipped.`);
+  writeSummary();
+  process.exit(0);
+}
+
+const PR_NUMBER = String(pullRequest.number);
+const PR_BODY = pullRequest.body ?? "";
 
 // The PR's own commits, which is the half GitHub would have resolved from the
 // push to the default branch. `/pulls/{n}/commits` excludes everything already
@@ -150,12 +197,7 @@ for (const number of own) {
   }
 }
 
-if (GITHUB_STEP_SUMMARY) {
-  appendFileSync(
-    GITHUB_STEP_SUMMARY,
-    `### Linked issues\n\n${summary.join("\n")}\n`,
-  );
-}
+writeSummary();
 
 if (failed > 0) {
   console.error(
