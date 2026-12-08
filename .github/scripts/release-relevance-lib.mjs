@@ -68,6 +68,8 @@ const IRRELEVANT_ROOT_FILES = new Set([
   ".prettierignore",
   ".prettierrc.json",
   ".stylelintignore",
+  // lotse review config, read from the target branch by the reviewer.
+  "lotse.json",
 ]);
 
 /**
