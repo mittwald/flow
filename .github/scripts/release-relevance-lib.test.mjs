@@ -36,6 +36,7 @@ test("isPublishRelevant: docs, CI and tooling paths are irrelevant", () => {
     ".gitattributes",
     ".gitignore",
     ".dockerignore",
+    "lotse.json",
   ]) {
     assert.equal(isPublishRelevant(path), false, path);
   }
