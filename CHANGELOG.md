@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.18](https://github.com/mittwald/flow/compare/1.8.17...1.8.18) (2026-12-08)
+
+### Bug Fixes
+
+* **Form:** forward noValidate to the remote form ([#3785](https://github.com/mittwald/flow/issues/3785)) ([041f88b](https://github.com/mittwald/flow/commit/041f88b073c3e893d1f3c459ac619189e74b5835))
+
 ## [1.8.17](https://github.com/mittwald/flow/compare/1.8.16...1.8.17) (2026-12-08)
 
 ### Bug Fixes
