@@ -218,6 +218,17 @@ export const ALLOWLIST = [
   },
   {
     reason:
+      "Badge text on hover and pressed. Neutral and decorative Badges take `content.color.200`, the default text color, as the brand team asks for neutral text on Badges (#3789). At rest every Badge passes AA (light blue 4.92 is the lowest); the darker hover and pressed surfaces drop light blue to 4.02/3.23 and dark lilac, sage and salmon pressed to 3.53–3.79. UX accepts hover/pressed below AA; `content.color.300` would pass but is the highlight tone.",
+    pairs: {
+      "light badge.blue-content-color on badge.blue-background-color.hover": 4.02,
+      "light badge.blue-content-color on badge.blue-background-color.pressed": 3.23,
+      "dark badge.lilac-content-color on badge.lilac-background-color.pressed": 3.74,
+      "dark badge.sage-content-color on badge.sage-background-color.pressed": 3.79,
+      "dark badge.salmon-content-color on badge.salmon-background-color.pressed": 3.53,
+    },
+  },
+  {
+    reason:
       "Decorative content tone on tints and pressed surfaces. Icon and Color take `decorative-*.color.content`, the Brand step closest to the base that still reads as the hue: light blue 1000, navy/lilac/sage 1300, salmon 1000 (the base); dark blue 400, navy 1100, lilac/sage/salmon 1000. UX chose the hue over contrast and does not require AA for these colors: they decorate, and on colored surfaces Flow recommends the light/dark color variants for content. Light navy, lilac and sage, and dark navy, miss 3:1 on the AccentBox tints, the sender Message, Notification, Alert and pressed rows (2.05–2.99); on the elevation surfaces they keep 3:1. Light salmon takes the brand base, because darker steps read as brown (UX): it misses 3:1 on every light surface (1.06–2.13).",
     pairs: {
       "light icon.salmon-color on message.background-color-responder": 2,
