@@ -6,6 +6,7 @@ import {
 } from "react";
 
 type FormProps = {
+  noValidate?: boolean;
   onSubmit?: () => void | Promise<void>;
   ref?: Ref<HTMLFormElement>;
 } & PropsWithChildren;
@@ -16,7 +17,13 @@ type FormProps = {
  * sends only the onSubmit without any formData.
  */
 export const Form: FC<FormProps> = (props) => {
-  const { onSubmit: onSubmitFromProps, ref, ...rest } = props;
+  const {
+    onSubmit: onSubmitFromProps,
+    ref,
+    // Remotes older than this property never send it.
+    noValidate = true,
+    ...rest
+  } = props;
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -29,5 +36,7 @@ export const Form: FC<FormProps> = (props) => {
     await onSubmitFromProps?.();
   };
 
-  return <form {...rest} ref={ref} onSubmit={onSubmit} />;
+  return (
+    <form {...rest} noValidate={noValidate} ref={ref} onSubmit={onSubmit} />
+  );
 };
