@@ -10,7 +10,9 @@ import { DateTime } from "luxon";
 import {
   dateRangeFilterFn,
   isListDateRange,
+  parseListDateRange,
   resolveListDateRange,
+  serializeListDateRange,
 } from "./dateRange";
 import type { Row } from "@tanstack/table-core";
 
@@ -333,5 +335,57 @@ describe("resolveListDateRange", () => {
       start: undefined,
       end: undefined,
     });
+  });
+});
+
+describe("serializeListDateRange", () => {
+  test.each([
+    [
+      "dates",
+      {
+        start: new CalendarDate(2026, 1, 1),
+        end: new CalendarDate(2026, 1, 31),
+      },
+      "2026-01-01/2026-01-31",
+    ],
+    [
+      "dates with time",
+      {
+        start: new CalendarDateTime(2026, 1, 1, 8, 30),
+        end: new CalendarDateTime(2026, 1, 1, 17, 0, 15),
+      },
+      "2026-01-01T08:30:00/2026-01-01T17:00:15",
+    ],
+    [
+      "an open end",
+      { start: new CalendarDateTime(2026, 1, 1, 8, 30), end: undefined },
+      "2026-01-01T08:30:00/..",
+    ],
+    [
+      "an open start",
+      { start: undefined, end: new CalendarDate(2026, 1, 31) },
+      "../2026-01-31",
+    ],
+  ])("round-trips %s", (_, range, serialized) => {
+    expect(serializeListDateRange(range)).toBe(serialized);
+    expect(parseListDateRange(serialized)).toEqual(range);
+  });
+
+  test("writes a range that crossed the boundary field by field", () => {
+    expect(
+      serializeListDateRange({
+        start: { year: 2026, month: 3, day: 10 },
+        end: { year: 2026, month: 3, day: 10, hour: 12, minute: 0, second: 0 },
+      }),
+    ).toBe("2026-03-10/2026-03-10T12:00:00");
+  });
+
+  test.each([
+    ["an id stored before ranges were", "FilterValueId@@date@@1713505428"],
+    ["an invalid date", "2026-13-01/.."],
+    ["more than two sides", "2026-01-01/2026-01-02/2026-01-03"],
+    ["no string", 42],
+  ])("reads %s as no range", (_, value) => {
+    expect(parseListDateRange(value)).toBeNull();
   });
 });
