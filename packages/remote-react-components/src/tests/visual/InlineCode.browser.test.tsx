@@ -52,6 +52,11 @@ test.each(testEnvironments)(
             </InlineCode>
           </Text>
         </Flex>
+        <Text>
+          <small>
+            Small text with <InlineCode>inline code</InlineCode> in it.
+          </small>
+        </Text>
         <ColumnLayout l={[1, 1, 1, 1]}>
           <LabeledValue>
             <Label>default</Label>

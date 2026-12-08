@@ -3,6 +3,50 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.18](https://github.com/mittwald/flow/compare/1.8.17...1.8.18) (2026-12-08)
+
+**Note:** Version bump only for package @mittwald/flow-react-components
+
+## [1.8.17](https://github.com/mittwald/flow/compare/1.8.16...1.8.17) (2026-12-08)
+
+### Bug Fixes
+
+* **List:** restore date range filters from settings ([#3786](https://github.com/mittwald/flow/issues/3786)) ([3398515](https://github.com/mittwald/flow/commit/3398515a64333d884896ea6bc976771fe8d9df47))
+
+## [1.8.16](https://github.com/mittwald/flow/compare/1.8.15...1.8.16) (2026-12-07)
+
+### Bug Fixes
+
+* **FileField:** name and describe the trigger by the field&#x27;s label and description ([#3782](https://github.com/mittwald/flow/issues/3782)) ([dd23be5](https://github.com/mittwald/flow/commit/dd23be5566863ee9982d7715f141232c70adbc32))
+
+## [1.8.15](https://github.com/mittwald/flow/compare/1.8.14...1.8.15) (2026-12-07)
+
+### Bug Fixes
+
+* **Form:** skip native constraint validation by default ([9d6c38b](https://github.com/mittwald/flow/commit/9d6c38b5b7f24f1ec482706b9b1882548bf417ef))
+
+## [1.8.14](https://github.com/mittwald/flow/compare/1.8.13...1.8.14) (2026-12-07)
+
+**Note:** Version bump only for package @mittwald/flow-react-components
+
+## [1.8.13](https://github.com/mittwald/flow/compare/1.8.12...1.8.13) (2026-12-07)
+
+### Bug Fixes
+
+* **Button:** cut the CounterBadge out instead of ringing it ([#3771](https://github.com/mittwald/flow/issues/3771)) ([54e8d21](https://github.com/mittwald/flow/commit/54e8d211a61a25c2c208b078a49d2777563659e4))
+
+## [1.8.12](https://github.com/mittwald/flow/compare/1.8.11...1.8.12) (2026-12-07)
+
+### Bug Fixes
+
+* **FileField:** keep the hidden file input out of tab order and a11y tree ([#3774](https://github.com/mittwald/flow/issues/3774)) ([4fbb5ff](https://github.com/mittwald/flow/commit/4fbb5ff0909445eee4762aa72e27286ba126ff93))
+
+## [1.8.11](https://github.com/mittwald/flow/compare/1.8.10...1.8.11) (2026-12-07)
+
+### Code Refactoring
+
+* **CartesianChart:** register chart children as flowComponents ([#3706](https://github.com/mittwald/flow/issues/3706)) ([e653bcc](https://github.com/mittwald/flow/commit/e653bccdb6aa45b7cf5ae198a9350f3b3c2b1a82))
+
 ## [1.8.10](https://github.com/mittwald/flow/compare/1.8.9...1.8.10) (2026-12-07)
 
 ### Code Refactoring

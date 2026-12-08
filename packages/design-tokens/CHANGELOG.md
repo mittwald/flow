@@ -3,6 +3,42 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.18](https://github.com/mittwald/flow/compare/1.8.17...1.8.18) (2026-12-08)
+
+**Note:** Version bump only for package @mittwald/flow-design-tokens
+
+## [1.8.17](https://github.com/mittwald/flow/compare/1.8.16...1.8.17) (2026-12-08)
+
+**Note:** Version bump only for package @mittwald/flow-design-tokens
+
+## [1.8.16](https://github.com/mittwald/flow/compare/1.8.15...1.8.16) (2026-12-07)
+
+**Note:** Version bump only for package @mittwald/flow-design-tokens
+
+## [1.8.15](https://github.com/mittwald/flow/compare/1.8.14...1.8.15) (2026-12-07)
+
+**Note:** Version bump only for package @mittwald/flow-design-tokens
+
+## [1.8.14](https://github.com/mittwald/flow/compare/1.8.13...1.8.14) (2026-12-07)
+
+### Bug Fixes
+
+* **InlineCode:** size relative to the surrounding text ([#3775](https://github.com/mittwald/flow/issues/3775)) ([041faf3](https://github.com/mittwald/flow/commit/041faf3484dffa560900a0f883b1e8edbe2db186))
+
+## [1.8.13](https://github.com/mittwald/flow/compare/1.8.12...1.8.13) (2026-12-07)
+
+### Bug Fixes
+
+* **Button:** cut the CounterBadge out instead of ringing it ([#3771](https://github.com/mittwald/flow/issues/3771)) ([54e8d21](https://github.com/mittwald/flow/commit/54e8d211a61a25c2c208b078a49d2777563659e4))
+
+## [1.8.12](https://github.com/mittwald/flow/compare/1.8.11...1.8.12) (2026-12-07)
+
+**Note:** Version bump only for package @mittwald/flow-design-tokens
+
+## [1.8.11](https://github.com/mittwald/flow/compare/1.8.10...1.8.11) (2026-12-07)
+
+**Note:** Version bump only for package @mittwald/flow-design-tokens
+
 ## [1.8.10](https://github.com/mittwald/flow/compare/1.8.9...1.8.10) (2026-12-07)
 
 **Note:** Version bump only for package @mittwald/flow-design-tokens

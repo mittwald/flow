@@ -38,7 +38,7 @@ interface ChipFilter {
     deactivate(): void;
     render(): ListRendered;
   }[];
-  getArrayValue(): { id: string }[];
+  getStoredValue(): string[];
   isStoringAvailable(): boolean;
   hasChanges(): boolean;
 }

@@ -34,7 +34,7 @@ const stringCastRenderMethod: PropertyValueRenderMethod<unknown, never> = (
 /** What `storeFilters` needs of a filter, and nothing more. */
 interface StorableFilter {
   readonly storageKey: string;
-  getArrayValue(): { id: string }[];
+  getStoredValue(): string[];
 }
 
 /**
@@ -70,7 +70,7 @@ export class ListFilter<
   public readonly autosave: boolean;
   public readonly manualSave: boolean;
   private readonly onFilterChangeCallbacks = new Set<FilterUpdatedCallback>();
-  private readonly defaultSelectedValues?: ListFilterValue<TRendered>[];
+  protected readonly defaultSelectedValues?: ListFilterValue<TRendered>[];
   public readonly priority: "primary" | "secondary";
   public readonly storageKey: string;
 
@@ -137,7 +137,7 @@ export class ListFilter<
     );
   }
 
-  private getStoredSelectedIds(
+  protected getStoredSelectedIds(
     options: ListSettingsOperationOptions,
   ): string[] | undefined {
     return this.context.settings?.get("activeFilters", options)?.[
@@ -167,13 +167,14 @@ export class ListFilter<
     options: ListSettingsOperationOptions,
   ): void {
     const data = Object.fromEntries(
-      filters.map((filter) => [
-        filter.storageKey,
-        filter.getArrayValue().map((v) => v.id),
-      ]),
+      filters.map((filter) => [filter.storageKey, filter.getStoredValue()]),
     );
 
     context.settings?.store("activeFilters", data, options);
+  }
+
+  public getStoredValue(): string[] {
+    return this.getArrayValue().map((v) => v.id);
   }
 
   public updateTableColumnDef(def: ColumnDef<T>): void {

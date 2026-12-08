@@ -2,6 +2,7 @@ import { FlowRemoteElement } from "@/lib/FlowRemoteElement";
 
 export interface RemoteRhfFormElementProps {
   id?: string;
+  noValidate?: boolean;
   onSubmit?: (event: never) => void;
 }
 
@@ -15,6 +16,7 @@ export class RemoteRhfFormElement extends FlowRemoteElement<RemoteRhfFormElement
   static override get remoteProperties() {
     return {
       id: {},
+      noValidate: {},
     };
   }
 }

@@ -1,6 +1,7 @@
 inline-code:
+  # em: follows the font size of the surrounding text (14px in 16px text).
   font-size:
-    value: "{font-size-text.s}"
+    value: "0.875em"
   padding-x:
     value: "{size-px.xs}"
   padding-y:
