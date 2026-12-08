@@ -1,6 +1,13 @@
-import { testEnvironments } from "@/tests/lib/environments";
+import { crossVersion, testEnvironments } from "@/tests/lib/environments";
+import { alphaColorAccentBoxBackground } from "@/tests/lib/alphaColorAccentBoxBackground";
+import {
+  alphaColors,
+  isAlphaColor,
+} from "@mittwald/flow-react-components/internal";
 import { test } from "vitest";
 import { page } from "vitest/browser";
+
+const colors = ["default", ...alphaColors] as const;
 
 test.each(testEnvironments)(
   "RadioGroup (%s)",
@@ -164,5 +171,40 @@ test.each(testEnvironments)(
     );
 
     await testScreenshot("RadioGroup edge cases");
+  },
+);
+
+test.skipIf(crossVersion({ below: "1.9.0-next.15" })).each(testEnvironments)(
+  "RadioGroup colors (%s)",
+  async ({
+    testScreenshot,
+    render,
+    components: { ColumnLayout, AccentBox, Wrap, RadioGroup, Radio },
+  }) => {
+    await render(
+      <ColumnLayout
+        l={[1, 1, 1, 1, 1]}
+        m={[1, 1, 1, 1, 1]}
+        s={[1, 1, 1, 1, 1]}
+        columnGap="xl"
+      >
+        {colors.map((color) => (
+          <Wrap if={isAlphaColor(color)} key={color}>
+            <AccentBox backgroundColor={alphaColorAccentBoxBackground(color)}>
+              <RadioGroup aria-label="Radio" defaultValue="1">
+                <Radio value="1" color={color}>
+                  Option 1
+                </Radio>
+                <Radio value="2" color={color}>
+                  Option 2
+                </Radio>
+              </RadioGroup>
+            </AccentBox>
+          </Wrap>
+        ))}
+      </ColumnLayout>,
+    );
+
+    await testScreenshot("RadioGroup colors");
   },
 );

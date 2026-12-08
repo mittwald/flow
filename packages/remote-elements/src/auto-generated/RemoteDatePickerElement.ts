@@ -18,6 +18,7 @@ export class RemoteDatePickerElement extends FlowRemoteElement<RemoteDatePickerE
       autoComplete: {},
       autoFocus: {},
       className: {},
+      color: {},
       defaultOpen: {},
       defaultValue: {},
       dir: {},

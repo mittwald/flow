@@ -8,5 +8,13 @@ label:
   color:
     default:
       value: "{content.color.200}"
+    light:
+      value: "{light.color.strong.300}"
+    dark:
+      value: "{dark.color.strong.300}"
+    light-static:
+      value: "{light-static.color.strong.300}"
+    dark-static:
+      value: "{dark-static.color.strong.300}"
     disabled:
       value: "{disabled-plain-content-color}"

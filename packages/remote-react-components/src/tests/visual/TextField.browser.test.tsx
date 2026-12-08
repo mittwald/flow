@@ -1,6 +1,12 @@
-import { testEnvironments } from "@/tests/lib/environments";
+import { crossVersion, testEnvironments } from "@/tests/lib/environments";
 import { test } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { alphaColorAccentBoxBackground } from "@/tests/lib/alphaColorAccentBoxBackground";
+import {
+  alphaColors,
+  isAlphaColor,
+} from "@mittwald/flow-react-components/internal";
+import { firstLetterToUppercase } from "@/tests/lib/firstLetterToUppercase";
 
 test.each(testEnvironments)(
   "TextField states (%s)",
@@ -106,5 +112,37 @@ test.each(testEnvironments)(
     );
 
     await testScreenshot("TextField edge cases");
+  },
+);
+
+const colors = ["default", ...alphaColors] as const;
+
+test.skipIf(crossVersion({ below: "1.9.0-next.15" })).each(testEnvironments)(
+  "TextField colors (%s)",
+  async ({
+    testScreenshot,
+    render,
+    components: { Flex, Wrap, AccentBox, TextField, Label },
+  }) => {
+    await render(
+      <Flex gap="m">
+        {colors.map((color) => (
+          <Wrap if={isAlphaColor(color)} key={color}>
+            <AccentBox backgroundColor={alphaColorAccentBoxBackground(color)}>
+              <Flex direction="column" gap="m">
+                <TextField color={color} defaultValue="Value">
+                  <Label>{firstLetterToUppercase(color)}</Label>
+                </TextField>
+                <TextField color={color} placeholder="Placeholder">
+                  <Label>Placeholder</Label>
+                </TextField>
+              </Flex>
+            </AccentBox>
+          </Wrap>
+        ))}
+      </Flex>,
+    );
+
+    await testScreenshot("TextField colors");
   },
 );

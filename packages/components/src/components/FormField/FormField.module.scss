@@ -43,3 +43,38 @@
     --emphasis-color: currentcolor;
   }
 }
+
+/* Content color: the controls inside read these variables. */
+@each $color in dark, light, dark-static, light-static {
+  .formField.#{$color} {
+    $prefix: --form-control--#{$color};
+
+    --form-control--background-color--default: var(
+      #{$prefix}--background-color--default
+    );
+    --form-control--background-color--focused: var(
+      #{$prefix}--background-color--default
+    );
+    --form-control--background-color--hover: var(
+      #{$prefix}--background-color--hover
+    );
+    --form-control--background-color--selected: var(
+      #{$prefix}--background-color--selected
+    );
+    --form-control--border-color--default: var(
+      #{$prefix}--border-color
+    );
+    --form-control--border-color--selected: var(
+      #{$prefix}--border-color
+    );
+    --form-control--content-color--default: var(
+      #{$prefix}--content-color
+    );
+    --form-control--content-color--selected: var(
+      #{$prefix}--content-color
+    );
+    --form-control--placeholder-color--default: var(
+      #{$prefix}--placeholder-color
+    );
+  }
+}

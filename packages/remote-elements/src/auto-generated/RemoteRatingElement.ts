@@ -17,6 +17,7 @@ export class RemoteRatingElement extends FlowRemoteElement<RemoteRatingElementPr
       "aria-label": {},
       "aria-labelledby": {},
       className: {},
+      color: {},
       defaultValue: {},
       dir: {},
       fill: {},

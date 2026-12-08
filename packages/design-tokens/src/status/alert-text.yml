@@ -11,3 +11,13 @@ alert-text:
     value: "{success.color.strong.200}"
   unavailable-color:
     value: "{unavailable.color.strong.100}"
+
+  # On a colored surface (content color)
+  dark-color:
+    value: "{text.highlight-color.dark}"
+  light-color:
+    value: "{text.highlight-color.light}"
+  dark-static-color:
+    value: "{text.highlight-color.dark-static}"
+  light-static-color:
+    value: "{text.highlight-color.light-static}"

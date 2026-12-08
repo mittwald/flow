@@ -1,4 +1,10 @@
 import { test } from "vitest";
+import { alphaColorAccentBoxBackground } from "@/tests/lib/alphaColorAccentBoxBackground";
+import {
+  alphaColors,
+  isAlphaColor,
+} from "@mittwald/flow-react-components/internal";
+import { firstLetterToUppercase } from "@/tests/lib/firstLetterToUppercase";
 import { crossVersion, testEnvironments } from "@/tests/lib/environments";
 import { page } from "vitest/browser";
 
@@ -134,5 +140,38 @@ test.skipIf(crossVersion({ below: "1.5.0" })).each(testEnvironments)(
     );
 
     await testScreenshot("AccordionGroup");
+  },
+);
+
+const colors = ["default", ...alphaColors] as const;
+
+test.skipIf(crossVersion({ below: "1.9.0-next.15" })).each(testEnvironments)(
+  "Accordion colors (%s)",
+  async ({
+    testScreenshot,
+    render,
+    components: { ColumnLayout, Wrap, AccentBox, Accordion, Heading, Content },
+  }) => {
+    await render(
+      <ColumnLayout
+        l={[1, 1, 1, 1, 1]}
+        m={[1, 1, 1, 1, 1]}
+        s={[1, 1, 1, 1, 1]}
+        columnGap="xl"
+      >
+        {colors.map((color) => (
+          <Wrap if={isAlphaColor(color)} key={color}>
+            <AccentBox backgroundColor={alphaColorAccentBoxBackground(color)}>
+              <Accordion color={color}>
+                <Heading>{firstLetterToUppercase(color)}</Heading>
+                <Content>Content</Content>
+              </Accordion>
+            </AccentBox>
+          </Wrap>
+        ))}
+      </ColumnLayout>,
+    );
+
+    await testScreenshot("Accordion colors");
   },
 );

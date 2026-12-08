@@ -19,6 +19,7 @@ export class RemoteSelectElement extends FlowRemoteElement<RemoteSelectElementPr
       autoComplete: {},
       autoFocus: {},
       className: {},
+      color: {},
       defaultOpen: {},
       defaultSelectedKey: {},
       defaultValue: {},

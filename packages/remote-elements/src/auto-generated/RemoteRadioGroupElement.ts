@@ -17,6 +17,7 @@ export class RemoteRadioGroupElement extends FlowRemoteElement<RemoteRadioGroupE
       "aria-label": {},
       "aria-labelledby": {},
       className: {},
+      color: {},
       defaultValue: {},
       dir: {},
       form: {},

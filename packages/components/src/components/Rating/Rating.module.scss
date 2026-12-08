@@ -55,6 +55,17 @@
     color: var(--rating--star-filled-color);
   }
 
+  /* On a colored surface every star takes the content color. */
+  @each $color in dark, light, dark-static, light-static {
+    &.#{$color} {
+      color: var(--rating--color-#{$color});
+
+      :where(.empty, .filled) {
+        color: var(--rating--star-color-#{$color});
+      }
+    }
+  }
+
   &.fill-cumulative {
     &:not(:has(.ratingSegments:hover)),
     &[data-readonly] {

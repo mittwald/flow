@@ -1,3 +1,4 @@
+import type { AlphaColor } from "@/lib/types/props";
 import {
   type PropsWithChildren,
   useState,
@@ -56,6 +57,8 @@ export interface PasswordCreationFieldProps
         Partial<Pick<Aria.FieldErrorRenderProps, "validationErrors">>
     >,
     FlowComponentProps<HTMLInputElement> {
+  /** The color of the label, the description and the control. @default "default" */
+  color?: "default" | AlphaColor;
   /** The password of a controlled field. */
   value?: string;
   /** Called with the password and its validity whenever the password changes. */
@@ -388,6 +391,7 @@ export const PasswordCreationField = flowComponent(
       </Aria.TextField>
     );
   },
+  { inheritContentColor: true },
 );
 
 export default PasswordCreationField;

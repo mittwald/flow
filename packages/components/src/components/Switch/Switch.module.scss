@@ -68,6 +68,21 @@
     }
   }
 
+  /* On a colored surface the track takes the content color, selected or
+     not, and the handle the opposite color: the icon shows the state. */
+  @each $color in dark, light, dark-static, light-static {
+    &.#{$color}:not([data-disabled]) {
+      .track {
+        background-color: var(--switch--track-background-color-#{$color});
+      }
+
+      .handle {
+        background-color: var(--switch--handle-background-color-#{$color});
+        color: var(--switch--handle-content-color-#{$color});
+      }
+    }
+  }
+
   &[data-disabled] {
     .track {
       background-color: var(--switch--track-background-color--disabled);

@@ -61,10 +61,13 @@ test.each(testEnvironments)(
       CopyButton,
       ActionGroup,
       Button,
+      TextField,
+      Label,
+      FieldDescription,
     },
   }) => {
     await render(
-      <ColumnLayout l={[1, 1, 1]}>
+      <ColumnLayout l={[1, 1, 1]} columnGap="xl">
         <AccentBox>
           <Section>
             <Heading>
@@ -83,6 +86,24 @@ test.each(testEnvironments)(
                 Secondary
               </Button>
               <Button>Primary</Button>
+            </ActionGroup>
+          </Section>
+        </AccentBox>
+        <AccentBox backgroundColor="lilac" color="dark">
+          <Section>
+            <Content>
+              <Text>Text in Content</Text>
+            </Content>
+            <TextField>
+              <Label>TextField</Label>
+              <FieldDescription>FieldDescription</FieldDescription>
+            </TextField>
+            <ActionGroup>
+              <Button>Solid</Button>
+              <Button variant="plain">Plain</Button>
+              <Button variant="outline" color="danger">
+                Outline danger
+              </Button>
             </ActionGroup>
           </Section>
         </AccentBox>

@@ -1,6 +1,13 @@
-import { testEnvironments } from "@/tests/lib/environments";
+import { crossVersion, testEnvironments } from "@/tests/lib/environments";
+import { alphaColorAccentBoxBackground } from "@/tests/lib/alphaColorAccentBoxBackground";
+import {
+  alphaColors,
+  isAlphaColor,
+} from "@mittwald/flow-react-components/internal";
 import { test } from "vitest";
 import { page } from "vitest/browser";
+
+const colors = ["default", ...alphaColors] as const;
 
 test.each(testEnvironments)(
   "Slider states (%s)",
@@ -53,5 +60,30 @@ test.each(testEnvironments)(
     await decrement.click();
 
     await testScreenshot("Slider interaction - decremented");
+  },
+);
+
+test.skipIf(crossVersion({ below: "1.9.0-next.15" })).each(testEnvironments)(
+  "Slider colors (%s)",
+  async ({
+    testScreenshot,
+    render,
+    components: { Flex, AccentBox, Wrap, Slider, Label },
+  }) => {
+    await render(
+      <Flex direction="column" gap="m">
+        {colors.map((color) => (
+          <Wrap if={isAlphaColor(color)} key={color}>
+            <AccentBox backgroundColor={alphaColorAccentBoxBackground(color)}>
+              <Slider color={color} defaultValue={20}>
+                <Label>Label</Label>
+              </Slider>
+            </AccentBox>
+          </Wrap>
+        ))}
+      </Flex>,
+    );
+
+    await testScreenshot("Slider colors");
   },
 );

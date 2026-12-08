@@ -30,6 +30,7 @@ export class RemoteMarkdownEditorElement extends FlowRemoteElement<RemoteMarkdow
       autoFocus: {},
       autoResizeMaxRows: {},
       className: {},
+      color: {},
       defaultValue: {},
       dir: {},
       disableImages: {},

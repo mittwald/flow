@@ -19,6 +19,7 @@ export class RemoteComboBoxElement extends FlowRemoteElement<RemoteComboBoxEleme
       "aria-labelledby": {},
       autoFocus: {},
       className: {},
+      color: {},
       defaultFilter: {},
       defaultInputValue: {},
       defaultItems: {},

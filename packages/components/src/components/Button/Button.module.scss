@@ -144,6 +144,14 @@
     }
   }
 
+  /* The state icons of an alpha color take its full color: a pending button
+     is muted, but its spinner is not. */
+  @each $color in dark, light, dark-static, light-static {
+    &.#{$color} .stateIcon {
+      color: var(--button--#{$color}-state-icon-color);
+    }
+  }
+
   /* Success/failure icon pops in when it replaces the label. The pending
      spinner is left alone — it has its own animation. */
   &.isSucceeded,

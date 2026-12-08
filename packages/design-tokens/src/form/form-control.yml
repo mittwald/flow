@@ -58,3 +58,62 @@ form-control:
     # A selected choice is the highlight (#3739)
     selected:
       value: "{neutral-outline-content-highlight-color}"
+
+  # On a colored surface (content color): a translucent fill in the
+  # opposite tone, so the surface shows through
+  dark:
+    background-color:
+      default:
+        value: "{light.color.quiet.200}"
+      hover:
+        value: "{light.color.quiet.300}"
+      selected:
+        value: "{light.color.quiet.300}"
+    border-color:
+      value: "{dark.color.strong.300}"
+    content-color:
+      value: "{dark.color.strong.100}"
+    placeholder-color:
+      value: "{dark.color.strong.300}"
+  light:
+    background-color:
+      default:
+        value: "{dark.color.quiet.200}"
+      hover:
+        value: "{dark.color.quiet.300}"
+      selected:
+        value: "{dark.color.quiet.300}"
+    border-color:
+      value: "{light.color.strong.300}"
+    content-color:
+      value: "{light.color.strong.100}"
+    placeholder-color:
+      value: "{light.color.strong.300}"
+  dark-static:
+    background-color:
+      default:
+        value: "{light-static.color.quiet.200}"
+      hover:
+        value: "{light-static.color.quiet.300}"
+      selected:
+        value: "{light-static.color.quiet.300}"
+    border-color:
+      value: "{dark-static.color.strong.300}"
+    content-color:
+      value: "{dark-static.color.strong.100}"
+    placeholder-color:
+      value: "{dark-static.color.strong.300}"
+  light-static:
+    background-color:
+      default:
+        value: "{dark-static.color.quiet.200}"
+      hover:
+        value: "{dark-static.color.quiet.300}"
+      selected:
+        value: "{dark-static.color.quiet.300}"
+    border-color:
+      value: "{light-static.color.strong.300}"
+    content-color:
+      value: "{light-static.color.strong.100}"
+    placeholder-color:
+      value: "{light-static.color.strong.300}"

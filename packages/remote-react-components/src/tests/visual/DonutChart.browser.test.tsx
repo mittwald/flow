@@ -1,8 +1,15 @@
-import { testEnvironments } from "@/tests/lib/environments";
+import { crossVersion, testEnvironments } from "@/tests/lib/environments";
 import { test } from "vitest";
+import { alphaColorAccentBoxBackground } from "@/tests/lib/alphaColorAccentBoxBackground";
+import {
+  alphaColors,
+  isAlphaColor,
+} from "@mittwald/flow-react-components/internal";
+import { firstLetterToUppercase } from "@/tests/lib/firstLetterToUppercase";
 
 const states = ["info", "success", "warning", "danger"] as const;
 const legendPositions = ["top", "right", "bottom", "left"] as const;
+const colors = ["default", ...alphaColors] as const;
 
 test.each(testEnvironments)(
   "DonutChart default (%s)",
@@ -93,5 +100,41 @@ test.each(testEnvironments)(
     );
 
     await testScreenshot("DonutChart edge cases");
+  },
+);
+
+test.skipIf(crossVersion({ below: "1.9.0-next.15" })).each(testEnvironments)(
+  "DonutChart colors (%s)",
+  async ({
+    testScreenshot,
+    render,
+    components: { ColumnLayout, DonutChart, Wrap, AccentBox },
+  }) => {
+    await render(
+      <ColumnLayout
+        l={[1, 1, 1, 1, 1]}
+        m={[1, 1, 1, 1, 1]}
+        s={[1, 1, 1, 1, 1]}
+        columnGap="xl"
+      >
+        {colors.map((color) => (
+          <Wrap if={isAlphaColor(color)} key={color}>
+            <AccentBox backgroundColor={alphaColorAccentBoxBackground(color)}>
+              <DonutChart
+                aria-label={firstLetterToUppercase(color)}
+                color={color}
+                legendPosition="bottom"
+                segments={[
+                  { title: firstLetterToUppercase(color), value: 30 },
+                  { title: "Segment 2", value: 15 },
+                ]}
+              />
+            </AccentBox>
+          </Wrap>
+        ))}
+      </ColumnLayout>,
+    );
+
+    await testScreenshot("DonutChart colors");
   },
 );

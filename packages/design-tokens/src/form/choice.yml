@@ -6,3 +6,33 @@ choice:
       value: "{primary.color.strong.200}"
     disabled:
       value: "{disabled-outline-content-color}"
+
+  # On a colored surface (content color)
+  label-color-dark:
+    value: "{dark.color.strong.300}"
+  icon-color-dark:
+    default:
+      value: "{dark.color.strong.300}"
+    selected:
+      value: "{dark-plain-content-color}"
+  label-color-light:
+    value: "{light.color.strong.300}"
+  icon-color-light:
+    default:
+      value: "{light.color.strong.300}"
+    selected:
+      value: "{light-plain-content-color}"
+  label-color-dark-static:
+    value: "{dark-static.color.strong.300}"
+  icon-color-dark-static:
+    default:
+      value: "{dark-static.color.strong.300}"
+    selected:
+      value: "{dark-static-plain-content-color}"
+  label-color-light-static:
+    value: "{light-static.color.strong.300}"
+  icon-color-light-static:
+    default:
+      value: "{light-static.color.strong.300}"
+    selected:
+      value: "{light-static-plain-content-color}"

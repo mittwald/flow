@@ -15,6 +15,7 @@ import { flowComponent } from "@/lib/componentFactory/flowComponent";
 import { UiComponentTunnelExit } from "@/components/UiComponentTunnel/UiComponentTunnelExit";
 import { SkeletonTextContent } from "@/components/SkeletonMode/components/SkeletonTextContent";
 import { useSkeletonMode } from "@/components/SkeletonMode/skeletonModeContext";
+import { type AlphaColor, isAlphaColor } from "@/lib/types/props";
 
 export interface LabelProps
   extends
@@ -24,6 +25,8 @@ export interface LabelProps
   optional?: boolean;
   /** Whether the label should be displayed as disabled. */
   isDisabled?: boolean;
+  /** The color of the label. @default "default" */
+  color?: "default" | AlphaColor;
   /** @internal */
   unstyled?: boolean;
 }
@@ -35,6 +38,7 @@ export const Label = flowComponent("Label", (props) => {
     className,
     optional,
     isDisabled,
+    color = "default",
     ref,
     unstyled = false,
     ...rest
@@ -52,7 +56,12 @@ export const Label = flowComponent("Label", (props) => {
 
   const rootClassName = unstyled
     ? className
-    : clsx(styles.label, isDisabled && styles.disabled, className);
+    : clsx(
+        styles.label,
+        isAlphaColor(color) && styles[color],
+        isDisabled && styles.disabled,
+        className,
+      );
 
   const optionalMarker = (
     <span className={styles.optional}>
@@ -77,6 +86,8 @@ export const Label = flowComponent("Label", (props) => {
     Button: {
       tunnel: rightTunnel,
       size: "s",
+      // The small buttons of a label, e.g. the contextual help, are `plain`
+      ...(isAlphaColor(color) && { color }),
     },
   };
 

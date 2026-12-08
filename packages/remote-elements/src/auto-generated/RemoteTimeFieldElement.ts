@@ -17,6 +17,7 @@ export class RemoteTimeFieldElement extends FlowRemoteElement<RemoteTimeFieldEle
       "aria-labelledby": {},
       autoFocus: {},
       className: {},
+      color: {},
       defaultValue: {},
       dir: {},
       form: {},

@@ -18,7 +18,11 @@ import {
   type PropsContext,
   PropsContextProvider,
 } from "@/lib/propsContext";
-import { contentColored } from "@/lib/propsContext/contentColor";
+import {
+  contentColored,
+  contentColorEntries,
+} from "@/lib/propsContext/contentColor";
+import mergePropsContext from "@/lib/propsContext/mergePropsContext";
 import { SectionHeadingReset } from "@/components/Section/context";
 import { useDeprecatedColor } from "@/lib/hooks/useDeprecatedColor";
 import { styleClassname } from "@/lib/scss/selectors";
@@ -178,34 +182,33 @@ export const AccentBox = flowComponent("AccentBox", (props) => {
   const actionClassName = (slot: string | undefined) =>
     slot === "action" ? styles.action : undefined;
 
-  const contentPropsContext: PropsContext = {
-    ...contentColorProps,
-    Link: {
-      ...linkProps,
-      className: dynamic((props) => actionClassName(props.slot)),
+  const contentPropsContext = mergePropsContext(
+    mergePropsContext(contentColorProps, contentColorEntries(contentColor)),
+    {
+      Link: {
+        ...linkProps,
+        className: dynamic((props) => actionClassName(props.slot)),
+      },
+      Button: {
+        className: dynamic((props) => actionClassName(props.slot)),
+      },
+      Text: {
+        Link: linkProps,
+        color: contentColor,
+      },
+      Heading: {
+        ...contentColorProps,
+        color: contentColor,
+      },
     },
-    Button: {
-      ...contentColorProps.Button,
-      className: dynamic((props) => actionClassName(props.slot)),
-    },
-    Text: {
-      ...contentColorProps.Text,
-      Link: linkProps,
-      color: contentColor,
-    },
-    Heading: {
-      ...contentColorProps,
-      color: contentColor,
-    },
-  };
+  );
 
-  const propsContext: PropsContext = {
-    ...contentPropsContext,
+  const propsContext = mergePropsContext(contentPropsContext, {
     Content: contentPropsContext,
     Icon: {
       className: styles.icon,
     },
-  };
+  });
 
   return (
     <Element ref={ref as never} className={rootClassName} style={style}>

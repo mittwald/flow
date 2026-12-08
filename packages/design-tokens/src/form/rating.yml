@@ -8,3 +8,21 @@ rating:
     value: "{content.color.100}"
   star-filled-color:
     value: "{primary.color.strong.100}"
+
+  # On a colored surface (content color)
+  color-dark:
+    value: "{dark.color.strong.300}"
+  star-color-dark:
+    value: "{text.highlight-color.dark}"
+  color-light:
+    value: "{light.color.strong.300}"
+  star-color-light:
+    value: "{text.highlight-color.light}"
+  color-dark-static:
+    value: "{dark-static.color.strong.300}"
+  star-color-dark-static:
+    value: "{text.highlight-color.dark-static}"
+  color-light-static:
+    value: "{light-static.color.strong.300}"
+  star-color-light-static:
+    value: "{text.highlight-color.light-static}"
