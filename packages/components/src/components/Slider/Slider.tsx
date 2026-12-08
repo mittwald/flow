@@ -14,6 +14,7 @@ import { useObjectRef } from "@react-aria/utils";
 import { useFieldComponent } from "@/lib/hooks/useFieldComponent";
 import { UiComponentTunnelExit } from "@/components/UiComponentTunnel/UiComponentTunnelExit";
 import { SkeletonTextContent } from "@/components/SkeletonMode/components/SkeletonTextContent";
+import { type AlphaColor, isAlphaColor } from "@/lib/types/props";
 
 export interface SliderProps
   extends
@@ -28,158 +29,166 @@ export interface SliderProps
   isInvalid?: boolean;
   /** Hide Buttons, Label and Value */
   sliderOnly?: boolean;
+  /** The color of the label, the value and the step buttons. @default "default" */
+  color?: "default" | AlphaColor;
 }
 
 /** @flr-generate all */
-export const Slider = flowComponent("Slider", (props) => {
-  const {
-    className,
-    children,
-    name,
-    isDisabled,
-    defaultValue,
-    showInitialMarker,
-    isReadOnly,
-    ref,
-    step,
-    sliderOnly,
-    // Reaches the thumb through `controlProps` – react-aria would add it a
-    // second time from the slider.
-    "aria-describedby": ignoredAriaDescribedBy,
-    ...rest
-  } = props;
-
-  const rootClassName = clsx(
-    styles.slider,
-    isDisabled && styles.disabled,
-    className,
-  );
-
-  const {
-    FieldErrorView,
-    FieldErrorCaptureContext,
-    fieldPropsContext,
-    wrapperProps,
-    controlProps,
-    skeletonProps,
-  } = useFieldComponent(props, "Slider");
-
-  const stringFormatter = useLocalizedStringFormatter(locales, "Slider");
-
-  const objectRef = useObjectRef(ref);
-
-  const propsContext: PropsContext = {
-    ...fieldPropsContext,
-    Label: {
-      tunnel: {
-        id: "label",
-        component: "Slider",
-      },
-      ...fieldPropsContext.Label,
-      className: styles.label,
-    },
-  };
-
-  const trackPropsContext: PropsContext = {
-    Button: {
-      isPending: false,
-      isFailed: false,
-      isSucceeded: false,
-      isReadOnly: isReadOnly,
-      excludeFromTabOrder: true,
+export const Slider = flowComponent(
+  "Slider",
+  (props) => {
+    const {
+      className,
+      children,
+      name,
       isDisabled,
-      variant: "plain",
-      color: "secondary",
-      size: "s",
-    },
-  };
+      defaultValue,
+      showInitialMarker,
+      isReadOnly,
+      ref,
+      step,
+      sliderOnly,
+      color = "default",
+      // Reaches the thumb through `controlProps` – react-aria would add it a
+      // second time from the slider.
+      "aria-describedby": ignoredAriaDescribedBy,
+      ...rest
+    } = props;
 
-  const renderTrack = ({ state }: Aria.SliderTrackRenderProps) => {
-    const stepButtons = (
-      <>
-        <Button
-          onPress={() => state.decrementThumb(0, step)}
-          aria-label={stringFormatter.format("decrement")}
-          className={styles.decrement}
-        >
-          <IconMinus />
-        </Button>
-        <Button
-          onPress={() => state.incrementThumb(0, step)}
-          aria-label={stringFormatter.format("increment")}
-          className={styles.increment}
-        >
-          <IconPlus />
-        </Button>
-      </>
+    const rootClassName = clsx(
+      styles.slider,
+      isDisabled && styles.disabled,
+      isAlphaColor(color) && styles[color],
+      className,
     );
 
-    const initialMarker = showInitialMarker &&
-      typeof defaultValue === "number" && (
-        <div
-          className={styles.initialMarker}
-          style={{
-            "--slider--initial-value": state.getValuePercent(defaultValue),
-          }}
-        />
+    const {
+      FieldErrorView,
+      FieldErrorCaptureContext,
+      fieldPropsContext,
+      wrapperProps,
+      controlProps,
+      skeletonProps,
+    } = useFieldComponent(props, "Slider");
+
+    const stringFormatter = useLocalizedStringFormatter(locales, "Slider");
+
+    const objectRef = useObjectRef(ref);
+
+    const propsContext: PropsContext = {
+      ...fieldPropsContext,
+      Label: {
+        tunnel: {
+          id: "label",
+          component: "Slider",
+        },
+        ...fieldPropsContext.Label,
+        className: styles.label,
+      },
+    };
+
+    const trackPropsContext: PropsContext = {
+      Button: {
+        isPending: false,
+        isFailed: false,
+        isSucceeded: false,
+        isReadOnly: isReadOnly,
+        excludeFromTabOrder: true,
+        isDisabled,
+        variant: "plain",
+        color: isAlphaColor(color) ? color : "secondary",
+        size: "s",
+      },
+    };
+
+    const renderTrack = ({ state }: Aria.SliderTrackRenderProps) => {
+      const stepButtons = (
+        <>
+          <Button
+            onPress={() => state.decrementThumb(0, step)}
+            aria-label={stringFormatter.format("decrement")}
+            className={styles.decrement}
+          >
+            <IconMinus />
+          </Button>
+          <Button
+            onPress={() => state.incrementThumb(0, step)}
+            aria-label={stringFormatter.format("increment")}
+            className={styles.increment}
+          >
+            <IconPlus />
+          </Button>
+        </>
       );
 
-    return (
-      <PropsContextProvider props={trackPropsContext}>
-        {!sliderOnly && stepButtons}
+      const initialMarker = showInitialMarker &&
+        typeof defaultValue === "number" && (
+          <div
+            className={styles.initialMarker}
+            style={{
+              "--slider--initial-value": state.getValuePercent(defaultValue),
+            }}
+          />
+        );
 
-        <div
-          className={styles.fill}
-          style={{
-            "--slider--value": state.getThumbPercent(0),
-          }}
-        />
+      return (
+        <PropsContextProvider props={trackPropsContext}>
+          {!sliderOnly && stepButtons}
 
-        {initialMarker}
-        <Aria.SliderThumb
-          inputRef={objectRef}
-          aria-describedby={controlProps["aria-describedby"]}
-          name={name}
-          className={styles.handle}
-          isDisabled={isReadOnly}
-        />
-      </PropsContextProvider>
-    );
-  };
+          <div
+            className={styles.fill}
+            style={{
+              "--slider--value": state.getThumbPercent(0),
+            }}
+          />
 
-  return (
-    <div {...skeletonProps} className={wrapperProps.className}>
-      <Aria.Slider
-        {...rest}
-        className={rootClassName}
-        isDisabled={isDisabled}
-        defaultValue={defaultValue}
-        step={step}
-      >
-        <PropsContextProvider props={propsContext}>
-          <FieldErrorCaptureContext>{children}</FieldErrorCaptureContext>
-
-          {!sliderOnly && (
-            <div className={styles.text}>
-              <Aria.SliderOutput className={styles.value}>
-                {({ defaultChildren }) => (
-                  <SkeletonTextContent defaultWidth="2em">
-                    {defaultChildren}
-                  </SkeletonTextContent>
-                )}
-              </Aria.SliderOutput>{" "}
-              <UiComponentTunnelExit id="label" component="Slider" />
-            </div>
-          )}
-
-          <Aria.SliderTrack className={styles.track}>
-            {renderTrack}
-          </Aria.SliderTrack>
-          <FieldErrorView />
+          {initialMarker}
+          <Aria.SliderThumb
+            inputRef={objectRef}
+            aria-describedby={controlProps["aria-describedby"]}
+            name={name}
+            className={styles.handle}
+            isDisabled={isReadOnly}
+          />
         </PropsContextProvider>
-      </Aria.Slider>
-    </div>
-  );
-});
+      );
+    };
+
+    return (
+      <div {...skeletonProps} className={wrapperProps.className}>
+        <Aria.Slider
+          {...rest}
+          className={rootClassName}
+          isDisabled={isDisabled}
+          defaultValue={defaultValue}
+          step={step}
+        >
+          <PropsContextProvider props={propsContext}>
+            <FieldErrorCaptureContext>{children}</FieldErrorCaptureContext>
+
+            {!sliderOnly && (
+              <div className={styles.text}>
+                <Aria.SliderOutput className={styles.value}>
+                  {({ defaultChildren }) => (
+                    <SkeletonTextContent defaultWidth="2em">
+                      {defaultChildren}
+                    </SkeletonTextContent>
+                  )}
+                </Aria.SliderOutput>{" "}
+                <UiComponentTunnelExit id="label" component="Slider" />
+              </div>
+            )}
+
+            <Aria.SliderTrack className={styles.track}>
+              {renderTrack}
+            </Aria.SliderTrack>
+            <FieldErrorView />
+          </PropsContextProvider>
+        </Aria.Slider>
+      </div>
+    );
+  },
+  { inheritContentColor: true },
+);
 
 export default Slider;

@@ -1,5 +1,11 @@
 import { crossVersion, testEnvironments } from "@/tests/lib/environments";
 import { test } from "vitest";
+import { alphaColorAccentBoxBackground } from "@/tests/lib/alphaColorAccentBoxBackground";
+import {
+  alphaColors,
+  isAlphaColor,
+} from "@mittwald/flow-react-components/internal";
+import { firstLetterToUppercase } from "@/tests/lib/firstLetterToUppercase";
 import { page } from "vitest/browser";
 import {
   IconMoodEmpty,
@@ -135,5 +141,32 @@ test.skipIf(crossVersion({ below: ratingSegmentSince })).each(testEnvironments)(
     );
 
     await testScreenshot("Rating segments");
+  },
+);
+
+const colors = ["default", ...alphaColors] as const;
+
+test.skipIf(crossVersion({ below: "1.9.0-next.15" })).each(testEnvironments)(
+  "Rating colors (%s)",
+  async ({
+    testScreenshot,
+    render,
+    components: { Flex, Wrap, AccentBox, Rating, Label },
+  }) => {
+    await render(
+      <Flex gap="m">
+        {colors.map((color) => (
+          <Wrap if={isAlphaColor(color)} key={color}>
+            <AccentBox backgroundColor={alphaColorAccentBoxBackground(color)}>
+              <Rating value={3} color={color}>
+                <Label>{firstLetterToUppercase(color)}</Label>
+              </Rating>
+            </AccentBox>
+          </Wrap>
+        ))}
+      </Flex>,
+    );
+
+    await testScreenshot("Rating colors");
   },
 );

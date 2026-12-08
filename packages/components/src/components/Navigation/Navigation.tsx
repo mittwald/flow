@@ -3,7 +3,11 @@ import { Children } from "react";
 import styles from "./Navigation.module.scss";
 import clsx from "clsx";
 import { dynamic, PropsContextProvider } from "@/lib/propsContext";
-import type { PropsWithClassName } from "@/lib/types/props";
+import {
+  type AlphaColor,
+  isAlphaColor,
+  type PropsWithClassName,
+} from "@/lib/types/props";
 import {
   flowComponent,
   type FlowComponentProps,
@@ -17,7 +21,10 @@ export interface NavigationProps
   extends
     PropsWithChildren<ComponentProps<"nav">>,
     PropsWithClassName,
-    FlowComponentProps<HTMLElement> {}
+    FlowComponentProps<HTMLElement> {
+  /** The color of the links, e.g. on a colored surface. @default "default" */
+  color?: "default" | AlphaColor;
+}
 
 /**
  * A bare text node is an anonymous flex item that no rule can reach, so give
@@ -35,46 +42,54 @@ const wrapTextInLabel = (children: ReactNode): ReactNode =>
   });
 
 /** @flr-generate all */
-export const Navigation = flowComponent("Navigation", (props) => {
-  const { className, children, ref, ...rest } = props;
+export const Navigation = flowComponent(
+  "Navigation",
+  (props) => {
+    const { className, children, ref, color = "default", ...rest } = props;
 
-  const rootClassName = clsx(styles.navigation, className);
+    const rootClassName = clsx(
+      styles.navigation,
+      isAlphaColor(color) && styles[color],
+      className,
+    );
 
-  const linkPropsContext: ComponentPropsContext<"Link"> = {
-    wrapWith: <li />,
-    className: styles.item,
-    unstyled: true,
-    children: dynamic((linkProps) => wrapTextInLabel(linkProps.children)),
-    Icon: {
-      className: styles.icon,
-      size: "m",
-    },
-    Badge: { className: styles.badge },
-    AlertBadge: { className: styles.badge },
-    CounterBadge: { className: clsx(styles.badge, styles.counterBadge) },
-  };
+    const linkPropsContext: ComponentPropsContext<"Link"> = {
+      wrapWith: <li />,
+      className: styles.item,
+      unstyled: true,
+      children: dynamic((linkProps) => wrapTextInLabel(linkProps.children)),
+      Icon: {
+        className: styles.icon,
+        size: "m",
+      },
+      Badge: { className: styles.badge },
+      AlertBadge: { className: styles.badge },
+      CounterBadge: { className: clsx(styles.badge, styles.counterBadge) },
+    };
 
-  return (
-    <PropsContextProvider
-      props={{
-        Link: {
-          ...linkPropsContext,
-          tunnel: {
-            id: "links",
-            component: "Navigation",
+    return (
+      <PropsContextProvider
+        props={{
+          Link: {
+            ...linkPropsContext,
+            tunnel: {
+              id: "links",
+              component: "Navigation",
+            },
           },
-        },
-        NavigationGroup: {
-          Link: linkPropsContext,
-        },
-      }}
-    >
-      <nav className={rootClassName} role="navigation" {...rest} ref={ref}>
-        <LinkListTunnelExit id="links" component="Navigation" />
-        {children}
-      </nav>
-    </PropsContextProvider>
-  );
-});
+          NavigationGroup: {
+            Link: linkPropsContext,
+          },
+        }}
+      >
+        <nav className={rootClassName} role="navigation" {...rest} ref={ref}>
+          <LinkListTunnelExit id="links" component="Navigation" />
+          {children}
+        </nav>
+      </PropsContextProvider>
+    );
+  },
+  { inheritContentColor: true },
+);
 
 export default Navigation;

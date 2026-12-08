@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import contentColored from "./contentColor";
+import contentColored, { contentColorEntries } from "./contentColor";
 import resolveDynamicProps from "./dynamicProps/resolveDynamicProps";
 
 const colored = contentColored("dark");
@@ -54,5 +54,32 @@ describe("contentColored", () => {
   test("returns the same context for the same color", () => {
     expect(contentColored("dark")).toBe(colored);
     expect(contentColored("light")).not.toBe(colored);
+  });
+});
+
+describe("contentColorEntries", () => {
+  const entries = contentColorEntries("dark");
+
+  test.each([
+    [undefined, "solid", "dark"],
+    [undefined, "plain", "dark"],
+    ["secondary", "soft", "dark"],
+    ["primary", "solid", "primary"],
+    ["danger", "outline", "danger"],
+  ] as const)("maps Button color %s (%s) to %s", (color, variant, expected) => {
+    expect(
+      resolveDynamicProps<"Button">(entries.Button ?? {}, {
+        color,
+        variant,
+      }).color,
+    ).toBe(expected);
+  });
+
+  test("returns no entries without a color", () => {
+    expect(contentColorEntries(undefined)).toEqual({});
+  });
+
+  test("returns the same entries for the same color", () => {
+    expect(contentColorEntries("dark")).toBe(entries);
   });
 });

@@ -1,7 +1,12 @@
-import { testEnvironments } from "@/tests/lib/environments";
+import { crossVersion, testEnvironments } from "@/tests/lib/environments";
 import { test } from "vitest";
+import { alphaColorAccentBoxBackground } from "@/tests/lib/alphaColorAccentBoxBackground";
 import { firstLetterToUppercase } from "@/tests/lib/firstLetterToUppercase";
-import { statusTypes } from "@mittwald/flow-react-components/internal";
+import {
+  alphaColors,
+  isAlphaColor,
+  statusTypes,
+} from "@mittwald/flow-react-components/internal";
 
 test.each(testEnvironments)(
   "AlertText (%s)",
@@ -44,5 +49,32 @@ test.each(testEnvironments)(
     );
 
     await testScreenshot("AlertText");
+  },
+);
+
+const colors = ["default", ...alphaColors] as const;
+
+test.skipIf(crossVersion({ below: "1.9.0-next.15" })).each(testEnvironments)(
+  "AlertText colors (%s)",
+  async ({
+    testScreenshot,
+    render,
+    components: { Flex, Wrap, AccentBox, AlertText },
+  }) => {
+    await render(
+      <Flex gap="m">
+        {colors.map((color) => (
+          <Wrap if={isAlphaColor(color)} key={color}>
+            <AccentBox backgroundColor={alphaColorAccentBoxBackground(color)}>
+              <AlertText status="danger" color={color}>
+                {firstLetterToUppercase(color)}
+              </AlertText>
+            </AccentBox>
+          </Wrap>
+        ))}
+      </Flex>,
+    );
+
+    await testScreenshot("AlertText colors");
   },
 );

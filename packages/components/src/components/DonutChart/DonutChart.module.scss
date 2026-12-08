@@ -2,6 +2,16 @@
 @use "@/styles/mixins/skeleton";
 
 .donutChart {
+  @each $color in dark, light, dark-static, light-static {
+    &.#{$color} {
+      color: var(--donut-chart--color-#{$color});
+
+      .value {
+        color: var(--donut-chart--value-color-#{$color});
+      }
+    }
+  }
+
   position: relative;
   width: fit-content;
   height: fit-content;
@@ -13,6 +23,20 @@
 
   .background {
     stroke: var(--donut-chart--background-color);
+  }
+
+  /* On a colored surface the empty ring is the translucent soft background of
+     the content color, like the track of Slider and Switch. */
+  @each $color in dark, light, dark-static, light-static {
+    &.#{$color} {
+      .border {
+        stroke: var(--donut-chart--border-color-#{$color});
+      }
+
+      .background {
+        stroke: var(--donut-chart--background-color-#{$color});
+      }
+    }
   }
 
   .fill,
@@ -80,6 +104,13 @@
 @include skeleton.keyframes;
 
 .donutChartContainer {
+  /* The legend next to the donut takes its color too */
+  @each $color in dark, light, dark-static, light-static {
+    &.#{$color} {
+      color: var(--donut-chart--color-#{$color});
+    }
+  }
+
   display: flex;
   gap: var(--donut-chart--spacing-y) var(--donut-chart--spacing-x);
   align-items: center;

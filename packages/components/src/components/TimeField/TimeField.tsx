@@ -17,41 +17,45 @@ export interface TimeFieldProps<T extends Aria.TimeValue = Aria.TimeValue>
     FlowComponentProps<HTMLSpanElement> {}
 
 /** @flr-generate all */
-export const TimeField = flowComponent("TimeField", (props) => {
-  // `null` is what react-aria's time field state uses for "no time"
-  const { children, className, ref, ...rest } = useControlledHostValueProps(
-    props,
-    null,
-  );
+export const TimeField = flowComponent(
+  "TimeField",
+  (props) => {
+    // `null` is what react-aria's time field state uses for "no time"
+    const { children, className, ref, ...rest } = useControlledHostValueProps(
+      props,
+      null,
+    );
 
-  const {
-    FieldErrorView,
-    FieldErrorCaptureContext,
-    fieldPropsContext,
-    wrapperProps,
-    controlProps,
-    skeletonProps,
-  } = useFieldComponent(props, "TimeField");
+    const {
+      FieldErrorView,
+      FieldErrorCaptureContext,
+      fieldPropsContext,
+      wrapperProps,
+      controlProps,
+      skeletonProps,
+    } = useFieldComponent(props, "TimeField");
 
-  const rootClassName = clsx(wrapperProps.className, className);
+    const rootClassName = clsx(wrapperProps.className, className);
 
-  return (
-    <Aria.TimeField
-      hourCycle={24}
-      {...rest}
-      {...controlProps}
-      {...skeletonProps}
-      className={rootClassName}
-    >
-      <FieldErrorCaptureContext>
-        <DateInput className={styles.dateInput} ref={ref} />
-        <PropsContextProvider props={fieldPropsContext}>
-          {children}
-        </PropsContextProvider>
-      </FieldErrorCaptureContext>
-      <FieldErrorView />
-    </Aria.TimeField>
-  );
-});
+    return (
+      <Aria.TimeField
+        hourCycle={24}
+        {...rest}
+        {...controlProps}
+        {...skeletonProps}
+        className={rootClassName}
+      >
+        <FieldErrorCaptureContext>
+          <DateInput className={styles.dateInput} ref={ref} />
+          <PropsContextProvider props={fieldPropsContext}>
+            {children}
+          </PropsContextProvider>
+        </FieldErrorCaptureContext>
+        <FieldErrorView />
+      </Aria.TimeField>
+    );
+  },
+  { inheritContentColor: true },
+);
 
 export default TimeField;

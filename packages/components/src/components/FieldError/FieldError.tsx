@@ -27,86 +27,90 @@ export interface FieldErrorProps
 }
 
 /** @flr-generate all */
-export const FieldError = flowComponent("FieldError", (props) => {
-  const {
-    children,
-    className,
-    ref,
-    isFallback: ignoredIsFallback,
-    renderAlert,
-    ...rest
-  } = props;
+export const FieldError = flowComponent(
+  "FieldError",
+  (props) => {
+    const {
+      children,
+      className,
+      ref,
+      isFallback: ignoredIsFallback,
+      renderAlert,
+      ...rest
+    } = props;
 
-  const rootClassName = clsx(styles.fieldError, className);
-  const isSkeleton = useSkeletonMode();
-  const fieldValidation = useContext(FieldErrorContext);
-  const reportRendered = useContext(FieldErrorRenderedContext);
-  const hasChildren = React.Children.count(children) >= 1;
+    const rootClassName = clsx(styles.fieldError, className);
+    const isSkeleton = useSkeletonMode();
+    const fieldValidation = useContext(FieldErrorContext);
+    const reportRendered = useContext(FieldErrorRenderedContext);
+    const hasChildren = React.Children.count(children) >= 1;
 
-  // Inside a field the field decides whether there is an error – children only
-  // provide its message. Without a field, children are the error.
-  const isInvalid = fieldValidation ? fieldValidation.isInvalid : hasChildren;
-  // A skeleton claims no state, and an error is one.
-  const isShown = isInvalid && !isSkeleton;
+    // Inside a field the field decides whether there is an error – children only
+    // provide its message. Without a field, children are the error.
+    const isInvalid = fieldValidation ? fieldValidation.isInvalid : hasChildren;
+    // A skeleton claims no state, and an error is one.
+    const isShown = isInvalid && !isSkeleton;
 
-  // Never mutate the context's errors: for a valid field react-aria hands out
-  // one module-level array shared by every field of the page.
-  const message = hasChildren
-    ? children
-    : fieldValidation?.validationErrors.at(-1);
+    // Never mutate the context's errors: for a valid field react-aria hands out
+    // one module-level array shared by every field of the page.
+    const message = hasChildren
+      ? children
+      : fieldValidation?.validationErrors.at(-1);
 
-  const errorState = {
-    isInvalid,
-    validationDetails: fieldValidation?.validationDetails ?? {
-      badInput: false,
-      customError: isInvalid,
-      patternMismatch: false,
-      rangeOverflow: false,
-      rangeUnderflow: false,
-      stepMismatch: false,
-      tooLong: false,
-      tooShort: false,
-      typeMismatch: false,
-      valid: !isInvalid,
-      valueMissing: false,
-    },
-    validationErrors: message ? [message] : [],
-  };
+    const errorState = {
+      isInvalid,
+      validationDetails: fieldValidation?.validationDetails ?? {
+        badInput: false,
+        customError: isInvalid,
+        patternMismatch: false,
+        rangeOverflow: false,
+        rangeUnderflow: false,
+        stepMismatch: false,
+        tooLong: false,
+        tooShort: false,
+        typeMismatch: false,
+        valid: !isInvalid,
+        valueMissing: false,
+      },
+      validationErrors: message ? [message] : [],
+    };
 
-  // Report what is actually in the document: inside a collection (`Select`,
-  // `ComboBox`) react-aria renders the children a second time into a hidden
-  // collection document, where no field context exists and no id resolves.
-  const localRef = useObjectRef(ref);
-  useLayoutEffect(() => {
-    const element = localRef.current;
-    if (!reportRendered || !isShown || !element?.isConnected || !element.id) {
-      return;
+    // Report what is actually in the document: inside a collection (`Select`,
+    // `ComboBox`) react-aria renders the children a second time into a hidden
+    // collection document, where no field context exists and no id resolves.
+    const localRef = useObjectRef(ref);
+    useLayoutEffect(() => {
+      const element = localRef.current;
+      if (!reportRendered || !isShown || !element?.isConnected || !element.id) {
+        return;
+      }
+      reportRendered(element.id);
+      return () => reportRendered(undefined);
+    }, [reportRendered, isShown, rest.id, localRef]);
+
+    if (!isShown) {
+      return undefined;
     }
-    reportRendered(element.id);
-    return () => reportRendered(undefined);
-  }, [reportRendered, isShown, rest.id, localRef]);
 
-  if (!isShown) {
-    return undefined;
-  }
-
-  return (
-    <Aria.Provider values={[[TextContext, { slot: undefined }]]}>
-      <FieldErrorContext value={errorState as never}>
-        <Aria.FieldError ref={localRef} {...rest} className={rootClassName}>
-          {({ validationErrors }) => {
-            return renderAlert ? (
-              <Alert status="danger">
-                <Heading>{validationErrors}</Heading>
-              </Alert>
-            ) : (
-              <AlertText status="danger">{validationErrors}</AlertText>
-            );
-          }}
-        </Aria.FieldError>
-      </FieldErrorContext>
-    </Aria.Provider>
-  );
-});
+    return (
+      <Aria.Provider values={[[TextContext, { slot: undefined }]]}>
+        <FieldErrorContext value={errorState as never}>
+          <Aria.FieldError ref={localRef} {...rest} className={rootClassName}>
+            {({ validationErrors }) => {
+              return renderAlert ? (
+                <Alert status="danger">
+                  <Heading>{validationErrors}</Heading>
+                </Alert>
+              ) : (
+                <AlertText status="danger">{validationErrors}</AlertText>
+              );
+            }}
+          </Aria.FieldError>
+        </FieldErrorContext>
+      </Aria.Provider>
+    );
+  },
+  { inheritContentColor: true },
+);
 
 export default FieldError;

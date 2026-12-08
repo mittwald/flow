@@ -1,0 +1,42 @@
+navigation:
+  # On a colored surface (content color)
+  item-color-dark:
+    default:
+      value: "{dark.color.strong.300}"
+    current:
+      value: "{dark-plain-content-color}"
+  item-background-color-dark:
+    hover:
+      value: "{dark-plain-background-color.hover}"
+    current:
+      value: "{dark-plain-background-color.selected}"
+  item-color-light:
+    default:
+      value: "{light.color.strong.300}"
+    current:
+      value: "{light-plain-content-color}"
+  item-background-color-light:
+    hover:
+      value: "{light-plain-background-color.hover}"
+    current:
+      value: "{light-plain-background-color.selected}"
+  item-color-dark-static:
+    default:
+      value: "{dark-static.color.strong.300}"
+    current:
+      value: "{dark-static-plain-content-color}"
+  item-background-color-dark-static:
+    hover:
+      value: "{dark-static-plain-background-color.hover}"
+    current:
+      value: "{dark-static-plain-background-color.selected}"
+  item-color-light-static:
+    default:
+      value: "{light-static.color.strong.300}"
+    current:
+      value: "{light-static-plain-content-color}"
+  item-background-color-light-static:
+    hover:
+      value: "{light-static-plain-background-color.hover}"
+    current:
+      value: "{light-static-plain-background-color.selected}"

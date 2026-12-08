@@ -34,3 +34,37 @@ donut-chart:
   # Danger
   danger-fill-background-color:
     value: "{danger-solid-background-color.default}"
+
+  # On a colored surface (content color)
+  color-dark:
+    value: "{dark.color.strong.300}"
+  value-color-dark:
+    value: "{text.highlight-color.dark}"
+  border-color-dark:
+    value: "{dark.color.strong.300}"
+  background-color-dark:
+    value: "{dark-soft-background-color.default}"
+  color-light:
+    value: "{light.color.strong.300}"
+  value-color-light:
+    value: "{text.highlight-color.light}"
+  border-color-light:
+    value: "{light.color.strong.300}"
+  background-color-light:
+    value: "{light-soft-background-color.default}"
+  color-dark-static:
+    value: "{dark-static.color.strong.300}"
+  value-color-dark-static:
+    value: "{text.highlight-color.dark-static}"
+  border-color-dark-static:
+    value: "{dark-static.color.strong.300}"
+  background-color-dark-static:
+    value: "{dark-static-soft-background-color.default}"
+  color-light-static:
+    value: "{light-static.color.strong.300}"
+  value-color-light-static:
+    value: "{text.highlight-color.light-static}"
+  border-color-light-static:
+    value: "{light-static.color.strong.300}"
+  background-color-light-static:
+    value: "{light-static-soft-background-color.default}"

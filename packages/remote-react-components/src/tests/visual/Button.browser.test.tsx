@@ -1,4 +1,4 @@
-import { testEnvironments } from "@/tests/lib/environments";
+import { crossVersion, testEnvironments } from "@/tests/lib/environments";
 import { alphaColorAccentBoxBackground } from "@/tests/lib/alphaColorAccentBoxBackground";
 import { firstLetterToUppercase } from "@/tests/lib/firstLetterToUppercase";
 import { test } from "vitest";
@@ -122,6 +122,44 @@ test.each(testEnvironments)(
     );
 
     await testScreenshot("Button colors");
+  },
+);
+
+test.skipIf(crossVersion({ below: "1.9.0-next.15" })).each(testEnvironments)(
+  "Button state colors (%s)",
+  async ({
+    testScreenshot,
+    render,
+    components: { Flex, Button, AccentBox },
+  }) => {
+    await render(
+      <Flex direction="column" gap="m">
+        {alphaColors.map((color) => (
+          <AccentBox
+            backgroundColor={alphaColorAccentBoxBackground(color)}
+            key={color}
+          >
+            <Flex gap="s">
+              {(["solid", "plain"] as const).map((variant) => (
+                <Flex gap="s" key={variant}>
+                  <Button variant={variant} color={color} isPending>
+                    Pending
+                  </Button>
+                  <Button variant={variant} color={color} isSucceeded>
+                    Succeeded
+                  </Button>
+                  <Button variant={variant} color={color} isFailed>
+                    Failed
+                  </Button>
+                </Flex>
+              ))}
+            </Flex>
+          </AccentBox>
+        ))}
+      </Flex>,
+    );
+
+    await testScreenshot("Button state colors");
   },
 );
 

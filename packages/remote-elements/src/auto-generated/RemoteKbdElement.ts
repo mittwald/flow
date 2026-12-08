@@ -12,6 +12,7 @@ export class RemoteKbdElement extends FlowRemoteElement<RemoteKbdElementProps> {
   static override get remoteProperties() {
     return {
       className: {},
+      color: {},
       isDisabled: {},
       keys: {},
       variant: {},

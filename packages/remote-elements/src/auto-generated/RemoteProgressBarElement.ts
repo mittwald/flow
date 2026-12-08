@@ -16,6 +16,7 @@ export class RemoteProgressBarElement extends FlowRemoteElement<RemoteProgressBa
       "aria-label": {},
       "aria-labelledby": {},
       className: {},
+      color: {},
       dir: {},
       formatOptions: {},
       hidden: {},
