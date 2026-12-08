@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.19](https://github.com/mittwald/flow/compare/1.8.18...1.8.19) (2026-12-08)
+
+**Note:** Version bump only for package @mittwald/flow-components-base
+
 ## [1.8.18](https://github.com/mittwald/flow/compare/1.8.17...1.8.18) (2026-12-08)
 
 **Note:** Version bump only for package @mittwald/flow-components-base
