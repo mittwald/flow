@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.9.0-next.10](https://github.com/mittwald/flow/compare/1.9.0-next.9...1.9.0-next.10) (2026-12-08)
+
+### Features
+
+* **AlertBadge:** support onPress like Badge ([f613aaa](https://github.com/mittwald/flow/commit/f613aaa28950dddc70988def7a0789f911cd94e9)), closes [#3744](https://github.com/mittwald/flow/issues/3744)
+
+### Tests
+
+* update visual regression screenshots ([85146c3](https://github.com/mittwald/flow/commit/85146c3f51a65923451123d4a2ac3a8c6c481a99))
+
 ## [1.9.0-next.9](https://github.com/mittwald/flow/compare/1.9.0-next.8...1.9.0-next.9) (2026-12-08)
 
 ### Features
