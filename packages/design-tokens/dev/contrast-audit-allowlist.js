@@ -218,14 +218,6 @@ export const ALLOWLIST = [
   },
   {
     reason:
-      "Dark: clickable navy and salmon Badge on pressed. Navy and salmon keep Brand 1700 as soft surface; on pressed (1500) badge text `decorative-*.color.strong.200` (Brand 500) reaches 4.29 (navy) and 3.85 (salmon). UX accepts pressed below AA; 1600 as surface would cost the AccentBox link (4.11).",
-    pairs: {
-      "dark badge.navy-content-color on badge.navy-background-color.pressed": 4.29,
-      "dark badge.salmon-content-color on badge.salmon-background-color.pressed": 3.85,
-    },
-  },
-  {
-    reason:
       "Decorative content tone on tints and pressed surfaces. Icon and Color take `decorative-*.color.content`, the Brand step closest to the base that still reads as the hue: light blue 1000, navy/lilac/sage 1300, salmon 1000 (the base); dark blue 400, navy 1100, lilac/sage/salmon 1000. UX chose the hue over contrast and does not require AA for these colors: they decorate, and on colored surfaces Flow recommends the light/dark color variants for content. Light navy, lilac and sage, and dark navy, miss 3:1 on the AccentBox tints, the sender Message, Notification, Alert and pressed rows (2.05–2.99); on the elevation surfaces they keep 3:1. Light salmon takes the brand base, because darker steps read as brown (UX): it misses 3:1 on every light surface (1.06–2.13).",
     pairs: {
       "light icon.salmon-color on message.background-color-responder": 2,

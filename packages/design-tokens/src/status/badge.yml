@@ -39,7 +39,7 @@ badge:
     pressed:
       value: "{decorative-blue.color.quiet.300}"
   blue-content-color:
-    value: "{decorative-blue.color.strong.200}"
+    value: "{content.color.300}"
   blue-scope-background-color:
     value: "{decorative-blue.color.strong.100}"
   blue-scope-content-color:
@@ -54,7 +54,7 @@ badge:
     pressed:
       value: "{decorative-navy.color.quiet.300}"
   navy-content-color:
-    value: "{decorative-navy.color.strong.200}"
+    value: "{content.color.300}"
   navy-scope-background-color:
     value: "{decorative-navy.color.strong.100}"
   navy-scope-content-color:
@@ -69,7 +69,7 @@ badge:
     pressed:
       value: "{decorative-lilac.color.quiet.300}"
   lilac-content-color:
-    value: "{decorative-lilac.color.strong.200}"
+    value: "{content.color.300}"
   lilac-scope-background-color:
     value: "{decorative-lilac.color.strong.100}"
   lilac-scope-content-color:
@@ -84,7 +84,7 @@ badge:
     pressed:
       value: "{decorative-sage.color.quiet.300}"
   sage-content-color:
-    value: "{decorative-sage.color.strong.200}"
+    value: "{content.color.300}"
   sage-scope-background-color:
     value: "{decorative-sage.color.strong.100}"
   sage-scope-content-color:
@@ -99,7 +99,7 @@ badge:
     pressed:
       value: "{decorative-salmon.color.quiet.300}"
   salmon-content-color:
-    value: "{decorative-salmon.color.strong.200}"
+    value: "{content.color.300}"
   salmon-scope-background-color:
     value: "{decorative-salmon.color.strong.100}"
   salmon-scope-content-color:
