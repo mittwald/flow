@@ -1,18 +1,33 @@
 @use "@/styles/mixins/ellipsis";
+@use "@/styles/mixins/focus";
 @use "@/styles/mixins/skeleton";
 
 .alertBadge {
-  font-size: var(--badge--font-size);
-  font-weight: var(--badge--font-weight);
-  line-height: var(--badge--line-height);
-  border-radius: var(--badge--corner-radius);
-  padding-inline: var(--badge--padding-x);
-  padding-block: var(--badge--padding-y);
   display: inline-flex;
-  align-items: center;
-  column-gap: var(--badge--spacing);
   width: fit-content;
   max-width: 100%;
+  border-radius: var(--badge--corner-radius);
+
+  .content,
+  .button {
+    font-size: var(--badge--font-size);
+    font-weight: var(--badge--font-weight);
+    line-height: var(--badge--line-height);
+    border: none;
+    border-radius: var(--badge--corner-radius);
+    padding-inline: var(--badge--padding-x);
+    padding-block: var(--badge--padding-y);
+    display: inline-flex;
+    align-items: center;
+    column-gap: var(--badge--spacing);
+    max-width: 100%;
+    transition-property: background-color;
+    transition-duration: var(--transition--duration--default);
+  }
+
+  .button {
+    @include focus.focus;
+  }
 
   .text {
     @include ellipsis.ellipsis();
@@ -27,9 +42,28 @@
   /* Status */
   @mixin status($status) {
     &.#{$status} {
-      color: var(--alert-badge--#{$status}-content-color);
-      background-color: var(--alert-badge--#{$status}-background-color);
-      border-color: var(--alert-badge--#{$status}-border-color);
+      .content,
+      .button {
+        color: var(--alert-badge--#{$status}-content-color);
+        background-color: var(
+          --alert-badge--#{$status}-background-color--default
+        );
+        border-color: var(--alert-badge--#{$status}-border-color);
+      }
+
+      .button {
+        &:hover {
+          background-color: var(
+            --alert-badge--#{$status}-background-color--hover
+          );
+        }
+
+        &[data-pressed] {
+          background-color: var(
+            --alert-badge--#{$status}-background-color--pressed
+          );
+        }
+      }
     }
   }
 

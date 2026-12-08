@@ -1,5 +1,7 @@
 declare const classNames: {
   readonly alertBadge: "alertBadge";
+  readonly content: "content";
+  readonly button: "button";
   readonly text: "text";
   readonly info: "info";
   readonly success: "success";

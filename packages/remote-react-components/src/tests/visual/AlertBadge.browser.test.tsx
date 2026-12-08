@@ -1,4 +1,4 @@
-import { testEnvironments } from "@/tests/lib/environments";
+import { crossVersion, testEnvironments } from "@/tests/lib/environments";
 import { firstLetterToUppercase } from "@/tests/lib/firstLetterToUppercase";
 import { statusTypes } from "@mittwald/flow-react-components/internal";
 import { test } from "vitest";
@@ -25,5 +25,26 @@ test.each(testEnvironments)(
     );
 
     await testScreenshot("AlertBadge");
+  },
+);
+
+test.skipIf(crossVersion({ below: "1.9.0-next.6" })).each(testEnvironments)(
+  "AlertBadge onPress (%s)",
+  async ({ testScreenshot, render, components: { Flex, AlertBadge } }) => {
+    await render(
+      <Flex gap="s">
+        {statusTypes.map((status) => (
+          <AlertBadge
+            key={status}
+            status={status}
+            onPress={() => console.log("onPress")}
+          >
+            {firstLetterToUppercase(status)}
+          </AlertBadge>
+        ))}
+      </Flex>,
+    );
+
+    await testScreenshot("AlertBadge onPress");
   },
 );
