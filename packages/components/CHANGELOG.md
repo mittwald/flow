@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.9.0-next.13](https://github.com/mittwald/flow/compare/1.9.0-next.12...1.9.0-next.13) (2026-12-08)
+
+**Note:** Version bump only for package @mittwald/flow-react-components
+
 ## [1.9.0-next.12](https://github.com/mittwald/flow/compare/1.9.0-next.11...1.9.0-next.12) (2026-12-08)
 
 ### Features

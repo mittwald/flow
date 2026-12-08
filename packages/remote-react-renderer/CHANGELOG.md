@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.9.0-next.13](https://github.com/mittwald/flow/compare/1.9.0-next.12...1.9.0-next.13) (2026-12-08)
+
+### Bug Fixes
+
+* **Form:** forward noValidate to the remote form ([#3785](https://github.com/mittwald/flow/issues/3785)) ([041f88b](https://github.com/mittwald/flow/commit/041f88b073c3e893d1f3c459ac619189e74b5835))
+
+## [1.8.17](https://github.com/mittwald/flow/compare/1.9.0-next.10...1.8.17) (2026-12-08)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.8.17 ([0e0ed65](https://github.com/mittwald/flow/commit/0e0ed653f929b82cf6815aa1011fb123fb3eb3a2))
+
 ## [1.9.0-next.12](https://github.com/mittwald/flow/compare/1.9.0-next.11...1.9.0-next.12) (2026-12-08)
 
 **Note:** Version bump only for package @mittwald/flow-remote-react-renderer
