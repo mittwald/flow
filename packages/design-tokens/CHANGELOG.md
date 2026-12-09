@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.20](https://github.com/mittwald/flow/compare/1.8.19...1.8.20) (2026-12-09)
+
+### Styles
+
+* **Badge:** use neutral text on all badges ([#3790](https://github.com/mittwald/flow/issues/3790)) ([e0e85fe](https://github.com/mittwald/flow/commit/e0e85fe553ab4973c3c7e5725df1a11b9f54c79a))
+
 ## [1.8.19](https://github.com/mittwald/flow/compare/1.8.18...1.8.19) (2026-12-08)
 
 **Note:** Version bump only for package @mittwald/flow-design-tokens

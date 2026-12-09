@@ -3,6 +3,25 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.20](https://github.com/mittwald/flow/compare/1.8.19...1.8.20) (2026-12-09)
+
+### Styles
+
+* **Badge:** use neutral text on all badges ([#3790](https://github.com/mittwald/flow/issues/3790)) ([e0e85fe](https://github.com/mittwald/flow/commit/e0e85fe553ab4973c3c7e5725df1a11b9f54c79a))
+
+### Miscellaneous Chores
+
+* add lotse.json for lotse reviews ([25b07b4](https://github.com/mittwald/flow/commit/25b07b41ab7e6db4b7ba0276a2669893b86ea58d))
+* drop the internal home repo from lotse.json ([fec0845](https://github.com/mittwald/flow/commit/fec08454ac11bcf2d06f9f86bf1cb71f69d63f3d))
+
+### Tests
+
+* **visual:** update the darwin baselines ([4a96219](https://github.com/mittwald/flow/commit/4a962198d2295e795d017f3705280de41eb0fa08))
+
+### Build System
+
+* **deps:** bump the actions group across 1 directory with 7 updates ([#3757](https://github.com/mittwald/flow/issues/3757)) ([d830df8](https://github.com/mittwald/flow/commit/d830df8670675c5b33ed5d66c4818d4db368f712))
+
 ## [1.8.19](https://github.com/mittwald/flow/compare/1.8.18...1.8.19) (2026-12-08)
 
 ### Code Refactoring
