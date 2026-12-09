@@ -24,7 +24,7 @@ badge:
     pressed:
       value: "{neutral.color.quiet.300}"
   neutral-content-color:
-    value: "{neutral.color.strong.200}"
+    value: "{content.color.200}"
   neutral-scope-background-color:
     value: "{neutral.color.strong.100}"
   neutral-scope-content-color:
@@ -39,7 +39,7 @@ badge:
     pressed:
       value: "{decorative-blue.color.quiet.300}"
   blue-content-color:
-    value: "{decorative-blue.color.strong.200}"
+    value: "{content.color.200}"
   blue-scope-background-color:
     value: "{decorative-blue.color.strong.100}"
   blue-scope-content-color:
@@ -54,7 +54,7 @@ badge:
     pressed:
       value: "{decorative-navy.color.quiet.300}"
   navy-content-color:
-    value: "{decorative-navy.color.strong.200}"
+    value: "{content.color.200}"
   navy-scope-background-color:
     value: "{decorative-navy.color.strong.100}"
   navy-scope-content-color:
@@ -69,7 +69,7 @@ badge:
     pressed:
       value: "{decorative-lilac.color.quiet.300}"
   lilac-content-color:
-    value: "{decorative-lilac.color.strong.200}"
+    value: "{content.color.200}"
   lilac-scope-background-color:
     value: "{decorative-lilac.color.strong.100}"
   lilac-scope-content-color:
@@ -84,7 +84,7 @@ badge:
     pressed:
       value: "{decorative-sage.color.quiet.300}"
   sage-content-color:
-    value: "{decorative-sage.color.strong.200}"
+    value: "{content.color.200}"
   sage-scope-background-color:
     value: "{decorative-sage.color.strong.100}"
   sage-scope-content-color:
@@ -99,7 +99,7 @@ badge:
     pressed:
       value: "{decorative-salmon.color.quiet.300}"
   salmon-content-color:
-    value: "{decorative-salmon.color.strong.200}"
+    value: "{content.color.200}"
   salmon-scope-background-color:
     value: "{decorative-salmon.color.strong.100}"
   salmon-scope-content-color:
@@ -114,7 +114,7 @@ badge:
     pressed:
       value: "{danger.color.quiet.300}"
   danger-content-color:
-    value: "{danger.color.strong.200}"
+    value: "{content.color.200}"
   danger-scope-background-color:
     value: "{danger.color.strong.100}"
   danger-scope-content-color:
@@ -129,7 +129,7 @@ badge:
     pressed:
       value: "{success.color.quiet.300}"
   success-content-color:
-    value: "{success.color.strong.200}"
+    value: "{content.color.200}"
   success-scope-background-color:
     value: "{success.color.strong.100}"
   success-scope-content-color:
@@ -144,7 +144,7 @@ badge:
     pressed:
       value: "{warning.color.quiet.300}"
   warning-content-color:
-    value: "{warning.color.strong.200}"
+    value: "{content.color.200}"
   warning-scope-background-color:
     value: "{warning.color.strong.200}"
   warning-scope-content-color:
