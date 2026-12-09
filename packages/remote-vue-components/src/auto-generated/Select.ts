@@ -12,7 +12,6 @@ export const Select: FlowRemoteVueComponent<RemoteSelectElementProps> =
       "allowsEmptyCollection",
       "autoFocus",
       "defaultOpen",
-      "excludeFromTabOrder",
       "hidden",
       "inert",
       "isDisabled",

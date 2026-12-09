@@ -17,6 +17,16 @@ export const migrations: Omit<MigrationEntry, "body">[] = [
       "Remove every `Color`, picking the replacement per usage. Around an `Icon`: move `color` onto the `Icon` and drop the wrapper. Around text you want to emphasize: replace it with `<strong>`, or drop it where the text is already inside a `<strong>`. Inside a `Heading`: drop it, headings are no longer colored. Around text that carries a status (`danger`, `warning`, `info`, `success`): use `AlertText` with that `status`.",
   },
   {
+    id: "select-exclude-from-tab-order-removed",
+    since: "1.8.20",
+    title: "Select no longer accepts excludeFromTabOrder",
+    kind: "migration",
+    action: "manual",
+    remotePackage: true,
+    apply:
+      "Delete every `excludeFromTabOrder` prop on `Select`. It never had an effect: react-aria did not support it on `Select` and removed it from the props type in react-aria-components 1.23.0. Removing it changes nothing at runtime.",
+  },
+  {
     id: "blur-token-levels",
     since: "1.8.0",
     title: "Blur token: two levels replace the single `--blur`",
