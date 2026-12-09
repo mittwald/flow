@@ -54,6 +54,11 @@ test.each(testEnvironments)(
             </Radio>
             <Radio value="2">Option 2</Radio>
           </RadioGroup>
+          <RadioGroup isDisabled defaultValue="1">
+            <Label>Disabled</Label>
+            <Radio value="1">Option 1</Radio>
+            <Radio value="2">Option 2</Radio>
+          </RadioGroup>
         </Flex>
         <Flex direction="column" gap="m">
           <RadioGroup isRequired defaultValue="1">
@@ -84,6 +89,11 @@ test.each(testEnvironments)(
             <RadioButton value="1" isDisabled>
               Option 1
             </RadioButton>
+            <RadioButton value="2">Option 2</RadioButton>
+          </RadioGroup>
+          <RadioGroup isDisabled defaultValue="1">
+            <Label>Disabled</Label>
+            <RadioButton value="1">Option 1</RadioButton>
             <RadioButton value="2">Option 2</RadioButton>
           </RadioGroup>
         </Flex>

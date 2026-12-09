@@ -252,9 +252,9 @@ badge:
 
   # Disabled
   disabled-background-color:
-    value: "{disabled-outline-background-color}"
+    value: "{disabled-soft-background-color}"
   disabled-content-color:
-    value: "{disabled-outline-content-color}"
+    value: "{disabled-soft-content-color}"
   disabled-scope-background-color:
     value: "{disabled-solid-background-color}"
   disabled-scope-content-color:

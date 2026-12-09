@@ -361,93 +361,93 @@ neutral-soft-content-highlight-color:
 
 # Disabled Solid
 disabled-solid-background-color:
-  value: "{unavailable.color.quiet.100}"
+  value: "{disabled.color.surface-strong}"
 disabled-solid-content-color:
-  value: "{unavailable.color.quiet.300}"
+  value: "{disabled.color.content-strong}"
 disabled-solid-dark-background-color:
-  value: "{dark.color.quiet.300}"
+  value: "{dark.color.disabled.surface-strong}"
 disabled-solid-dark-content-color:
-  value: "{light.color.quiet.300}"
+  value: "{dark.color.disabled.content-strong}"
 disabled-solid-light-background-color:
-  value: "{light.color.quiet.300}"
+  value: "{light.color.disabled.surface-strong}"
 disabled-solid-light-content-color:
-  value: "{dark.color.quiet.300}"
+  value: "{light.color.disabled.content-strong}"
 disabled-solid-dark-static-background-color:
-  value: "{dark-static.color.quiet.300}"
+  value: "{dark-static.color.disabled.surface-strong}"
 disabled-solid-dark-static-content-color:
-  value: "{light-static.color.quiet.300}"
+  value: "{dark-static.color.disabled.content-strong}"
 disabled-solid-light-static-background-color:
-  value: "{light-static.color.quiet.300}"
+  value: "{light-static.color.disabled.surface-strong}"
 disabled-solid-light-static-content-color:
-  value: "{dark-static.color.quiet.300}"
+  value: "{light-static.color.disabled.content-strong}"
 
 # Disabled Plain
 disabled-plain-background-color:
   value: "{transparent.color}"
 disabled-plain-content-color:
-  value: "{unavailable.color.quiet.300}"
+  value: "{disabled.color.content}"
 disabled-plain-dark-content-color:
-  value: "{dark.color.quiet.200}"
+  value: "{dark.color.disabled.content}"
 disabled-plain-light-content-color:
-  value: "{light.color.quiet.200}"
+  value: "{light.color.disabled.content}"
 disabled-plain-dark-static-content-color:
-  value: "{dark-static.color.quiet.200}"
+  value: "{dark-static.color.disabled.content}"
 disabled-plain-light-static-content-color:
-  value: "{light-static.color.quiet.200}"
+  value: "{light-static.color.disabled.content}"
 
 # Disabled Outline
 disabled-outline-background-color:
-  value: "{unavailable.color.quiet.100}"
+  value: "{transparent.color}"
 disabled-outline-content-color:
-  value: "{unavailable.color.quiet.300}"
+  value: "{disabled.color.content}"
 disabled-outline-border-color:
-  value: "{unavailable.color.quiet.200}"
+  value: "{disabled.color.border}"
 disabled-outline-dark-background-color:
   value: "{transparent.color}"
 disabled-outline-dark-border-color:
-  value: "{dark.color.quiet.200}"
+  value: "{dark.color.disabled.border}"
 disabled-outline-dark-content-color:
-  value: "{dark.color.quiet.200}"
+  value: "{dark.color.disabled.content}"
 disabled-outline-light-background-color:
   value: "{transparent.color}"
 disabled-outline-light-border-color:
-  value: "{light.color.quiet.200}"
+  value: "{light.color.disabled.border}"
 disabled-outline-light-content-color:
-  value: "{light.color.quiet.200}"
+  value: "{light.color.disabled.content}"
 disabled-outline-dark-static-background-color:
   value: "{transparent.color}"
 disabled-outline-dark-static-border-color:
-  value: "{dark-static.color.quiet.200}"
+  value: "{dark-static.color.disabled.border}"
 disabled-outline-dark-static-content-color:
-  value: "{dark-static.color.quiet.200}"
+  value: "{dark-static.color.disabled.content}"
 disabled-outline-light-static-background-color:
   value: "{transparent.color}"
 disabled-outline-light-static-border-color:
-  value: "{light-static.color.quiet.200}"
+  value: "{light-static.color.disabled.border}"
 disabled-outline-light-static-content-color:
-  value: "{light-static.color.quiet.200}"
+  value: "{light-static.color.disabled.content}"
 
 # Disabled Soft
 disabled-soft-background-color:
-  value: "{unavailable.color.quiet.100}"
+  value: "{disabled.color.surface}"
 disabled-soft-content-color:
-  value: "{unavailable.color.quiet.300}"
+  value: "{disabled.color.content}"
 disabled-soft-dark-background-color:
-  value: "{dark.color.quiet.100}"
+  value: "{dark.color.disabled.surface}"
 disabled-soft-dark-content-color:
-  value: "{dark.color.quiet.200}"
+  value: "{dark.color.disabled.content}"
 disabled-soft-light-background-color:
-  value: "{light.color.quiet.100}"
+  value: "{light.color.disabled.surface}"
 disabled-soft-light-content-color:
-  value: "{light.color.quiet.200}"
+  value: "{light.color.disabled.content}"
 disabled-soft-dark-static-background-color:
-  value: "{dark-static.color.quiet.100}"
+  value: "{dark-static.color.disabled.surface}"
 disabled-soft-dark-static-content-color:
-  value: "{dark-static.color.quiet.200}"
+  value: "{dark-static.color.disabled.content}"
 disabled-soft-light-static-background-color:
-  value: "{light-static.color.quiet.100}"
+  value: "{light-static.color.disabled.surface}"
 disabled-soft-light-static-content-color:
-  value: "{light-static.color.quiet.200}"
+  value: "{light-static.color.disabled.content}"
 
 # Dark Solid
 dark-solid-background-color:

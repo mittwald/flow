@@ -12,7 +12,7 @@ file-drop-zone:
     target:
       value: "{form-control.background-color.hover}"
     disabled:
-      value: "{disabled-outline-background-color}"
+      value: "{form-control.background-color.disabled}"
   border-width:
     value: "{border-width.100}"
   border-style:

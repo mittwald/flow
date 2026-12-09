@@ -100,23 +100,40 @@ test.each(testEnvironments)(
   async ({
     testScreenshot,
     render,
-    components: { Flex, Button, AccentBox, Wrap },
+    components: { Flex, Button, AccentBox, Text, ColumnLayout },
   }) => {
     await render(
-      <Flex direction="column" gap="m">
+      <Flex direction="column" gap="s">
         {colors.map((color) => (
-          <Wrap if={isAlphaColor(color)} key={color}>
-            <AccentBox backgroundColor={alphaColorAccentBoxBackground(color)}>
-              <Flex gap="s">
-                {variants.map((variant) => (
-                  <Button variant={variant} color={color} key={variant}>
-                    {firstLetterToUppercase(color)}{" "}
-                    {firstLetterToUppercase(variant)}
-                  </Button>
+          <ColumnLayout l={[1, 11]} key={color}>
+            <Flex paddingTop="l">
+              <Text>{firstLetterToUppercase(color)}</Text>
+            </Flex>
+            <AccentBox
+              backgroundColor={
+                isAlphaColor(color)
+                  ? alphaColorAccentBoxBackground(color)
+                  : "transparent"
+              }
+            >
+              <Flex gap="xl">
+                {[false, true].map((isDisabled) => (
+                  <Flex gap="s" key={String(isDisabled)}>
+                    {variants.map((variant) => (
+                      <Button
+                        variant={variant}
+                        color={color}
+                        isDisabled={isDisabled}
+                        key={variant}
+                      >
+                        {firstLetterToUppercase(variant)}
+                      </Button>
+                    ))}
+                  </Flex>
                 ))}
               </Flex>
             </AccentBox>
-          </Wrap>
+          </ColumnLayout>
         ))}
       </Flex>,
     );
