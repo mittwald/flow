@@ -30,6 +30,11 @@
     @include ellipsis.ellipsis();
   }
 
+  .icon {
+    flex-shrink: 0;
+    margin-inline-end: var(--badge--spacing);
+  }
+
   .button,
   .action,
   .close {

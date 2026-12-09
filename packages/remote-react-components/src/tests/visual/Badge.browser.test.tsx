@@ -39,12 +39,13 @@ const testBadgeColors = (
         AccentBox,
         Badge,
         Button,
+        ColumnLayout,
         ContextualHelp,
         ContextualHelpTrigger,
         Flex,
+        IconAI,
         Label,
         Text,
-        Wrap,
       },
     }) => {
       const contextualHelp = (
@@ -62,56 +63,69 @@ const testBadgeColors = (
 
       await render(
         <Flex direction="column" gap="m">
-          {scenarioColors.map((color) => (
-            <Wrap if={isAlphaColor(color)} key={color}>
-              <AccentBox backgroundColor={alphaColorAccentBoxBackground(color)}>
-                <Flex gap="s">
-                  <Badge color={color}>{firstLetterToUppercase(color)}</Badge>
-                  <Badge color={color} onClose={() => console.log("onClose")}>
-                    Value
-                  </Badge>
-                  <Badge color={color} isDisabled>
-                    Value
-                  </Badge>
-                  <Badge color={color} onPress={() => console.log("onPress")}>
-                    Value
-                  </Badge>
-                  <Badge
-                    color={color}
-                    onPress={() => console.log("onPress")}
-                    onClose={() => console.log("onClose")}
-                  >
-                    <Label>Scope</Label>
-                    <Text>Value</Text>
-                  </Badge>
-                  <Badge color={color}>
-                    <Label>Scope</Label>
-                    <Text>Value</Text>
-                  </Badge>
-                  <Badge color={color} onClose={() => console.log("onClose")}>
-                    <Label>Scope</Label>
-                    <Text>Value</Text>
-                  </Badge>
-                  <Badge isDisabled color={color}>
-                    <Label>Scope</Label>
-                    <Text>Value</Text>
-                  </Badge>
-                  <Badge color={color}>
-                    Value
-                    {contextualHelp}
-                  </Badge>
-                  <Badge color={color}>
-                    Value
-                    {contextualHelpTrigger}
-                  </Badge>
-                  <Badge color={color} onClose={() => console.log("onClose")}>
-                    Value
-                    {contextualHelp}
-                  </Badge>
+          {scenarioColors.map((color) => {
+            const badges = (
+              <Flex gap="s">
+                <Badge color={color}>Value</Badge>
+                <Badge
+                  color={color}
+                  onPress={() => console.log("onPress")}
+                  onClose={() => console.log("onClose")}
+                >
+                  <IconAI />
+                  Value
+                </Badge>
+                <Badge color={color} onClose={() => console.log("onClose")}>
+                  <IconAI />
+                  Value
+                  {contextualHelp}
+                </Badge>
+                <Badge color={color}>
+                  Value
+                  {contextualHelpTrigger}
+                </Badge>
+                <Badge color={color} isDisabled>
+                  <IconAI />
+                  Value
+                </Badge>
+                <Badge color={color}>
+                  <Label>Scope</Label>
+                  <Text>Value</Text>
+                </Badge>
+                <Badge
+                  color={color}
+                  onPress={() => console.log("onPress")}
+                  onClose={() => console.log("onClose")}
+                >
+                  <Label>Scope</Label>
+                  <Text>Value</Text>
+                </Badge>
+                <Badge isDisabled color={color}>
+                  <Label>Scope</Label>
+                  <Text>Value</Text>
+                </Badge>
+              </Flex>
+            );
+
+            return (
+              <ColumnLayout l={[1, 11]} key={color}>
+                <Flex paddingTop={isAlphaColor(color) ? "m" : undefined}>
+                  <Text>
+                    {firstLetterToUppercase(color.replace("gradient-", ""))}
+                  </Text>
                 </Flex>
-              </AccentBox>
-            </Wrap>
-          ))}
+                {isAlphaColor(color) ? (
+                  <AccentBox
+                    backgroundColor={alphaColorAccentBoxBackground(color)}
+                  >
+                    {badges}
+                  </AccentBox>
+                ) : (
+                  <Flex paddingInline="m">{badges}</Flex>
+                )}
+              </ColumnLayout>
+            );
+          })}
         </Flex>,
       );
 

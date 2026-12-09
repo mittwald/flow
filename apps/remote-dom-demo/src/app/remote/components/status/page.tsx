@@ -10,6 +10,7 @@ import {
   CounterBadge,
   Flex,
   Heading,
+  IconAI,
   IconNotification,
   Label,
   LoadingSpinner,
@@ -49,7 +50,13 @@ export default function Page() {
 
       <Section>
         <Heading level={3}>Badge</Heading>
-        <Badge color="success">Rebel Alliance</Badge>
+        <Flex gap="s">
+          <Badge color="success">Rebel Alliance</Badge>
+          <Badge color="navy">
+            <IconAI />
+            Droid
+          </Badge>
+        </Flex>
       </Section>
 
       <Section>
