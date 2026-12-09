@@ -32,3 +32,10 @@ packages:
 minimumReleaseAge: 10080 # 1 week in minutes
 minimumReleaseAgeExclude:
   - "@mittwald/*"
+  # Temporary (#3796): React Aria 1.23.0 cluster, published 2026-12-02. Pinned
+  # to exact versions, so later releases still wait. Remove after 2026-12-09.
+  - "@internationalized/number@3.6.10"
+  - "@react-types/shared@3.37.1"
+  - "react-aria-components@1.23.0"
+  - "react-aria@3.54.0"
+  - "react-stately@3.52.0"

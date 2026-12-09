@@ -7,6 +7,16 @@ import type { MigrationEntry } from "./catalog/types.js";
 /** Every migration, newest first. Bodies live in `src/migrations`. */
 export const migrations: Omit<MigrationEntry, "body">[] = [
   {
+    id: "select-exclude-from-tab-order-removed",
+    since: "1.8.20",
+    title: "Select no longer accepts excludeFromTabOrder",
+    kind: "migration",
+    action: "manual",
+    remotePackage: true,
+    apply:
+      "Delete every `excludeFromTabOrder` prop on `Select`. It never had an effect: react-aria did not support it on `Select` and removed it from the props type in react-aria-components 1.23.0. Removing it changes nothing at runtime.",
+  },
+  {
     id: "blur-token-levels",
     since: "1.8.0",
     title: "Blur token: two levels replace the single `--blur`",

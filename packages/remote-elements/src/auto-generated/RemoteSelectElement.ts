@@ -24,7 +24,6 @@ export class RemoteSelectElement extends FlowRemoteElement<RemoteSelectElementPr
       defaultValue: {},
       dir: {},
       disabledKeys: {},
-      excludeFromTabOrder: {},
       form: {},
       hidden: {},
       id: {},
