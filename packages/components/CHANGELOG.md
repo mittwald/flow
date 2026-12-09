@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.9.0-next.17](https://github.com/mittwald/flow/compare/1.9.0-next.16...1.9.0-next.17) (2026-12-09)
+
+### Bug Fixes
+
+* **MenuItem:** gray out the selection icon of a disabled item ([8e6907d](https://github.com/mittwald/flow/commit/8e6907dca2170bdeb136e958d85d6c7109639fb5))
+
 ## [1.9.0-next.16](https://github.com/mittwald/flow/compare/1.9.0-next.15...1.9.0-next.16) (2026-12-09)
 
 ### Features

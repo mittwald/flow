@@ -3,6 +3,21 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.9.0-next.17](https://github.com/mittwald/flow/compare/1.9.0-next.16...1.9.0-next.17) (2026-12-09)
+
+### Features
+
+* **design-tokens:** give disabled its own semantic roles ([69d0b7e](https://github.com/mittwald/flow/commit/69d0b7eeaa03460a9d5f56f044de0b8d08fc32cd))
+
+### Bug Fixes
+
+* **MenuItem:** gray out the selection icon of a disabled item ([8e6907d](https://github.com/mittwald/flow/commit/8e6907dca2170bdeb136e958d85d6c7109639fb5))
+
+### Tests
+
+* update visual regression screenshots ([782eb38](https://github.com/mittwald/flow/commit/782eb38200809a4110aa0e94a34450d23f023356))
+* update visual regression screenshots ([018746e](https://github.com/mittwald/flow/commit/018746e9efc6aa9ca88538b75f64a396e1b4e8af))
+
 ## [1.9.0-next.16](https://github.com/mittwald/flow/compare/1.9.0-next.15...1.9.0-next.16) (2026-12-09)
 
 ### Features

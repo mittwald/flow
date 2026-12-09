@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.9.0-next.17](https://github.com/mittwald/flow/compare/1.9.0-next.16...1.9.0-next.17) (2026-12-09)
+
+### Features
+
+* **design-tokens:** give disabled its own semantic roles ([69d0b7e](https://github.com/mittwald/flow/commit/69d0b7eeaa03460a9d5f56f044de0b8d08fc32cd))
+
+### Code Refactoring
+
+* **design-tokens:** name disabled roles by step ([022cdff](https://github.com/mittwald/flow/commit/022cdff16b3b746cc074c0c42485c64a46f583c7))
+
 ## [1.9.0-next.16](https://github.com/mittwald/flow/compare/1.9.0-next.15...1.9.0-next.16) (2026-12-09)
 
 **Note:** Version bump only for package @mittwald/flow-design-tokens
