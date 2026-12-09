@@ -151,14 +151,12 @@ export const ALLOWLIST = [
     pairs: {
       "dark button.success-soft-content-color.default on button.success-soft-background-color.pressed": 4.45,
       "dark success-soft-content-color on success-soft-background-color.pressed": 4.45,
-      "dark badge.success-content-color on badge.success-background-color.pressed": 4.45,
       "dark button.danger-plain-content-color.default on button.danger-plain-background-color.pressed": 4.1,
       "dark danger-plain-content-color on danger-plain-background-color.pressed": 4.1,
       "dark info-soft-content-color on info-soft-background-color.pressed": 4.38,
       "dark info-plain-content-color on info-plain-background-color.pressed": 4.13,
       "dark warning-soft-content-color on warning-soft-background-color.pressed": 4.32,
       "dark warning-plain-content-color on warning-plain-background-color.pressed": 4.38,
-      "dark badge.warning-content-color on badge.warning-background-color.pressed": 4.32,
       "dark alert-badge.info-content-color on alert-badge.info-background-color.pressed": 4.38,
       "dark alert-badge.success-content-color on alert-badge.success-background-color.pressed": 4.45,
       "dark alert-badge.warning-content-color on alert-badge.warning-background-color.pressed": 4.32,
@@ -228,10 +226,15 @@ export const ALLOWLIST = [
   },
   {
     reason:
-      "Dark: clickable navy and salmon Badge on pressed. Navy and salmon keep Brand 1700 as soft surface; on pressed (1500) badge text `decorative-*.color.strong.200` (Brand 500) reaches 4.29 (navy) and 3.85 (salmon). UX accepts pressed below AA; 1600 as surface would cost the AccentBox link (4.11).",
+      "Badge text on hover and pressed. Badges take `content.color.200`, the default text color, as the brand team asks for neutral text on Badges (#3789). At rest every Badge passes AA (light blue 4.92 is the lowest); the darker hover and pressed surfaces drop light blue to 4.02/3.23 and dark lilac, sage, salmon, success and warning pressed to 3.53–4.27. UX accepts hover/pressed below AA; `content.color.300` would pass but is the highlight tone.",
     pairs: {
-      "dark badge.navy-content-color on badge.navy-background-color.pressed": 4.29,
-      "dark badge.salmon-content-color on badge.salmon-background-color.pressed": 3.85,
+      "light badge.blue-content-color on badge.blue-background-color.hover": 4.02,
+      "light badge.blue-content-color on badge.blue-background-color.pressed": 3.23,
+      "dark badge.lilac-content-color on badge.lilac-background-color.pressed": 3.74,
+      "dark badge.sage-content-color on badge.sage-background-color.pressed": 3.79,
+      "dark badge.salmon-content-color on badge.salmon-background-color.pressed": 3.53,
+      "dark badge.success-content-color on badge.success-background-color.pressed": 3.79,
+      "dark badge.warning-content-color on badge.warning-background-color.pressed": 4.27,
     },
   },
   {
@@ -385,7 +388,7 @@ export const ALLOWLIST = [
   },
   {
     reason:
-      "Light: status content on hover, selected and pressed surfaces. The light status `strong` tones sit one Brand step lighter than AA allows, for luminance (info, danger and warning `strong.100–300` = 1200/1400/1500, success 1400/1500/1600). Soft, plain, outline and Badge text, and status text on pressed ListItem, Accordion, FileCard and Notification surfaces, reach 3.89–4.45. UX accepts hover/pressed below AA.",
+      "Light: status content on hover, selected and pressed surfaces. The light status `strong` tones sit one Brand step lighter than AA allows, for luminance (info, danger and warning `strong.100–300` = 1200/1400/1500, success 1400/1500/1600). Soft, plain and outline text, and status text on pressed ListItem, Accordion, FileCard and Notification surfaces, reach 3.89–4.45. UX accepts hover/pressed below AA.",
     pairs: {
       "light button.success-plain-content-color.default on button.success-plain-background-color.hover": 4.23,
       "light button.success-plain-content-color.default on button.success-plain-background-color.pressed": 3.98,
@@ -402,9 +405,6 @@ export const ALLOWLIST = [
       "light warning-outline-content-color on warning-outline-background-color.pressed": 4.31,
       "light warning-soft-content-color on warning-soft-background-color.hover": 4.31,
       "light warning-soft-content-color on warning-soft-background-color.pressed": 3.89,
-      "light badge.danger-content-color on badge.danger-background-color.pressed": 4.3,
-      "light badge.warning-content-color on badge.warning-background-color.hover": 4.31,
-      "light badge.warning-content-color on badge.warning-background-color.pressed": 3.89,
       "light alert-badge.warning-content-color on alert-badge.warning-background-color.hover": 4.31,
       "light alert-badge.warning-content-color on alert-badge.warning-background-color.pressed": 3.89,
       "light alert-badge.danger-content-color on alert-badge.danger-background-color.pressed": 4.3,
