@@ -42,8 +42,8 @@
 # allows (strong.100 = content.100).
 #
 # Disabled has roles of its own, in the disabled group and in every alpha
-# group: surface (soft) and surface-strong (solid) with content and
-# content-strong on them, border for outline. AA does not apply.
+# group: surface 100 (soft) and 200 (solid), content 100 on soft and inverse
+# on solid, border 100 for outline. AA does not apply.
 #
 # Decorative groups: one per mittwald brand color, named like the color
 # props (sage = mittwald-green, salmon = mittwald-orange). Status colors are
@@ -174,15 +174,18 @@ unavailable:
 disabled:
   color:
     surface:
-      value: "{color.mittwald-neutral.1600}"
-    surface-strong:
-      value: "{color.mittwald-neutral.1300}"
+      100:
+        value: "{color.mittwald-neutral.1600}"
+      200:
+        value: "{color.mittwald-neutral.1300}"
     content:
-      value: "{color.mittwald-neutral.1100}"
-    content-strong:
-      value: "{color.mittwald-neutral.1800}"
+      100:
+        value: "{color.mittwald-neutral.1100}"
+      inverse:
+        value: "{color.mittwald-neutral.1800}"
     border:
-      value: "{color.mittwald-neutral.1500}"
+      100:
+        value: "{color.mittwald-neutral.1500}"
 
 decorative-blue:
   color:
@@ -328,15 +331,18 @@ dark:
         value: "{color.white-alpha.1000}"
     disabled:
       surface:
-        value: "{color.white-alpha.200}"
-      surface-strong:
-        value: "{color.white-alpha.400}"
+        100:
+          value: "{color.white-alpha.200}"
+        200:
+          value: "{color.white-alpha.400}"
       content:
-        value: "{color.white-alpha.400}"
-      content-strong:
-        value: "{color.black-alpha.700}"
+        100:
+          value: "{color.white-alpha.400}"
+        inverse:
+          value: "{color.black-alpha.700}"
       border:
-        value: "{color.white-alpha.400}"
+        100:
+          value: "{color.white-alpha.400}"
 
 light:
   color:
@@ -356,15 +362,18 @@ light:
         value: "{color.black-alpha.1000}"
     disabled:
       surface:
-        value: "{color.black-alpha.200}"
-      surface-strong:
-        value: "{color.black-alpha.300}"
+        100:
+          value: "{color.black-alpha.200}"
+        200:
+          value: "{color.black-alpha.300}"
       content:
-        value: "{color.black-alpha.400}"
-      content-strong:
-        value: "{color.white-alpha.800}"
+        100:
+          value: "{color.black-alpha.400}"
+        inverse:
+          value: "{color.white-alpha.800}"
       border:
-        value: "{color.black-alpha.300}"
+        100:
+          value: "{color.black-alpha.300}"
 
 dark-static:
   color:
@@ -384,15 +393,18 @@ dark-static:
         value: "{color.black-alpha.1000}"
     disabled:
       surface:
-        value: "{color.black-alpha.200}"
-      surface-strong:
-        value: "{color.black-alpha.300}"
+        100:
+          value: "{color.black-alpha.200}"
+        200:
+          value: "{color.black-alpha.300}"
       content:
-        value: "{color.black-alpha.400}"
-      content-strong:
-        value: "{color.white-alpha.800}"
+        100:
+          value: "{color.black-alpha.400}"
+        inverse:
+          value: "{color.white-alpha.800}"
       border:
-        value: "{color.black-alpha.300}"
+        100:
+          value: "{color.black-alpha.300}"
 
 light-static:
   color:
@@ -412,15 +424,18 @@ light-static:
         value: "{color.white-alpha.1000}"
     disabled:
       surface:
-        value: "{color.white-alpha.200}"
-      surface-strong:
-        value: "{color.white-alpha.400}"
+        100:
+          value: "{color.white-alpha.200}"
+        200:
+          value: "{color.white-alpha.400}"
       content:
-        value: "{color.white-alpha.400}"
-      content-strong:
-        value: "{color.black-alpha.600}"
+        100:
+          value: "{color.white-alpha.400}"
+        inverse:
+          value: "{color.black-alpha.600}"
       border:
-        value: "{color.white-alpha.400}"
+        100:
+          value: "{color.white-alpha.400}"
 
 # Literal values: Flow owns these colors outright (ADR 0008).
 transparent:

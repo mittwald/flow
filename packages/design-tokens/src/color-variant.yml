@@ -361,93 +361,93 @@ neutral-soft-content-highlight-color:
 
 # Disabled Solid
 disabled-solid-background-color:
-  value: "{disabled.color.surface-strong}"
+  value: "{disabled.color.surface.200}"
 disabled-solid-content-color:
-  value: "{disabled.color.content-strong}"
+  value: "{disabled.color.content.inverse}"
 disabled-solid-dark-background-color:
-  value: "{dark.color.disabled.surface-strong}"
+  value: "{dark.color.disabled.surface.200}"
 disabled-solid-dark-content-color:
-  value: "{dark.color.disabled.content-strong}"
+  value: "{dark.color.disabled.content.inverse}"
 disabled-solid-light-background-color:
-  value: "{light.color.disabled.surface-strong}"
+  value: "{light.color.disabled.surface.200}"
 disabled-solid-light-content-color:
-  value: "{light.color.disabled.content-strong}"
+  value: "{light.color.disabled.content.inverse}"
 disabled-solid-dark-static-background-color:
-  value: "{dark-static.color.disabled.surface-strong}"
+  value: "{dark-static.color.disabled.surface.200}"
 disabled-solid-dark-static-content-color:
-  value: "{dark-static.color.disabled.content-strong}"
+  value: "{dark-static.color.disabled.content.inverse}"
 disabled-solid-light-static-background-color:
-  value: "{light-static.color.disabled.surface-strong}"
+  value: "{light-static.color.disabled.surface.200}"
 disabled-solid-light-static-content-color:
-  value: "{light-static.color.disabled.content-strong}"
+  value: "{light-static.color.disabled.content.inverse}"
 
 # Disabled Plain
 disabled-plain-background-color:
   value: "{transparent.color}"
 disabled-plain-content-color:
-  value: "{disabled.color.content}"
+  value: "{disabled.color.content.100}"
 disabled-plain-dark-content-color:
-  value: "{dark.color.disabled.content}"
+  value: "{dark.color.disabled.content.100}"
 disabled-plain-light-content-color:
-  value: "{light.color.disabled.content}"
+  value: "{light.color.disabled.content.100}"
 disabled-plain-dark-static-content-color:
-  value: "{dark-static.color.disabled.content}"
+  value: "{dark-static.color.disabled.content.100}"
 disabled-plain-light-static-content-color:
-  value: "{light-static.color.disabled.content}"
+  value: "{light-static.color.disabled.content.100}"
 
 # Disabled Outline
 disabled-outline-background-color:
   value: "{transparent.color}"
 disabled-outline-content-color:
-  value: "{disabled.color.content}"
+  value: "{disabled.color.content.100}"
 disabled-outline-border-color:
-  value: "{disabled.color.border}"
+  value: "{disabled.color.border.100}"
 disabled-outline-dark-background-color:
   value: "{transparent.color}"
 disabled-outline-dark-border-color:
-  value: "{dark.color.disabled.border}"
+  value: "{dark.color.disabled.border.100}"
 disabled-outline-dark-content-color:
-  value: "{dark.color.disabled.content}"
+  value: "{dark.color.disabled.content.100}"
 disabled-outline-light-background-color:
   value: "{transparent.color}"
 disabled-outline-light-border-color:
-  value: "{light.color.disabled.border}"
+  value: "{light.color.disabled.border.100}"
 disabled-outline-light-content-color:
-  value: "{light.color.disabled.content}"
+  value: "{light.color.disabled.content.100}"
 disabled-outline-dark-static-background-color:
   value: "{transparent.color}"
 disabled-outline-dark-static-border-color:
-  value: "{dark-static.color.disabled.border}"
+  value: "{dark-static.color.disabled.border.100}"
 disabled-outline-dark-static-content-color:
-  value: "{dark-static.color.disabled.content}"
+  value: "{dark-static.color.disabled.content.100}"
 disabled-outline-light-static-background-color:
   value: "{transparent.color}"
 disabled-outline-light-static-border-color:
-  value: "{light-static.color.disabled.border}"
+  value: "{light-static.color.disabled.border.100}"
 disabled-outline-light-static-content-color:
-  value: "{light-static.color.disabled.content}"
+  value: "{light-static.color.disabled.content.100}"
 
 # Disabled Soft
 disabled-soft-background-color:
-  value: "{disabled.color.surface}"
+  value: "{disabled.color.surface.100}"
 disabled-soft-content-color:
-  value: "{disabled.color.content}"
+  value: "{disabled.color.content.100}"
 disabled-soft-dark-background-color:
-  value: "{dark.color.disabled.surface}"
+  value: "{dark.color.disabled.surface.100}"
 disabled-soft-dark-content-color:
-  value: "{dark.color.disabled.content}"
+  value: "{dark.color.disabled.content.100}"
 disabled-soft-light-background-color:
-  value: "{light.color.disabled.surface}"
+  value: "{light.color.disabled.surface.100}"
 disabled-soft-light-content-color:
-  value: "{light.color.disabled.content}"
+  value: "{light.color.disabled.content.100}"
 disabled-soft-dark-static-background-color:
-  value: "{dark-static.color.disabled.surface}"
+  value: "{dark-static.color.disabled.surface.100}"
 disabled-soft-dark-static-content-color:
-  value: "{dark-static.color.disabled.content}"
+  value: "{dark-static.color.disabled.content.100}"
 disabled-soft-light-static-background-color:
-  value: "{light-static.color.disabled.surface}"
+  value: "{light-static.color.disabled.surface.100}"
 disabled-soft-light-static-content-color:
-  value: "{light-static.color.disabled.content}"
+  value: "{light-static.color.disabled.content.100}"
 
 # Dark Solid
 dark-solid-background-color:

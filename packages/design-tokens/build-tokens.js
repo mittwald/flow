@@ -47,11 +47,11 @@ const isGradientGroup = (group) => group.startsWith("gradient-");
 /** The keys each Semantic group holds under `color`. */
 const steps = ["100", "200", "300"];
 const disabledRoles = [
-  "surface",
-  "surface-strong",
-  "content",
-  "content-strong",
-  "border",
+  "surface.100",
+  "surface.200",
+  "content.100",
+  "content.inverse",
+  "border.100",
 ];
 
 const semanticShapes = {
