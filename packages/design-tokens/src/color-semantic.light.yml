@@ -36,9 +36,12 @@
 #              grid), 300 outlines controls: as light as 3:1 on neutral
 #              surfaces and field hover allows; light misses 3:1 on the
 #              colored tints (AccentBox, sender Message)
-# Everything else takes neutral quiet/strong. Disabled takes
-# unavailable.quiet (surface, border, content); unavailable sits as low as
-# AA allows (strong.100 = content.100).
+# Everything else takes neutral quiet/strong. Unavailable sits as low as AA
+# allows (strong.100 = content.100).
+#
+# Disabled has roles of its own, in the disabled group and in every alpha
+# group: surface 100 (soft) and 200 (solid), content 100 on soft and inverse
+# on solid, border 100 for outline. AA does not apply.
 #
 # Decorative groups: one per mittwald brand color, named like the color
 # props (sage = mittwald-green, salmon = mittwald-orange). Status colors are
@@ -165,6 +168,22 @@ unavailable:
         value: "{color.mittwald-neutral.1400}"
       300:
         value: "{color.mittwald-neutral.1600}"
+
+disabled:
+  color:
+    surface:
+      100:
+        value: "{color.mittwald-neutral.300}"
+      200:
+        value: "{color.mittwald-neutral.500}"
+    content:
+      100:
+        value: "{color.mittwald-neutral.600}"
+      inverse:
+        value: "{color.mittwald-neutral.200}"
+    border:
+      100:
+        value: "{color.mittwald-neutral.400}"
 
 decorative-blue:
   color:
@@ -306,6 +325,20 @@ dark:
         value: "{color.black-alpha.1200}"
       300:
         value: "{color.black-alpha.1000}"
+    disabled:
+      surface:
+        100:
+          value: "{color.black-alpha.200}"
+        200:
+          value: "{color.black-alpha.300}"
+      content:
+        100:
+          value: "{color.black-alpha.400}"
+        inverse:
+          value: "{color.white-alpha.800}"
+      border:
+        100:
+          value: "{color.black-alpha.300}"
 
 light:
   color:
@@ -323,6 +356,20 @@ light:
         value: "{color.white-alpha.1200}"
       300:
         value: "{color.white-alpha.1000}"
+    disabled:
+      surface:
+        100:
+          value: "{color.white-alpha.200}"
+        200:
+          value: "{color.white-alpha.400}"
+      content:
+        100:
+          value: "{color.white-alpha.400}"
+        inverse:
+          value: "{color.black-alpha.600}"
+      border:
+        100:
+          value: "{color.white-alpha.400}"
 
 dark-static:
   color:
@@ -340,6 +387,20 @@ dark-static:
         value: "{color.black-alpha.1200}"
       300:
         value: "{color.black-alpha.1000}"
+    disabled:
+      surface:
+        100:
+          value: "{color.black-alpha.200}"
+        200:
+          value: "{color.black-alpha.300}"
+      content:
+        100:
+          value: "{color.black-alpha.400}"
+        inverse:
+          value: "{color.white-alpha.800}"
+      border:
+        100:
+          value: "{color.black-alpha.300}"
 
 light-static:
   color:
@@ -357,6 +418,20 @@ light-static:
         value: "{color.white-alpha.1200}"
       300:
         value: "{color.white-alpha.1000}"
+    disabled:
+      surface:
+        100:
+          value: "{color.white-alpha.200}"
+        200:
+          value: "{color.white-alpha.400}"
+      content:
+        100:
+          value: "{color.white-alpha.400}"
+        inverse:
+          value: "{color.black-alpha.600}"
+      border:
+        100:
+          value: "{color.white-alpha.400}"
 
 # Literal values: Flow owns these colors outright (ADR 0008).
 transparent:

@@ -46,6 +46,14 @@ const isGradientGroup = (group) => group.startsWith("gradient-");
 
 /** The keys each Semantic group holds under `color`. */
 const steps = ["100", "200", "300"];
+const disabledRoles = [
+  "surface.100",
+  "surface.200",
+  "content.100",
+  "content.inverse",
+  "border.100",
+];
+
 const semanticShapes = {
   default: ["quiet", "strong"].flatMap((tone) =>
     steps.map((step) => `${tone}.${step}`),
@@ -53,6 +61,19 @@ const semanticShapes = {
   elevation: steps,
   border: steps,
   content: [...steps, "inverse"],
+  disabled: disabledRoles,
+  // Alpha groups add their own disabled roles.
+  ...Object.fromEntries(
+    ["dark", "light", "dark-static", "light-static"].map((group) => [
+      group,
+      [
+        ...["quiet", "strong"].flatMap((tone) =>
+          steps.map((step) => `${tone}.${step}`),
+        ),
+        ...disabledRoles.map((role) => `disabled.${role}`),
+      ],
+    ]),
+  ),
   // Decorative groups add one content tone for Icon and Color.
   decorative: [
     ...["quiet", "strong"].flatMap((tone) =>
