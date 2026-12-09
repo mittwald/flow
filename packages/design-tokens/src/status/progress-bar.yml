@@ -54,3 +54,21 @@ progress-bar:
   # Indeterminate
   indeterminate-fill-background-color:
     value: "{neutral-solid-background-color.default}"
+
+  # On a colored surface (content color)
+  color-dark:
+    value: "{dark.color.strong.300}"
+  value-color-dark:
+    value: "{text.highlight-color.dark}"
+  color-light:
+    value: "{light.color.strong.300}"
+  value-color-light:
+    value: "{text.highlight-color.light}"
+  color-dark-static:
+    value: "{dark-static.color.strong.300}"
+  value-color-dark-static:
+    value: "{text.highlight-color.dark-static}"
+  color-light-static:
+    value: "{light-static.color.strong.300}"
+  value-color-light-static:
+    value: "{text.highlight-color.light-static}"

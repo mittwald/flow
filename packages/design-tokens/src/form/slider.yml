@@ -49,3 +49,69 @@ slider:
     value: "{size-rem.m}"
   initial-marker-border-width:
     value: "{border-width.300}"
+
+  # On a colored surface (content color)
+  color-dark:
+    default:
+      value: "{dark-plain-content-color}"
+    disabled:
+      value: "{disabled-plain-dark-content-color}"
+  text-color-dark:
+    default:
+      value: "{dark.color.strong.300}"
+    disabled:
+      value: "{disabled-plain-dark-content-color}"
+  value-color-dark:
+    value: "{text.highlight-color.dark}"
+  track-color-dark:
+    value: "{dark-soft-background-color.default}"
+  handle-fill-color-dark:
+    value: "{light-plain-content-color}"
+  color-light:
+    default:
+      value: "{light-plain-content-color}"
+    disabled:
+      value: "{disabled-plain-light-content-color}"
+  text-color-light:
+    default:
+      value: "{light.color.strong.300}"
+    disabled:
+      value: "{disabled-plain-light-content-color}"
+  value-color-light:
+    value: "{text.highlight-color.light}"
+  track-color-light:
+    value: "{light-soft-background-color.default}"
+  handle-fill-color-light:
+    value: "{dark-plain-content-color}"
+  color-dark-static:
+    default:
+      value: "{dark-static-plain-content-color}"
+    disabled:
+      value: "{disabled-plain-dark-static-content-color}"
+  text-color-dark-static:
+    default:
+      value: "{dark-static.color.strong.300}"
+    disabled:
+      value: "{disabled-plain-dark-static-content-color}"
+  value-color-dark-static:
+    value: "{text.highlight-color.dark-static}"
+  track-color-dark-static:
+    value: "{dark-static-soft-background-color.default}"
+  handle-fill-color-dark-static:
+    value: "{light-static-plain-content-color}"
+  color-light-static:
+    default:
+      value: "{light-static-plain-content-color}"
+    disabled:
+      value: "{disabled-plain-light-static-content-color}"
+  text-color-light-static:
+    default:
+      value: "{light-static.color.strong.300}"
+    disabled:
+      value: "{disabled-plain-light-static-content-color}"
+  value-color-light-static:
+    value: "{text.highlight-color.light-static}"
+  track-color-light-static:
+    value: "{light-static-soft-background-color.default}"
+  handle-fill-color-light-static:
+    value: "{dark-static-plain-content-color}"

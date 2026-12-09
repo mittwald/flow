@@ -6,3 +6,53 @@ choice:
       value: "{primary.color.strong.200}"
     disabled:
       value: "{disabled-outline-content-color}"
+
+  # On a colored surface (content color)
+  label-color-dark:
+    default:
+      value: "{dark.color.strong.300}"
+    disabled:
+      value: "{disabled-plain-dark-content-color}"
+  icon-color-dark:
+    default:
+      value: "{dark.color.strong.300}"
+    selected:
+      value: "{dark-plain-content-color}"
+    disabled:
+      value: "{disabled-plain-dark-content-color}"
+  label-color-light:
+    default:
+      value: "{light.color.strong.300}"
+    disabled:
+      value: "{disabled-plain-light-content-color}"
+  icon-color-light:
+    default:
+      value: "{light.color.strong.300}"
+    selected:
+      value: "{light-plain-content-color}"
+    disabled:
+      value: "{disabled-plain-light-content-color}"
+  label-color-dark-static:
+    default:
+      value: "{dark-static.color.strong.300}"
+    disabled:
+      value: "{disabled-plain-dark-static-content-color}"
+  icon-color-dark-static:
+    default:
+      value: "{dark-static.color.strong.300}"
+    selected:
+      value: "{dark-static-plain-content-color}"
+    disabled:
+      value: "{disabled-plain-dark-static-content-color}"
+  label-color-light-static:
+    default:
+      value: "{light-static.color.strong.300}"
+    disabled:
+      value: "{disabled-plain-light-static-content-color}"
+  icon-color-light-static:
+    default:
+      value: "{light-static.color.strong.300}"
+    selected:
+      value: "{light-static-plain-content-color}"
+    disabled:
+      value: "{disabled-plain-light-static-content-color}"

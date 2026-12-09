@@ -47,6 +47,19 @@
     }
   }
 
+  /* On a colored surface the hover is the translucent content color */
+  @each $color in dark, light, dark-static, light-static {
+    &.#{$color} {
+      .headerButton:hover {
+        background-color: var(--accordion--background-color-#{$color}--hover);
+      }
+
+      .chevron {
+        color: var(--accordion--chevron-color-#{$color});
+      }
+    }
+  }
+
   /* Takes the full width up to the chevron, so the header content can lay
      itself out across it. */
   .headerContent {

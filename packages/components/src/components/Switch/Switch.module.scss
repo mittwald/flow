@@ -68,6 +68,32 @@
     }
   }
 
+  /* On a colored surface the unselected track is the translucent soft
+     background of the content color, the selected one the content color with
+     a handle in the opposite color. */
+  @each $color in dark, light, dark-static, light-static {
+    &.#{$color}[data-selected]:not([data-disabled]) {
+      .track {
+        background-color: var(--switch--track-background-color-#{$color}--selected);
+      }
+
+      .handle {
+        background-color: var(--switch--handle-background-color-#{$color});
+        color: var(--switch--handle-content-color-#{$color});
+      }
+    }
+  }
+
+  @each $color in dark, light, dark-static, light-static {
+    &.#{$color}:not([data-selected], [data-disabled]) .track {
+      background-color: var(--switch--track-background-color-#{$color}--default);
+    }
+
+    &.#{$color}[data-disabled] .track {
+      background-color: var(--switch--track-background-color-#{$color}--disabled);
+    }
+  }
+
   &[data-disabled] {
     .track {
       background-color: var(--switch--track-background-color--disabled);

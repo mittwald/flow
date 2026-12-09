@@ -19,6 +19,7 @@ export class RemoteSwitchElement extends FlowRemoteElement<RemoteSwitchElementPr
       "aria-labelledby": {},
       autoFocus: {},
       className: {},
+      color: {},
       defaultSelected: {},
       dir: {},
       excludeFromTabOrder: {},

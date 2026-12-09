@@ -2,6 +2,12 @@
 @use "@/styles/mixins/formControl";
 
 .slider {
+  @each $color in dark, light, dark-static, light-static {
+    &.#{$color} {
+      color: var(--slider--text-color-#{$color}--default);
+    }
+  }
+
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -98,6 +104,57 @@
 
   .decrement {
     inset-inline-start: 0;
+  }
+
+  /* On a colored surface the slider takes the content color, and the empty
+     track its translucent soft background. Disabled, it fades out. */
+  @each $color in dark, light, dark-static, light-static {
+    &.#{$color}.disabled {
+      .text,
+      .text .value {
+        color: var(--slider--text-color-#{$color}--disabled);
+      }
+
+      .track {
+        background-color: var(--slider--track-color-#{$color});
+        border-color: transparent;
+      }
+
+      .fill,
+      .initialMarker {
+        background-color: var(--slider--color-#{$color}--disabled);
+      }
+
+      .handle {
+        border-color: var(--slider--color-#{$color}--disabled);
+      }
+    }
+
+    &.#{$color}:not(.disabled) {
+      .text .value {
+        color: var(--slider--value-color-#{$color});
+      }
+
+      .track {
+        background-color: var(--slider--track-color-#{$color});
+        border-color: transparent;
+      }
+
+      .fill,
+      .initialMarker {
+        background-color: var(--slider--color-#{$color}--default);
+      }
+
+      .handle {
+        border-color: var(--slider--color-#{$color}--default);
+        background-color: var(--slider--handle-fill-color-#{$color});
+
+        &[data-dragging],
+        &[data-focus-visible] {
+          background-color: var(--slider--color-#{$color}--default);
+        }
+      }
+    }
   }
 
   &.disabled {

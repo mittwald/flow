@@ -388,6 +388,7 @@ export const PasswordCreationField = flowComponent(
       </Aria.TextField>
     );
   },
+  { inheritContentColor: true },
 );
 
 export default PasswordCreationField;

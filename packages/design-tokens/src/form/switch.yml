@@ -29,3 +29,49 @@ switch:
     value: "{elevation.color.100}"
   handle-size:
     value: 1.25rem
+
+  # On a colored surface (content color)
+  track-background-color-dark:
+    default:
+      value: "{dark-soft-background-color.default}"
+    disabled:
+      value: "{dark-soft-background-color.default}"
+    selected:
+      value: "{dark-plain-content-color}"
+  handle-content-color-dark:
+    value: "{dark-plain-content-color}"
+  handle-background-color-dark:
+    value: "{light-plain-content-color}"
+  track-background-color-light:
+    default:
+      value: "{light-soft-background-color.default}"
+    disabled:
+      value: "{light-soft-background-color.default}"
+    selected:
+      value: "{light-plain-content-color}"
+  handle-content-color-light:
+    value: "{light-plain-content-color}"
+  handle-background-color-light:
+    value: "{dark-plain-content-color}"
+  track-background-color-dark-static:
+    default:
+      value: "{dark-static-soft-background-color.default}"
+    disabled:
+      value: "{dark-static-soft-background-color.default}"
+    selected:
+      value: "{dark-static-plain-content-color}"
+  handle-content-color-dark-static:
+    value: "{dark-static-plain-content-color}"
+  handle-background-color-dark-static:
+    value: "{light-static-plain-content-color}"
+  track-background-color-light-static:
+    default:
+      value: "{light-static-soft-background-color.default}"
+    disabled:
+      value: "{light-static-soft-background-color.default}"
+    selected:
+      value: "{light-static-plain-content-color}"
+  handle-content-color-light-static:
+    value: "{light-static-plain-content-color}"
+  handle-background-color-light-static:
+    value: "{dark-static-plain-content-color}"

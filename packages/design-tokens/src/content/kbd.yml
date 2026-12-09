@@ -29,3 +29,13 @@ kbd:
     value: "{size-px.xxs}"
   inner-shadow-size-y-end:
     value: "{size-px.xs}"
+
+  # Plain, on a colored surface (content color)
+  content-color-plain-dark:
+    value: "{dark.color.strong.300}"
+  content-color-plain-light:
+    value: "{light.color.strong.300}"
+  content-color-plain-dark-static:
+    value: "{dark-static.color.strong.300}"
+  content-color-plain-light-static:
+    value: "{light-static.color.strong.300}"

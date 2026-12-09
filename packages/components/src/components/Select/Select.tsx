@@ -35,86 +35,94 @@ export interface SelectProps
 }
 
 /** @flr-generate all */
-export const Select = flowComponent("Select", (props) => {
-  const {
-    children,
-    className,
-    onChange,
-    onSelectionChange,
-    isReadOnly,
-    ref,
-    ...rest
-  } = props;
+export const Select = flowComponent(
+  "Select",
+  (props) => {
+    const {
+      children,
+      className,
+      onChange,
+      onSelectionChange,
+      isReadOnly,
+      ref,
+      ...rest
+    } = props;
 
-  const warnDeprecation = useWarnDeprecation();
-  if (onSelectionChange !== undefined) {
-    warnDeprecation(
-      "The 'onSelectionChange' prop is deprecated and will be removed in a future release. Use 'onChange' instead.",
+    const warnDeprecation = useWarnDeprecation();
+    if (onSelectionChange !== undefined) {
+      warnDeprecation(
+        "The 'onSelectionChange' prop is deprecated and will be removed in a future release. Use 'onChange' instead.",
+      );
+    }
+
+    const {
+      FieldErrorView,
+      fieldPropsContext,
+      wrapperProps,
+      controlProps,
+      FieldErrorCaptureContext,
+      skeletonProps,
+    } = useFieldComponent(props, "Select");
+
+    const rootClassName = clsx(
+      wrapperProps.className,
+      styles.select,
+      className,
     );
-  }
 
-  const {
-    FieldErrorView,
-    fieldPropsContext,
-    wrapperProps,
-    controlProps,
-    FieldErrorCaptureContext,
-    skeletonProps,
-  } = useFieldComponent(props, "Select");
+    const propsContext: PropsContext = {
+      Option: {
+        tunnel: getOptionsTunnelProps("Select"),
+      },
+      ...fieldPropsContext,
+    };
 
-  const rootClassName = clsx(wrapperProps.className, styles.select, className);
+    const controller = useOverlayController("Select", {
+      reuseControllerFromContext: false,
+    });
+    const isOpen = controller.useIsOpen();
 
-  const propsContext: PropsContext = {
-    Option: {
-      tunnel: getOptionsTunnelProps("Select"),
-    },
-    ...fieldPropsContext,
-  };
-
-  const controller = useOverlayController("Select", {
-    reuseControllerFromContext: false,
-  });
-  const isOpen = controller.useIsOpen();
-
-  return (
-    <Aria.Select
-      {...rest}
-      {...controlProps}
-      {...skeletonProps}
-      className={rootClassName}
-      onChange={(value) => {
-        if (!isReadOnly) {
-          onChange?.(value);
-          onSelectionChange?.(value);
-        }
-      }}
-      onOpenChange={(isOpen) => !isReadOnly && controller.setOpen(isOpen)}
-      isOpen={isOpen}
-      data-readonly={isReadOnly}
-    >
-      <FieldErrorCaptureContext>
-        <PropsContextProvider props={propsContext}>
-          <Aria.Button
-            data-readonly={isReadOnly}
-            className={styles.toggle}
-            ref={ref}
-          >
-            <Aria.SelectValue>
-              {({ selectedText, isPlaceholder }) =>
-                isPlaceholder || !selectedText ? undefined : selectedText
-              }
-            </Aria.SelectValue>
-            <IconChevronDown />
-          </Aria.Button>
-          {children}
-          <Options controller={controller}>
-            <UiComponentTunnelExit id="options" component="Select" />
-          </Options>
-        </PropsContextProvider>
-      </FieldErrorCaptureContext>
-      <FieldErrorView />
-    </Aria.Select>
-  );
-});
+    return (
+      <Aria.Select
+        {...rest}
+        {...controlProps}
+        {...skeletonProps}
+        className={rootClassName}
+        onChange={(value) => {
+          if (!isReadOnly) {
+            onChange?.(value);
+            onSelectionChange?.(value);
+          }
+        }}
+        onOpenChange={(isOpen) => !isReadOnly && controller.setOpen(isOpen)}
+        isOpen={isOpen}
+        data-readonly={isReadOnly}
+      >
+        <FieldErrorCaptureContext>
+          <PropsContextProvider props={propsContext}>
+            <Aria.Button
+              data-readonly={isReadOnly}
+              className={styles.toggle}
+              ref={ref}
+            >
+              <Aria.SelectValue>
+                {({ selectedText, isPlaceholder }) =>
+                  isPlaceholder || !selectedText ? undefined : selectedText
+                }
+              </Aria.SelectValue>
+              <IconChevronDown />
+            </Aria.Button>
+            {children}
+            <Options controller={controller}>
+              <UiComponentTunnelExit id="options" component="Select" />
+            </Options>
+          </PropsContextProvider>
+        </FieldErrorCaptureContext>
+        <FieldErrorView />
+      </Aria.Select>
+    );
+  },
+  { inheritContentColor: true },
+);
 
 export default Select;

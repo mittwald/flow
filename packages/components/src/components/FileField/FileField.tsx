@@ -29,106 +29,112 @@ export interface FileFieldProps
 }
 
 /** @flr-generate all */
-export const FileField = flowComponent("FileField", (props) => {
-  const {
-    children,
-    ref,
-    isRequired,
-    isInvalid,
-    isDisabled,
-    validationBehavior,
-    onChange,
-    isReadOnly,
-    ...restInputProps
-  } = props;
+export const FileField = flowComponent(
+  "FileField",
+  (props) => {
+    const {
+      children,
+      ref,
+      isRequired,
+      isInvalid,
+      isDisabled,
+      validationBehavior,
+      onChange,
+      isReadOnly,
+      ...restInputProps
+    } = props;
 
-  const {
-    FieldErrorView,
-    FieldErrorCaptureContext,
-    wrapperProps,
-    controlProps,
-    fieldPropsContext,
-    skeletonProps,
-  } = useFieldComponent(props, "FileField");
+    const {
+      FieldErrorView,
+      FieldErrorCaptureContext,
+      wrapperProps,
+      controlProps,
+      fieldPropsContext,
+      skeletonProps,
+    } = useFieldComponent(props, "FileField");
 
-  const inputRef = useObjectRef(ref);
+    const inputRef = useObjectRef(ref);
 
-  const labelId = useId();
-  const descriptionId = useId();
-  const [hasLabel, setHasLabel] = useState(false);
-  const [hasDescription, setHasDescription] = useState(false);
-  const labelRef = useCallback((element: Element | null) => {
-    setHasLabel(!!element);
-  }, []);
-  const descriptionRef = useCallback((element: Element | null) => {
-    setHasDescription(!!element);
-  }, []);
+    const labelId = useId();
+    const descriptionId = useId();
+    const [hasLabel, setHasLabel] = useState(false);
+    const [hasDescription, setHasDescription] = useState(false);
+    const labelRef = useCallback((element: Element | null) => {
+      setHasLabel(!!element);
+    }, []);
+    const descriptionRef = useCallback((element: Element | null) => {
+      setHasDescription(!!element);
+    }, []);
 
-  const propsContext: PropsContext = {
-    ...fieldPropsContext,
-    Label: { ...fieldPropsContext.Label, id: labelId, ref: labelRef },
-    FieldDescription: {
-      ...fieldPropsContext.FieldDescription,
-      id: descriptionId,
-      ref: descriptionRef,
-    },
-  };
+    const propsContext: PropsContext = {
+      ...fieldPropsContext,
+      Label: { ...fieldPropsContext.Label, id: labelId, ref: labelRef },
+      FieldDescription: {
+        ...fieldPropsContext.FieldDescription,
+        id: descriptionId,
+        ref: descriptionRef,
+      },
+    };
 
-  const formValidationState = useFormValidationState({
-    value: undefined,
-    validationBehavior,
-    isInvalid,
-  });
+    const formValidationState = useFormValidationState({
+      value: undefined,
+      validationBehavior,
+      isInvalid,
+    });
 
-  useFormValidation({ validationBehavior }, formValidationState, inputRef);
+    useFormValidation({ validationBehavior }, formValidationState, inputRef);
 
-  const inputProps = {
-    ...restInputProps,
-    "aria-describedby": joinIds(
-      hasDescription && descriptionId,
-      controlProps["aria-describedby"],
-    ),
-    "aria-labelledby": hasLabel ? labelId : undefined,
-    "aria-invalid": formValidationState.displayValidation.isInvalid,
-    value: undefined,
-  };
+    const inputProps = {
+      ...restInputProps,
+      "aria-describedby": joinIds(
+        hasDescription && descriptionId,
+        controlProps["aria-describedby"],
+      ),
+      "aria-labelledby": hasLabel ? labelId : undefined,
+      "aria-invalid": formValidationState.displayValidation.isInvalid,
+      value: undefined,
+    };
 
-  const handleChange: FileInputOnChangeHandler = (fileList) => {
-    if (fileList && onChange) {
-      onChange(fileList);
-    }
-  };
+    const handleChange: FileInputOnChangeHandler = (fileList) => {
+      if (fileList && onChange) {
+        onChange(fileList);
+      }
+    };
 
-  return (
-    <div
-      {...skeletonProps}
-      className={clsx(wrapperProps.className, styles.fileField)}
-    >
-      <FieldErrorContext.Provider value={formValidationState.displayValidation}>
-        <FieldErrorCaptureContext>
-          <PropsContextProvider props={propsContext}>
-            <div
-              data-readonly={isReadOnly}
-              data-required={!!isRequired || undefined}
-              data-invalid={
-                formValidationState.displayValidation.isInvalid || undefined
-              }
-            >
-              <FileInput
-                ref={inputRef}
-                isReadOnly={isReadOnly}
-                onChange={isReadOnly ? undefined : handleChange}
-                isDisabled={isDisabled}
-                {...inputProps}
+    return (
+      <div
+        {...skeletonProps}
+        className={clsx(wrapperProps.className, styles.fileField)}
+      >
+        <FieldErrorContext.Provider
+          value={formValidationState.displayValidation}
+        >
+          <FieldErrorCaptureContext>
+            <PropsContextProvider props={propsContext}>
+              <div
+                data-readonly={isReadOnly}
+                data-required={!!isRequired || undefined}
+                data-invalid={
+                  formValidationState.displayValidation.isInvalid || undefined
+                }
               >
-                {children}
-              </FileInput>
-            </div>
-          </PropsContextProvider>
-        </FieldErrorCaptureContext>
-        <FieldErrorView />
-      </FieldErrorContext.Provider>
-    </div>
-  );
-});
+                <FileInput
+                  ref={inputRef}
+                  isReadOnly={isReadOnly}
+                  onChange={isReadOnly ? undefined : handleChange}
+                  isDisabled={isDisabled}
+                  {...inputProps}
+                >
+                  {children}
+                </FileInput>
+              </div>
+            </PropsContextProvider>
+          </FieldErrorCaptureContext>
+          <FieldErrorView />
+        </FieldErrorContext.Provider>
+      </div>
+    );
+  },
+  { inheritContentColor: true },
+);
 export default FileField;

@@ -10,6 +10,10 @@ declare const classNames: {
   readonly isPending: "isPending";
   readonly isFailed: "isFailed";
   readonly isSucceeded: "isSucceeded";
+  readonly dark: "dark";
+  readonly light: "light";
+  readonly "dark-static": "dark-static";
+  readonly "light-static": "light-static";
   readonly "size-s": "size-s";
   readonly primary: "primary";
   readonly solid: "solid";
@@ -17,10 +21,6 @@ declare const classNames: {
   readonly success: "success";
   readonly danger: "danger";
   readonly secondary: "secondary";
-  readonly dark: "dark";
-  readonly light: "light";
-  readonly "dark-static": "dark-static";
-  readonly "light-static": "light-static";
   readonly plain: "plain";
   readonly soft: "soft";
   readonly avatar: "avatar";

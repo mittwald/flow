@@ -2,6 +2,16 @@
 @use "@/styles/mixins/skeleton";
 
 .progressBar {
+  @each $color in dark, light, dark-static, light-static {
+    &.#{$color} {
+      color: var(--progress-bar--color-#{$color});
+
+      .value {
+        color: var(--progress-bar--value-color-#{$color});
+      }
+    }
+  }
+
   display: grid;
   grid-template-areas:
     "label value"

@@ -20,3 +20,25 @@ accordion:
       value: "{neutral-outline-background-color.hover}"
     pressed:
       value: "{neutral-outline-background-color.pressed}"
+
+  # On a colored surface (content color)
+  chevron-color-dark:
+    value: "{dark-plain-content-color}"
+  background-color-dark:
+    hover:
+      value: "{dark-plain-background-color.hover}"
+  chevron-color-light:
+    value: "{light-plain-content-color}"
+  background-color-light:
+    hover:
+      value: "{light-plain-background-color.hover}"
+  chevron-color-dark-static:
+    value: "{dark-static-plain-content-color}"
+  background-color-dark-static:
+    hover:
+      value: "{dark-static-plain-background-color.hover}"
+  chevron-color-light-static:
+    value: "{light-static-plain-content-color}"
+  background-color-light-static:
+    hover:
+      value: "{light-static-plain-background-color.hover}"

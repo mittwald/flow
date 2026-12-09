@@ -11,6 +11,15 @@ button:
     value: "{size-rem.s}"
   pending-icon-color:
     value: "{content.color.300}"
+  # The pending, success and failure icon of a button in an alpha color
+  dark-state-icon-color:
+    value: "{dark-plain-content-color}"
+  light-state-icon-color:
+    value: "{light-plain-content-color}"
+  dark-static-state-icon-color:
+    value: "{dark-static-plain-content-color}"
+  light-static-state-icon-color:
+    value: "{light-static-plain-content-color}"
   border-width:
     value: "{border-width.100}"
   border-style:
