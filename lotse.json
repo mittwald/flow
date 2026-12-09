@@ -1,0 +1,9 @@
+{
+  "approvedProviders": ["claude", "codex"],
+  "kind": "code",
+  "language": "en",
+  "reviewSteps": {
+    "flow-usage": { "enabled": false }
+  },
+  "severityGuidance": "MUST: a breaking change to the props of a stable @flr-generate component without a useWarnDeprecation path; a consumer-facing break without a migrations catalogue entry; hand-edited or stale generated files (view.ts, src/views, src/auto-generated, *.module.d.scss.ts, doc-properties.json); changed or invented base design tokens; a flr-universal component composing other components without views; a non-remote-capable component in a PropsContext; a bug in rendered behavior. SHOULD: a gap in the Definition of Done in AGENTS.md (stories, docs page, browser or visual test, both locales, public/flr-universal export, remote demo, Vue parity or a knownGaps entry); missing nx inputs/outputs/dependsOn for a new script or generated artifact; a PR that finishes an issue without 'Closes #n'. NIT: wording, naming and comment style under the AGENTS.md writing rules. Beta components (@flowStatus beta) may change their API; visuals, DOM structure, class names and token values are never a breaking change."
+}
