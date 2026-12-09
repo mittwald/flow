@@ -8,6 +8,7 @@ import MenuItem from "@/components/MenuItem";
 import { useOverlayController } from "@/lib/controller";
 import { StoryBackground } from "@/lib/dev/StoryBackground";
 import { Button } from "@/components/Button";
+import { IconAI } from "@/components/Icon/components/icons";
 import {
   ContextualHelp,
   ContextualHelpTrigger,
@@ -47,6 +48,17 @@ export const WithScope: Story = {
       <Badge {...props}>
         <Label>Scope</Label>
         <Text>Value</Text>
+      </Badge>
+    </StoryBackground>
+  ),
+};
+
+export const WithIcon: Story = {
+  render: (props, context) => (
+    <StoryBackground color={props.color} theme={context.globals.theme}>
+      <Badge {...props}>
+        <IconAI />
+        AI-Vorschlag
       </Badge>
     </StoryBackground>
   ),
