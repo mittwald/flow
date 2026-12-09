@@ -31,6 +31,7 @@ const targets: Record<string, string[]> = {
     "AccentBox",
   ],
   "tooltip-trigger-delay-type": ["TooltipTrigger"],
+  "select-exclude-from-tab-order-removed": ["Select"],
   "modal-unsaved-changes-confirmation": ["Modal"],
   // `flags` never reached the remote package; the provider replacing it does.
   "flags-to-component-defaults-provider": ["flags"],

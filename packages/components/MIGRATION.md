@@ -78,6 +78,29 @@ colored. Around text that carries a status (`danger`, `warning`, `info`,
 
 ---
 
+<a id="select-exclude-from-tab-order-removed"></a>
+
+## Select no longer accepts excludeFromTabOrder
+
+**Since `1.8.20`** · migration · manual change · also applies to
+`@mittwald/flow-remote-react-components`
+
+`Select` no longer accepts `excludeFromTabOrder`. React Aria removed the prop
+from `AriaSelectProps` in react-aria-components 1.23.0, because `Select` never
+supported it. Passing it had no effect, so deleting it changes nothing at
+runtime — it only clears the type error.
+
+```diff
+- <Select excludeFromTabOrder>
++ <Select>
+```
+
+**Apply:** Delete every `excludeFromTabOrder` prop on `Select`. It never had an
+effect: react-aria did not support it on `Select` and removed it from the props
+type in react-aria-components 1.23.0. Removing it changes nothing at runtime.
+
+---
+
 <a id="blur-token-levels"></a>
 
 ## Blur token: two levels replace the single `--blur`
