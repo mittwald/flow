@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.21](https://github.com/mittwald/flow/compare/1.8.20...1.8.21) (2026-12-09)
+
+### Build System
+
+* **deps:** update React Aria to react-aria-components 1.23.0 ([#3797](https://github.com/mittwald/flow/issues/3797)) ([0d45a09](https://github.com/mittwald/flow/commit/0d45a09650e2ca4503ced8873ed184bd371c0bce))
+
 ## [1.8.20](https://github.com/mittwald/flow/compare/1.8.19...1.8.20) (2026-12-09)
 
 **Note:** Version bump only for package @mittwald/flow-remote-vue-components
