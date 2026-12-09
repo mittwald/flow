@@ -3,6 +3,19 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.9.0-next.16](https://github.com/mittwald/flow/compare/1.9.0-next.15...1.9.0-next.16) (2026-12-09)
+
+### Features
+
+* **Navigation:** support an ItemAction on navigation items ([4e25470](https://github.com/mittwald/flow/commit/4e2547078879fe92b1d56b6ce89e97ea3f9d02f0))
+
+### Tests
+
+* **Navigation:** gate item actions to 1.9.0-next.15 ([04c74a1](https://github.com/mittwald/flow/commit/04c74a126f9776df5a24c6b73a8b557c23e74da9))
+* **Navigation:** gate item actions to 1.9.0-next.6, update baselines ([c25d217](https://github.com/mittwald/flow/commit/c25d2178532aebe9c0cc50272791c7b49500da49))
+* **Navigation:** wait for the focus before the item-action screenshots ([351f114](https://github.com/mittwald/flow/commit/351f114c99346e9862062c0d407c95cbb85f7a5f))
+* update visual regression screenshots ([2245225](https://github.com/mittwald/flow/commit/2245225012f1d2e93613549a520968628ed9ece4))
+
 ## [1.9.0-next.15](https://github.com/mittwald/flow/compare/1.9.0-next.14...1.9.0-next.15) (2026-12-09)
 
 ### Features
