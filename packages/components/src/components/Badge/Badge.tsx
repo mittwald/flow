@@ -149,6 +149,19 @@ export const Badge = flowComponent("Badge", (props) => {
     },
   };
 
+  const contentPropsContext: PropsContext = {
+    Icon: {
+      className: styles.icon,
+      size: "s",
+    },
+  };
+
+  const content = (
+    <PropsContextProvider props={contentPropsContext}>
+      {children}
+    </PropsContextProvider>
+  );
+
   return (
     <PropsContextProvider props={propsContext}>
       {/* The badge is one skeleton surface, its content draws none. */}
@@ -159,7 +172,7 @@ export const Badge = flowComponent("Badge", (props) => {
           ref={ref}
           inert={isSkeleton || undefined}
         >
-          {!onPress && <span className={styles.content}>{children}</span>}
+          {!onPress && <span className={styles.content}>{content}</span>}
           {onPress && (
             <Button
               isDisabled={isDisabled}
@@ -167,7 +180,7 @@ export const Badge = flowComponent("Badge", (props) => {
               className={styles.button}
               onPress={onPress}
             >
-              {children}
+              {content}
             </Button>
           )}
 
