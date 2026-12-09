@@ -3,6 +3,35 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.9.0-next.15](https://github.com/mittwald/flow/compare/1.9.0-next.14...1.9.0-next.15) (2026-12-09)
+
+### Features
+
+* **Badge:** allow a leading icon ([1e640e8](https://github.com/mittwald/flow/commit/1e640e803bde022ad8b4240b689d331ee144fe15)), closes [#3599](https://github.com/mittwald/flow/issues/3599)
+
+### Miscellaneous Chores
+
+* drop the internal home repo from lotse.json ([fec0845](https://github.com/mittwald/flow/commit/fec08454ac11bcf2d06f9f86bf1cb71f69d63f3d))
+
+### Tests
+
+* update visual regression screenshots ([f7ef447](https://github.com/mittwald/flow/commit/f7ef447ee1278d335862431eb351d0fa7f75a4bd))
+
+### Build System
+
+* **deps:** bump the actions group across 1 directory with 7 updates ([#3757](https://github.com/mittwald/flow/issues/3757)) ([d830df8](https://github.com/mittwald/flow/commit/d830df8670675c5b33ed5d66c4818d4db368f712))
+
+## [1.8.19](https://github.com/mittwald/flow/compare/1.9.0-next.13...1.8.19) (2026-12-08)
+
+### Miscellaneous Chores
+
+* add lotse.json for lotse reviews ([25b07b4](https://github.com/mittwald/flow/commit/25b07b41ab7e6db4b7ba0276a2669893b86ea58d))
+* **release:** bump version to 1.8.19 ([e457282](https://github.com/mittwald/flow/commit/e457282b8b9d271156b2eb5c03fc367188fdf28e))
+
+### Tests
+
+* **visual:** update the darwin baselines ([4a96219](https://github.com/mittwald/flow/commit/4a962198d2295e795d017f3705280de41eb0fa08))
+
 ## [1.9.0-next.14](https://github.com/mittwald/flow/compare/1.9.0-next.13...1.9.0-next.14) (2026-12-08)
 
 ### Code Refactoring

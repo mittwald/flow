@@ -3,6 +3,26 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.9.0-next.15](https://github.com/mittwald/flow/compare/1.9.0-next.14...1.9.0-next.15) (2026-12-09)
+
+### Features
+
+* **Badge:** allow a leading icon ([1e640e8](https://github.com/mittwald/flow/commit/1e640e803bde022ad8b4240b689d331ee144fe15)), closes [#3599](https://github.com/mittwald/flow/issues/3599)
+
+### Tests
+
+* update visual regression screenshots ([f7ef447](https://github.com/mittwald/flow/commit/f7ef447ee1278d335862431eb351d0fa7f75a4bd))
+
+## [1.8.19](https://github.com/mittwald/flow/compare/1.9.0-next.13...1.8.19) (2026-12-08)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.8.19 ([e457282](https://github.com/mittwald/flow/commit/e457282b8b9d271156b2eb5c03fc367188fdf28e))
+
+### Tests
+
+* **visual:** update the darwin baselines ([4a96219](https://github.com/mittwald/flow/commit/4a962198d2295e795d017f3705280de41eb0fa08))
+
 ## [1.9.0-next.14](https://github.com/mittwald/flow/compare/1.9.0-next.13...1.9.0-next.14) (2026-12-08)
 
 **Note:** Version bump only for package @mittwald/flow-remote-react-components
