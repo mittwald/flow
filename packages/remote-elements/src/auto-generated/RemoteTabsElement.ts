@@ -27,6 +27,7 @@ export class RemoteTabsElement extends FlowRemoteElement<RemoteTabsElementProps>
       lang: {},
       orientation: {},
       selectedKey: {},
+      shouldFocusWrap: {},
       slot: {},
       suppressHydrationWarning: {},
       translate: {},

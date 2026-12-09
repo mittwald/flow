@@ -13,7 +13,11 @@ import PopoverContentView from "@/views/PopoverContentView";
 
 export interface PopoverProps
   extends
-    PropsWithChildren<Omit<Aria.PopoverProps, "children" | "ref">>,
+    PropsWithChildren<
+      // restoreFocus takes a ref or a callback, neither of which crosses the
+      // remote boundary.
+      Omit<Aria.PopoverProps, "children" | "ref" | "restoreFocus">
+    >,
     FlowComponentProps<HTMLDivElement> {
   /**
    * Whether the popover should display a tip, pointing towards the trigger
