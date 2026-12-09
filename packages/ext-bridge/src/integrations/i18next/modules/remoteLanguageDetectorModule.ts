@@ -6,6 +6,7 @@ export const remoteLanguageDetectorModule =
   (): LanguageDetectorAsyncModule => ({
     type: "languageDetector",
     async: true,
+    callbackApi: false,
     detect: async () => {
       if (isBrowser) {
         const config = await getConfig();
