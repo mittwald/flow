@@ -1,38 +1,43 @@
 import {
   AccentBox,
-  ColumnLayout,
+  Button,
   Flex,
   Heading,
-  IconMittwald,
   Link,
   Section,
   Text,
 } from "@mittwald/flow-react-components";
 
-<AccentBox backgroundColor="gradient-navy">
-  <ColumnLayout m={[1, 1]}>
-    <Section>
-      <Heading size="l">Gestalte mit Flow</Heading>
-      <Text>
-        Flow bündelt Komponenten, Templates und Richtlinien
-        in einem Design System. So entstehen Oberflächen,
-        die <strong>einheitlich</strong> aussehen und{" "}
-        <strong>barrierefrei</strong> funktionieren, im
-        mStudio und in jeder Extension.
-      </Text>
-      <Link href="/">Flow entdecken</Link>
-    </Section>
-    <AccentBox
-      backgroundImage="https://flow.mittwald.de/assets/overview-band.webp"
-      color="light-static"
-      aspectRatio={1}
-    >
-      <Flex justify="end" grow>
-        <IconMittwald size="l" color="light-static" />
-      </Flex>
-    </AccentBox>
-  </ColumnLayout>
-  <Link slot="action" href="/">
-    Flow entdecken
+<AccentBox backgroundColor="gradient-salmon">
+  <Flex
+    align="center"
+    justify="space-between"
+    wrap="wrap"
+    gap="m"
+  >
+    <Flex grow>
+      <Section>
+        <Heading size="l">
+          Entwickle deine eigene Extension
+        </Heading>
+        <Text>
+          Entwickle <strong>eigene Features</strong>,
+          optimiere deine Workflows und teile deine Ideen
+          mit der Community. Deiner Kreativität sind keine
+          Grenzen gesetzt!
+        </Text>
+      </Section>
+    </Flex>
+    <Link href="https://www.mittwald.de/lp/contributoren-marktplatz">
+      <Button color="dark" variant="outline">
+        Contributor werden
+      </Button>
+    </Link>
+  </Flex>
+  <Link
+    slot="action"
+    href="https://www.mittwald.de/lp/contributoren-marktplatz"
+  >
+    Contributor werden
   </Link>
 </AccentBox>;

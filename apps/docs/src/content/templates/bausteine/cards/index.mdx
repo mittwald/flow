@@ -2,7 +2,7 @@
 title: Cards
 description:
   Bewährte Kompositionen aus einer AccentBox und ihrem Inhalt für wiederkehrende
-  Anwendungsfälle wie Kennzahlen, Werbung, Hinweise und Einstiege.
+  Anwendungsfälle wie Kennzahlen, Werbung und Hinweise.
 ---
 
 <LiveCodeEditor example="info-card-feedback" editorCollapsed />
@@ -19,8 +19,6 @@ ihrem Zweck aus.
   [Dashboard](/templates/seiten/dashboard).
 - **[Promo Card](#promo-card)** bewirbt ein Angebot oder eine Funktion.
 - **[Info Card](#info-card)** gibt einen ergänzenden Hinweis oder Tipp.
-- **[Teaser Card](#teaser-card)** ist als Einstieg in eine untergeordnete Seite
-  gedacht.
 
 ---
 
@@ -61,12 +59,11 @@ in einer Reihe auf einem [Dashboard](/templates/seiten/dashboard).
 Die Promo Card bewirbt ein Angebot oder eine Funktion und fordert zu einer
 Aktion auf.
 
-- **Hintergrund:** ein Gradient, etwa `gradient-navy`. Der Gradient zieht die
+- **Hintergrund:** ein Gradient, etwa `gradient-salmon`. Der Gradient zieht die
   meiste Aufmerksamkeit auf sich, damit die Card auf der Seite hervorsticht.
 - **Inhalt:** Hebe einzelne Wörter im Text mit `<strong>` hervor. Fordere Nutzer
   mit einem [Link](/components/navigation/link) oder einem
-  [Button](/components/actions/button) zu einer Aktion auf. Ein Bild daneben,
-  etwa als AccentBox mit `backgroundImage`, illustriert das Angebot.
+  [Button](/components/actions/button) zu einer Aktion auf.
 - **Navigation:** Ein Link mit `slot="action"` macht die ganze Card klickbar.
 
 <LiveCodeEditor example="promo-card" editorCollapsed />
@@ -84,24 +81,9 @@ auf. Für kritische Informationen, die Nutzer nicht übersehen dürfen, nutze ei
 - **Inhalt:** Halte dich kurz. Ein [Icon](/components/content/icon) in der
   Heading verdeutlicht das Thema. Verlinke weiterführende Informationen mit
   einem [Link](/components/navigation/link).
+- **Grafik (optional):** Eine Linien-Grafik rechts im Hintergrund gibt der Card
+  ein Motiv zum Thema. Färbe sie mit dem Token
+  `--decorative-<farbe>--color--quiet--200`, damit sie im Light und Dark Mode
+  zurückhaltend bleibt.
 
 <LiveCodeEditor example="info-card" editorCollapsed />
-
----
-
-# Teaser Card
-
-Die Teaser Card ist als Einstieg in eine untergeordnete Seite gedacht, etwa eine
-Detailseite.
-
-- **Hintergrund:** ein Bild über `backgroundImage`. Das Bild zieht viel
-  Aufmerksamkeit auf sich. Wähle `color` so, dass der Inhalt auf dem Bild
-  ausreichend Kontrast hat.
-- **Inhalt:** Ein kleines Bild wie ein Logo, eine Heading und ein kurzer Text
-  machen neugierig auf die weiterführende Seite.
-- **Navigation:** Ein [Link](/components/navigation/link) mit `slot="action"`
-  macht die ganze Card klickbar und führt zur weiterführenden Seite. Ein
-  [Button](/components/actions/button) kann eine zweite Aktion auslösen, etwa
-  das Installieren. Er bleibt neben der klickbaren Card bedienbar.
-
-<LiveCodeEditor example="teaser-card" editorCollapsed />
