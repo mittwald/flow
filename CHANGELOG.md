@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.24](https://github.com/mittwald/flow/compare/1.8.23...1.8.24) (2026-12-10)
+
+### Bug Fixes
+
+* **docs:** render the footer logo in the highlight color ([#3810](https://github.com/mittwald/flow/issues/3810)) ([0debc6b](https://github.com/mittwald/flow/commit/0debc6b428c2e1b54b17c6a15ab1420d850bdc84))
+
 ## [1.8.23](https://github.com/mittwald/flow/compare/1.8.22...1.8.23) (2026-12-10)
 
 ### Build System
