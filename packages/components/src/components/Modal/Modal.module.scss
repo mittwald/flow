@@ -9,6 +9,11 @@
     [role="dialog"] {
       width: inherit;
       max-width: var(--modal--size--#{$size});
+      transition: max-width var(--transition--duration--fast) ease-out;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
     }
   }
 }
