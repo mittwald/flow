@@ -27,4 +27,17 @@ import { IconBulb } from "@tabler/icons-react";
       Zur API-Dokumentation
     </Link>
   </Section>
+  <div
+    aria-hidden
+    style={{
+      position: "absolute",
+      inset:
+        "var(--accent-box--padding) var(--accent-box--padding) var(--accent-box--padding) auto",
+      zIndex: -1,
+      width: "clamp(160px, 35%, 320px)",
+      backgroundColor:
+        "var(--decorative-blue--color--quiet--200)",
+      mask: "url(/assets/dataBlocks.svg) no-repeat right center / contain",
+    }}
+  />
 </AccentBox>;

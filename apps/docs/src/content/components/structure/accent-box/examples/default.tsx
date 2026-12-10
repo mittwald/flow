@@ -27,4 +27,17 @@ import { IconMessage } from "@tabler/icons-react";
       Feedback zu Flow geben
     </Link>
   </Section>
+  <div
+    aria-hidden
+    style={{
+      position: "absolute",
+      inset:
+        "var(--accent-box--padding) var(--accent-box--padding) var(--accent-box--padding) auto",
+      zIndex: -1,
+      width: "clamp(160px, 35%, 320px)",
+      backgroundColor:
+        "var(--decorative-navy--color--quiet--200)",
+      mask: "url(/assets/activityLayers.svg) no-repeat right center / contain",
+    }}
+  />
 </AccentBox>;
