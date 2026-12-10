@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.9.0](https://github.com/mittwald/flow/compare/1.9.0-next.19...1.9.0) (2026-12-10)
+
+### Miscellaneous Chores
+
+* **sync:** take the stable changelogs from main ([14e6472](https://github.com/mittwald/flow/commit/14e6472b3b107d3e8df86810cdfb334442241409))
+
 ## [1.8.21](https://github.com/mittwald/flow/compare/1.8.20...1.8.21) (2026-12-09)
 
 **Note:** Version bump only for package @mittwald/flow-core
