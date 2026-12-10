@@ -3,152 +3,97 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
-## [1.9.0-next.19](https://github.com/mittwald/flow/compare/1.9.0-next.18...1.9.0-next.19) (2026-12-09)
+## [1.8.21](https://github.com/mittwald/flow/compare/1.8.20...1.8.21) (2026-12-09)
 
 **Note:** Version bump only for package @mittwald/flow-design-tokens
 
-## [1.9.0-next.18](https://github.com/mittwald/flow/compare/1.9.0-next.17...1.9.0-next.18) (2026-12-09)
+## [1.8.20](https://github.com/mittwald/flow/compare/1.8.19...1.8.20) (2026-12-09)
 
 ### Styles
 
 * **Badge:** use neutral text on all badges ([#3790](https://github.com/mittwald/flow/issues/3790)) ([e0e85fe](https://github.com/mittwald/flow/commit/e0e85fe553ab4973c3c7e5725df1a11b9f54c79a))
 
-## [1.9.0-next.17](https://github.com/mittwald/flow/compare/1.9.0-next.16...1.9.0-next.17) (2026-12-09)
-
-### Features
-
-* **design-tokens:** give disabled its own semantic roles ([69d0b7e](https://github.com/mittwald/flow/commit/69d0b7eeaa03460a9d5f56f044de0b8d08fc32cd))
-
-### Code Refactoring
-
-* **design-tokens:** name disabled roles by step ([022cdff](https://github.com/mittwald/flow/commit/022cdff16b3b746cc074c0c42485c64a46f583c7))
-
-## [1.9.0-next.16](https://github.com/mittwald/flow/compare/1.9.0-next.15...1.9.0-next.16) (2026-12-09)
+## [1.8.19](https://github.com/mittwald/flow/compare/1.8.18...1.8.19) (2026-12-08)
 
 **Note:** Version bump only for package @mittwald/flow-design-tokens
 
-## [1.9.0-next.15](https://github.com/mittwald/flow/compare/1.9.0-next.14...1.9.0-next.15) (2026-12-09)
+## [1.8.18](https://github.com/mittwald/flow/compare/1.8.17...1.8.18) (2026-12-08)
 
 **Note:** Version bump only for package @mittwald/flow-design-tokens
 
-## [1.9.0-next.14](https://github.com/mittwald/flow/compare/1.9.0-next.13...1.9.0-next.14) (2026-12-08)
+## [1.8.17](https://github.com/mittwald/flow/compare/1.8.16...1.8.17) (2026-12-08)
 
 **Note:** Version bump only for package @mittwald/flow-design-tokens
 
-## [1.9.0-next.13](https://github.com/mittwald/flow/compare/1.9.0-next.12...1.9.0-next.13) (2026-12-08)
+## [1.8.16](https://github.com/mittwald/flow/compare/1.8.15...1.8.16) (2026-12-07)
 
 **Note:** Version bump only for package @mittwald/flow-design-tokens
 
-## [1.9.0-next.12](https://github.com/mittwald/flow/compare/1.9.0-next.11...1.9.0-next.12) (2026-12-08)
-
-### Features
-
-* **CodeEditor:** style linter diagnostics with Flow tokens ([beced0c](https://github.com/mittwald/flow/commit/beced0cb7fc322c88cb62f006955a89d37adcb26))
-
-### Tests
-
-* **design-tokens:** rate CodeEditor lint colors in the contrast audit ([5686299](https://github.com/mittwald/flow/commit/5686299c1768a707d6705534cc016788fb43fddb))
-
-## [1.9.0-next.11](https://github.com/mittwald/flow/compare/1.9.0-next.10...1.9.0-next.11) (2026-12-08)
+## [1.8.15](https://github.com/mittwald/flow/compare/1.8.14...1.8.15) (2026-12-07)
 
 **Note:** Version bump only for package @mittwald/flow-design-tokens
 
-## [1.9.0-next.10](https://github.com/mittwald/flow/compare/1.9.0-next.9...1.9.0-next.10) (2026-12-08)
+## [1.8.14](https://github.com/mittwald/flow/compare/1.8.13...1.8.14) (2026-12-07)
 
-### Features
+### Bug Fixes
 
-* **AlertBadge:** support onPress like Badge ([f613aaa](https://github.com/mittwald/flow/commit/f613aaa28950dddc70988def7a0789f911cd94e9)), closes [#3744](https://github.com/mittwald/flow/issues/3744)
+* **InlineCode:** size relative to the surrounding text ([#3775](https://github.com/mittwald/flow/issues/3775)) ([041faf3](https://github.com/mittwald/flow/commit/041faf3484dffa560900a0f883b1e8edbe2db186))
 
-## [1.9.0-next.9](https://github.com/mittwald/flow/compare/1.9.0-next.8...1.9.0-next.9) (2026-12-08)
+## [1.8.13](https://github.com/mittwald/flow/compare/1.8.12...1.8.13) (2026-12-07)
 
-### Features
+### Bug Fixes
 
-* **ThemeScope:** render a page section in a fixed theme ([87dd24b](https://github.com/mittwald/flow/commit/87dd24ba59ca7d0942719fbf29808262c656eeba)), closes [#3643](https://github.com/mittwald/flow/issues/3643)
+* **Button:** cut the CounterBadge out instead of ringing it ([#3771](https://github.com/mittwald/flow/issues/3771)) ([54e8d21](https://github.com/mittwald/flow/commit/54e8d211a61a25c2c208b078a49d2777563659e4))
 
-## [1.9.0-next.8](https://github.com/mittwald/flow/compare/1.9.0-next.7...1.9.0-next.8) (2026-12-07)
-
-**Note:** Version bump only for package @mittwald/flow-design-tokens
-
-## [1.9.0-next.7](https://github.com/mittwald/flow/compare/1.9.0-next.6...1.9.0-next.7) (2026-12-07)
-
-### Features
-
-* **Badge:** support the brand gradients ([cbb3837](https://github.com/mittwald/flow/commit/cbb38377406f325cc2e5139dee10df6b3766d81f)), closes [#3679](https://github.com/mittwald/flow/issues/3679)
-
-## [1.9.0-next.6](https://github.com/mittwald/flow/compare/1.9.0-next.5...1.9.0-next.6) (2026-12-07)
+## [1.8.12](https://github.com/mittwald/flow/compare/1.8.11...1.8.12) (2026-12-07)
 
 **Note:** Version bump only for package @mittwald/flow-design-tokens
 
-## [1.9.0-next.5](https://github.com/mittwald/flow/compare/1.8.15...1.9.0-next.5) (2026-12-07)
-
-## [1.9.0-next.4](https://github.com/mittwald/flow/compare/1.8.5...1.9.0-next.4) (2026-12-07)
-
-### Miscellaneous Chores
-
-* **release:** bump version to 1.9.0-next.4 ([fbd359d](https://github.com/mittwald/flow/commit/fbd359dc042ca3e00e2963d3daf5ac1210b216ed))
-
-## [1.9.0-next.3](https://github.com/mittwald/flow/compare/1.8.2...1.9.0-next.3) (2026-12-07)
-
-### Miscellaneous Chores
-
-* **release:** bump version to 1.9.0-next.3 ([1365274](https://github.com/mittwald/flow/commit/136527442d03a15cb4c7ef5a67d5b33e45462923))
-
-## [1.9.0-next.2](https://github.com/mittwald/flow/compare/1.8.1...1.9.0-next.2) (2026-12-07)
-
-### Miscellaneous Chores
-
-* **release:** bump version to 1.9.0-next.2 ([b4de8b0](https://github.com/mittwald/flow/commit/b4de8b0f2e7cc0f49ea34a64aa3075e088b9d795))
-
-## [1.9.0-next.1](https://github.com/mittwald/flow/compare/1.9.0-next.0...1.9.0-next.1) (2026-12-04)
-
-### Miscellaneous Chores
-
-* **release:** bump version to 1.9.0-next.1 ([3aa2655](https://github.com/mittwald/flow/commit/3aa265524fc938f604fe27f1fd525bef2100d754))
-
-## [1.9.0-next.0](https://github.com/mittwald/flow/compare/1.8.0...1.9.0-next.0) (2026-12-03)
-
-### Miscellaneous Chores
-
-* **release:** bump version to 1.9.0-next.0 ([4338e40](https://github.com/mittwald/flow/commit/4338e40824ab470ffe133b28710c3ebdcbb95ca7))
-
-## [1.9.0-next.4](https://github.com/mittwald/flow/compare/1.9.0-next.3...1.9.0-next.4) (2026-12-07)
+## [1.8.11](https://github.com/mittwald/flow/compare/1.8.10...1.8.11) (2026-12-07)
 
 **Note:** Version bump only for package @mittwald/flow-design-tokens
 
-## [1.9.0-next.3](https://github.com/mittwald/flow/compare/1.8.2...1.9.0-next.3) (2026-12-07)
-
-## [1.9.0-next.2](https://github.com/mittwald/flow/compare/1.8.1...1.9.0-next.2) (2026-12-07)
-
-### Miscellaneous Chores
-
-* **release:** bump version to 1.9.0-next.2 ([b4de8b0](https://github.com/mittwald/flow/commit/b4de8b0f2e7cc0f49ea34a64aa3075e088b9d795))
-
-## [1.9.0-next.1](https://github.com/mittwald/flow/compare/1.9.0-next.0...1.9.0-next.1) (2026-12-04)
-
-### Miscellaneous Chores
-
-* **release:** bump version to 1.9.0-next.1 ([3aa2655](https://github.com/mittwald/flow/commit/3aa265524fc938f604fe27f1fd525bef2100d754))
-
-## [1.9.0-next.0](https://github.com/mittwald/flow/compare/1.8.0...1.9.0-next.0) (2026-12-03)
-
-### Miscellaneous Chores
-
-* **release:** bump version to 1.9.0-next.0 ([4338e40](https://github.com/mittwald/flow/commit/4338e40824ab470ffe133b28710c3ebdcbb95ca7))
-
-## [1.9.0-next.2](https://github.com/mittwald/flow/compare/1.9.0-next.1...1.9.0-next.2) (2026-12-07)
+## [1.8.10](https://github.com/mittwald/flow/compare/1.8.9...1.8.10) (2026-12-07)
 
 **Note:** Version bump only for package @mittwald/flow-design-tokens
 
-## [1.9.0-next.1](https://github.com/mittwald/flow/compare/1.9.0-next.0...1.9.0-next.1) (2026-12-04)
+## [1.8.9](https://github.com/mittwald/flow/compare/1.8.8...1.8.9) (2026-12-07)
 
 **Note:** Version bump only for package @mittwald/flow-design-tokens
 
-## [1.9.0-next.0](https://github.com/mittwald/flow/compare/1.8.0-next.8...1.9.0-next.0) (2026-12-03)
+## [1.8.8](https://github.com/mittwald/flow/compare/1.8.7...1.8.8) (2026-12-07)
 
-### Miscellaneous Chores
+**Note:** Version bump only for package @mittwald/flow-design-tokens
 
-* **release:** bump version to 1.8.0 ([3d4e427](https://github.com/mittwald/flow/commit/3d4e427193ed89c8332419178bf50c2dc8063c73))
-* **sync:** take the stable changelogs from main ([df0d3cd](https://github.com/mittwald/flow/commit/df0d3cd152418cc40db9e3b3f3cb8a2fc45a8401))
+## [1.8.7](https://github.com/mittwald/flow/compare/1.8.6...1.8.7) (2026-12-07)
+
+**Note:** Version bump only for package @mittwald/flow-design-tokens
+
+## [1.8.6](https://github.com/mittwald/flow/compare/1.8.5...1.8.6) (2026-12-07)
+
+### Bug Fixes
+
+* **components:** hover avatars and image buttons like AccentBox ([#3762](https://github.com/mittwald/flow/issues/3762)) ([eda5c30](https://github.com/mittwald/flow/commit/eda5c3047b6b88f71a206bef718354be4ace312e))
+
+## [1.8.5](https://github.com/mittwald/flow/compare/1.8.4...1.8.5) (2026-12-07)
+
+**Note:** Version bump only for package @mittwald/flow-design-tokens
+
+## [1.8.4](https://github.com/mittwald/flow/compare/1.8.3...1.8.4) (2026-12-07)
+
+**Note:** Version bump only for package @mittwald/flow-design-tokens
+
+## [1.8.3](https://github.com/mittwald/flow/compare/1.8.2...1.8.3) (2026-12-07)
+
+**Note:** Version bump only for package @mittwald/flow-design-tokens
+
+## [1.8.2](https://github.com/mittwald/flow/compare/1.8.1...1.8.2) (2026-12-07)
+
+**Note:** Version bump only for package @mittwald/flow-design-tokens
+
+## [1.8.1](https://github.com/mittwald/flow/compare/1.8.0...1.8.1) (2026-12-07)
+
+**Note:** Version bump only for package @mittwald/flow-design-tokens
 
 ## [1.8.0](https://github.com/mittwald/flow/compare/1.8.0-next.8...1.8.0) (2026-12-03)
 

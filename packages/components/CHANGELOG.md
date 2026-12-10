@@ -3,207 +3,126 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
-## [1.9.0-next.19](https://github.com/mittwald/flow/compare/1.9.0-next.18...1.9.0-next.19) (2026-12-09)
-
 ## [1.8.21](https://github.com/mittwald/flow/compare/1.8.20...1.8.21) (2026-12-09)
-
-### Miscellaneous Chores
-
-* **release:** bump version to 1.8.21 ([13591a7](https://github.com/mittwald/flow/commit/13591a76e2cd796a8f04f67d9b6ba1d8eb7fe92e))
 
 ### Build System
 
 * **deps:** update React Aria to react-aria-components 1.23.0 ([#3797](https://github.com/mittwald/flow/issues/3797)) ([0d45a09](https://github.com/mittwald/flow/commit/0d45a09650e2ca4503ced8873ed184bd371c0bce))
 
-## [1.8.20](https://github.com/mittwald/flow/compare/1.9.0-next.17...1.8.20) (2026-12-09)
-
-### Miscellaneous Chores
-
-* **release:** bump version to 1.8.20 ([c1b9912](https://github.com/mittwald/flow/commit/c1b9912438a42a448ef09f44077424086c9bb012))
-
-## [1.9.0-next.18](https://github.com/mittwald/flow/compare/1.9.0-next.17...1.9.0-next.18) (2026-12-09)
+## [1.8.20](https://github.com/mittwald/flow/compare/1.8.19...1.8.20) (2026-12-09)
 
 **Note:** Version bump only for package @mittwald/flow-react-components
 
-## [1.9.0-next.17](https://github.com/mittwald/flow/compare/1.9.0-next.16...1.9.0-next.17) (2026-12-09)
-
-### Bug Fixes
-
-* **MenuItem:** gray out the selection icon of a disabled item ([8e6907d](https://github.com/mittwald/flow/commit/8e6907dca2170bdeb136e958d85d6c7109639fb5))
-
-## [1.9.0-next.16](https://github.com/mittwald/flow/compare/1.9.0-next.15...1.9.0-next.16) (2026-12-09)
-
-### Features
-
-* **Navigation:** support an ItemAction on navigation items ([4e25470](https://github.com/mittwald/flow/commit/4e2547078879fe92b1d56b6ce89e97ea3f9d02f0))
-
-## [1.9.0-next.15](https://github.com/mittwald/flow/compare/1.9.0-next.14...1.9.0-next.15) (2026-12-09)
-
-### Features
-
-* **Badge:** allow a leading icon ([1e640e8](https://github.com/mittwald/flow/commit/1e640e803bde022ad8b4240b689d331ee144fe15)), closes [#3599](https://github.com/mittwald/flow/issues/3599)
-
-## [1.9.0-next.14](https://github.com/mittwald/flow/compare/1.9.0-next.13...1.9.0-next.14) (2026-12-08)
+## [1.8.19](https://github.com/mittwald/flow/compare/1.8.18...1.8.19) (2026-12-08)
 
 ### Code Refactoring
 
 * **Notification:** register as flowComponent ([#3695](https://github.com/mittwald/flow/issues/3695)) ([8e69201](https://github.com/mittwald/flow/commit/8e692012a64cb47077cb79ebd5f223489e179abd))
 
-## [1.8.18](https://github.com/mittwald/flow/compare/1.9.0-next.12...1.8.18) (2026-12-08)
-
-### Miscellaneous Chores
-
-* **release:** bump version to 1.8.18 ([b4816ad](https://github.com/mittwald/flow/commit/b4816ad8d4e3f4b83784c79a0690c34111d1798c))
-
-## [1.9.0-next.13](https://github.com/mittwald/flow/compare/1.9.0-next.12...1.9.0-next.13) (2026-12-08)
+## [1.8.18](https://github.com/mittwald/flow/compare/1.8.17...1.8.18) (2026-12-08)
 
 **Note:** Version bump only for package @mittwald/flow-react-components
 
-## [1.9.0-next.12](https://github.com/mittwald/flow/compare/1.9.0-next.11...1.9.0-next.12) (2026-12-08)
-
-### Features
-
-* **CodeEditor:** style linter diagnostics with Flow tokens ([beced0c](https://github.com/mittwald/flow/commit/beced0cb7fc322c88cb62f006955a89d37adcb26))
-
-## [1.9.0-next.11](https://github.com/mittwald/flow/compare/1.9.0-next.10...1.9.0-next.11) (2026-12-08)
+## [1.8.17](https://github.com/mittwald/flow/compare/1.8.16...1.8.17) (2026-12-08)
 
 ### Bug Fixes
 
 * **List:** restore date range filters from settings ([#3786](https://github.com/mittwald/flow/issues/3786)) ([3398515](https://github.com/mittwald/flow/commit/3398515a64333d884896ea6bc976771fe8d9df47))
 
-## [1.8.16](https://github.com/mittwald/flow/compare/1.9.0-next.7...1.8.16) (2026-12-07)
-
-### Miscellaneous Chores
-
-* **release:** bump version to 1.8.16 ([35a1b16](https://github.com/mittwald/flow/commit/35a1b1639db3269d12fe4e069647b53ecccd9e99))
-
-## [1.9.0-next.10](https://github.com/mittwald/flow/compare/1.9.0-next.9...1.9.0-next.10) (2026-12-08)
-
-### Features
-
-* **AlertBadge:** support onPress like Badge ([f613aaa](https://github.com/mittwald/flow/commit/f613aaa28950dddc70988def7a0789f911cd94e9)), closes [#3744](https://github.com/mittwald/flow/issues/3744)
-
-## [1.9.0-next.9](https://github.com/mittwald/flow/compare/1.9.0-next.8...1.9.0-next.9) (2026-12-08)
-
-### Features
-
-* **ThemeScope:** render a page section in a fixed theme ([87dd24b](https://github.com/mittwald/flow/commit/87dd24ba59ca7d0942719fbf29808262c656eeba)), closes [#3643](https://github.com/mittwald/flow/issues/3643)
-
-### Bug Fixes
-
-* **ThemeScope:** apply the high-contrast border override inside theme scopes ([8ff043e](https://github.com/mittwald/flow/commit/8ff043ea25269abdc45dfabeeb3b15f39643fb83))
-
-## [1.9.0-next.8](https://github.com/mittwald/flow/compare/1.9.0-next.7...1.9.0-next.8) (2026-12-07)
+## [1.8.16](https://github.com/mittwald/flow/compare/1.8.15...1.8.16) (2026-12-07)
 
 ### Bug Fixes
 
 * **FileField:** name and describe the trigger by the field&#x27;s label and description ([#3782](https://github.com/mittwald/flow/issues/3782)) ([dd23be5](https://github.com/mittwald/flow/commit/dd23be5566863ee9982d7715f141232c70adbc32))
 
-## [1.9.0-next.7](https://github.com/mittwald/flow/compare/1.9.0-next.6...1.9.0-next.7) (2026-12-07)
-
-### Features
-
-* **Badge:** support the brand gradients ([cbb3837](https://github.com/mittwald/flow/commit/cbb38377406f325cc2e5139dee10df6b3766d81f)), closes [#3679](https://github.com/mittwald/flow/issues/3679)
-
-## [1.9.0-next.6](https://github.com/mittwald/flow/compare/1.9.0-next.5...1.9.0-next.6) (2026-12-07)
-
-### Features
-
-* **Color:** deprecate in favor of strong and Icon color ([6ac5733](https://github.com/mittwald/flow/commit/6ac5733b67a5f1212f5ff095da6d502ead7504c2)), closes [#3761](https://github.com/mittwald/flow/issues/3761)
-
-## [1.9.0-next.5](https://github.com/mittwald/flow/compare/1.8.15...1.9.0-next.5) (2026-12-07)
-
-## [1.9.0-next.4](https://github.com/mittwald/flow/compare/1.8.5...1.9.0-next.4) (2026-12-07)
+## [1.8.15](https://github.com/mittwald/flow/compare/1.8.14...1.8.15) (2026-12-07)
 
 ### Bug Fixes
 
-* **NumberField:** give the stepper buttons the form control background ([9130a16](https://github.com/mittwald/flow/commit/9130a16b29eba263e9c7531932cfdf91fc20a88f))
+* **Form:** skip native constraint validation by default ([9d6c38b](https://github.com/mittwald/flow/commit/9d6c38b5b7f24f1ec482706b9b1882548bf417ef))
 
-### Miscellaneous Chores
+## [1.8.14](https://github.com/mittwald/flow/compare/1.8.13...1.8.14) (2026-12-07)
 
-* **release:** bump version to 1.9.0-next.4 ([fbd359d](https://github.com/mittwald/flow/commit/fbd359dc042ca3e00e2963d3daf5ac1210b216ed))
+**Note:** Version bump only for package @mittwald/flow-react-components
 
-## [1.9.0-next.3](https://github.com/mittwald/flow/compare/1.8.2...1.9.0-next.3) (2026-12-07)
-
-### Miscellaneous Chores
-
-* **release:** bump version to 1.9.0-next.3 ([1365274](https://github.com/mittwald/flow/commit/136527442d03a15cb4c7ef5a67d5b33e45462923))
-
-## [1.9.0-next.2](https://github.com/mittwald/flow/compare/1.8.1...1.9.0-next.2) (2026-12-07)
+## [1.8.13](https://github.com/mittwald/flow/compare/1.8.12...1.8.13) (2026-12-07)
 
 ### Bug Fixes
 
-* **Markdown:** take the content color of a surrounding surface ([0a178e3](https://github.com/mittwald/flow/commit/0a178e38b46ee34435327ab593f6c8dc03b53405)), closes [#3720](https://github.com/mittwald/flow/issues/3720)
+* **Button:** cut the CounterBadge out instead of ringing it ([#3771](https://github.com/mittwald/flow/issues/3771)) ([54e8d21](https://github.com/mittwald/flow/commit/54e8d211a61a25c2c208b078a49d2777563659e4))
 
-### Miscellaneous Chores
-
-* **release:** bump version to 1.9.0-next.2 ([b4de8b0](https://github.com/mittwald/flow/commit/b4de8b0f2e7cc0f49ea34a64aa3075e088b9d795))
-
-## [1.9.0-next.1](https://github.com/mittwald/flow/compare/1.9.0-next.0...1.9.0-next.1) (2026-12-04)
-
-### Features
-
-* **BigNumber:** support icons before and after the number ([20727ae](https://github.com/mittwald/flow/commit/20727ae07185e812eebb7b3441096b79346ab24c)), closes [#3663](https://github.com/mittwald/flow/issues/3663)
-
-### Miscellaneous Chores
-
-* **release:** bump version to 1.9.0-next.1 ([3aa2655](https://github.com/mittwald/flow/commit/3aa265524fc938f604fe27f1fd525bef2100d754))
-
-## [1.9.0-next.0](https://github.com/mittwald/flow/compare/1.8.0...1.9.0-next.0) (2026-12-03)
-
-### Miscellaneous Chores
-
-* **release:** bump version to 1.9.0-next.0 ([4338e40](https://github.com/mittwald/flow/commit/4338e40824ab470ffe133b28710c3ebdcbb95ca7))
-
-## [1.9.0-next.4](https://github.com/mittwald/flow/compare/1.9.0-next.3...1.9.0-next.4) (2026-12-07)
+## [1.8.12](https://github.com/mittwald/flow/compare/1.8.11...1.8.12) (2026-12-07)
 
 ### Bug Fixes
 
-* **Markdown:** take the content color of a surrounding surface ([0a178e3](https://github.com/mittwald/flow/commit/0a178e38b46ee34435327ab593f6c8dc03b53405)), closes [#3720](https://github.com/mittwald/flow/issues/3720)
-* **NumberField:** give the stepper buttons the form control background ([9130a16](https://github.com/mittwald/flow/commit/9130a16b29eba263e9c7531932cfdf91fc20a88f))
+* **FileField:** keep the hidden file input out of tab order and a11y tree ([#3774](https://github.com/mittwald/flow/issues/3774)) ([4fbb5ff](https://github.com/mittwald/flow/commit/4fbb5ff0909445eee4762aa72e27286ba126ff93))
 
-## [1.9.0-next.3](https://github.com/mittwald/flow/compare/1.8.2...1.9.0-next.3) (2026-12-07)
+## [1.8.11](https://github.com/mittwald/flow/compare/1.8.10...1.8.11) (2026-12-07)
 
-## [1.9.0-next.2](https://github.com/mittwald/flow/compare/1.8.1...1.9.0-next.2) (2026-12-07)
+### Code Refactoring
 
-### Miscellaneous Chores
+* **CartesianChart:** register chart children as flowComponents ([#3706](https://github.com/mittwald/flow/issues/3706)) ([e653bcc](https://github.com/mittwald/flow/commit/e653bccdb6aa45b7cf5ae198a9350f3b3c2b1a82))
 
-* **release:** bump version to 1.9.0-next.2 ([b4de8b0](https://github.com/mittwald/flow/commit/b4de8b0f2e7cc0f49ea34a64aa3075e088b9d795))
+## [1.8.10](https://github.com/mittwald/flow/compare/1.8.9...1.8.10) (2026-12-07)
 
-## [1.9.0-next.1](https://github.com/mittwald/flow/compare/1.9.0-next.0...1.9.0-next.1) (2026-12-04)
+### Code Refactoring
 
-### Features
+* **Tabs:** register Tab and TabTitle as flowComponent ([#3703](https://github.com/mittwald/flow/issues/3703)) ([a891c28](https://github.com/mittwald/flow/commit/a891c28d6d8612ad1d2fa75a58fc4b9dfe6f2935))
 
-* **BigNumber:** support icons before and after the number ([20727ae](https://github.com/mittwald/flow/commit/20727ae07185e812eebb7b3441096b79346ab24c)), closes [#3663](https://github.com/mittwald/flow/issues/3663)
+## [1.8.9](https://github.com/mittwald/flow/compare/1.8.8...1.8.9) (2026-12-07)
 
-### Miscellaneous Chores
+### Bug Fixes
 
-* **release:** bump version to 1.9.0-next.1 ([3aa2655](https://github.com/mittwald/flow/commit/3aa265524fc938f604fe27f1fd525bef2100d754))
+* **Modal:** name the dialog by its title only, or by an IllustratedMessage heading ([46bb9f9](https://github.com/mittwald/flow/commit/46bb9f91211a98e8fd4c1e5865ccd7428ddd3b7e))
 
-## [1.9.0-next.0](https://github.com/mittwald/flow/compare/1.8.0...1.9.0-next.0) (2026-12-03)
+## [1.8.8](https://github.com/mittwald/flow/compare/1.8.7...1.8.8) (2026-12-07)
 
-### Miscellaneous Chores
+### Code Refactoring
 
-* **release:** bump version to 1.9.0-next.0 ([4338e40](https://github.com/mittwald/flow/commit/4338e40824ab470ffe133b28710c3ebdcbb95ca7))
+* **Overlay:** reference the deprecation issue in the plain-FC comments ([229617c](https://github.com/mittwald/flow/commit/229617cbfc09b1d36058db3a11b7c80a32778bd0)), closes [#3428](https://github.com/mittwald/flow/issues/3428)
+* **Overlay:** register OverlayContent as flowComponent ([5db02a6](https://github.com/mittwald/flow/commit/5db02a69ebfc74fb2bdb780652b7187a8a75c4a8)), closes [#3428](https://github.com/mittwald/flow/issues/3428)
 
-## [1.9.0-next.2](https://github.com/mittwald/flow/compare/1.9.0-next.1...1.9.0-next.2) (2026-12-07)
+## [1.8.7](https://github.com/mittwald/flow/compare/1.8.6...1.8.7) (2026-12-07)
+
+### Code Refactoring
+
+* **SkeletonMode:** register as flowComponent ([#3707](https://github.com/mittwald/flow/issues/3707)) ([94d28f8](https://github.com/mittwald/flow/commit/94d28f82c197e4a4059accdb3c52401ccf802a69))
+
+## [1.8.6](https://github.com/mittwald/flow/compare/1.8.5...1.8.6) (2026-12-07)
+
+### Bug Fixes
+
+* **components:** hover avatars and image buttons like AccentBox ([#3762](https://github.com/mittwald/flow/issues/3762)) ([eda5c30](https://github.com/mittwald/flow/commit/eda5c3047b6b88f71a206bef718354be4ace312e))
+
+## [1.8.5](https://github.com/mittwald/flow/compare/1.8.4...1.8.5) (2026-12-07)
+
+### Code Refactoring
+
+* **Truncate:** register as flowComponent ([#3686](https://github.com/mittwald/flow/issues/3686)) ([6168ab7](https://github.com/mittwald/flow/commit/6168ab70111d93d18bc2f8ce13ced8f94ac62ff3))
+
+## [1.8.4](https://github.com/mittwald/flow/compare/1.8.3...1.8.4) (2026-12-07)
+
+### Bug Fixes
+
+* **SkeletonMode:** render empty-link bars in TabNavigation at text height ([#3630](https://github.com/mittwald/flow/issues/3630)) ([8f237dd](https://github.com/mittwald/flow/commit/8f237dd97c635e1cc5abd071b32bcab1be32f85a))
+
+## [1.8.3](https://github.com/mittwald/flow/compare/1.8.2...1.8.3) (2026-12-07)
+
+### Code Refactoring
+
+* **Tooltip:** register Tooltip and TooltipTrigger as flowComponent ([#3704](https://github.com/mittwald/flow/issues/3704)) ([71b6ae7](https://github.com/mittwald/flow/commit/71b6ae759c47d15f0e7659f496765688627e21e0))
+
+## [1.8.2](https://github.com/mittwald/flow/compare/1.8.1...1.8.2) (2026-12-07)
+
+### Code Refactoring
+
+* **LabeledValue:** register as flowComponent ([#3694](https://github.com/mittwald/flow/issues/3694)) ([d030e14](https://github.com/mittwald/flow/commit/d030e144f03621cc50a8bc4b2019cad54801a86d))
+
+## [1.8.1](https://github.com/mittwald/flow/compare/1.8.0...1.8.1) (2026-12-07)
 
 ### Code Refactoring
 
 * **Skeleton:** register as flowComponent ([#3684](https://github.com/mittwald/flow/issues/3684)) ([d50c824](https://github.com/mittwald/flow/commit/d50c824ab62ed5f7615e776fc97c016af338ceb8))
-
-## [1.9.0-next.1](https://github.com/mittwald/flow/compare/1.9.0-next.0...1.9.0-next.1) (2026-12-04)
-
-### Features
-
-* **BigNumber:** support icons before and after the number ([20727ae](https://github.com/mittwald/flow/commit/20727ae07185e812eebb7b3441096b79346ab24c)), closes [#3663](https://github.com/mittwald/flow/issues/3663)
-
-## [1.9.0-next.0](https://github.com/mittwald/flow/compare/1.8.0-next.8...1.9.0-next.0) (2026-12-03)
-
-### Miscellaneous Chores
-
-* **release:** bump version to 1.8.0 ([3d4e427](https://github.com/mittwald/flow/commit/3d4e427193ed89c8332419178bf50c2dc8063c73))
-* **sync:** take the stable changelogs from main ([df0d3cd](https://github.com/mittwald/flow/commit/df0d3cd152418cc40db9e3b3f3cb8a2fc45a8401))
 
 ## [1.8.0](https://github.com/mittwald/flow/compare/1.8.0-next.8...1.8.0) (2026-12-03)
 
