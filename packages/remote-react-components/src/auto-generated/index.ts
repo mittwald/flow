@@ -138,5 +138,7 @@ export * from "./TooltipTrigger";
 export * from "./TranslationProvider";
 export * from "./Truncate";
 export * from "./TunnelEntry";
+export * from "./WizardStepContent";
+export * from "./WizardStepListContent";
 export * from "./XAxis";
 export * from "./YAxis";

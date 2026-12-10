@@ -10,6 +10,7 @@ import { flowComponent } from "@/lib/componentFactory/flowComponent";
 import type { ActionFn } from "@/components/Action/types";
 import { useActionState } from "@/components/Action/hooks/useActionState";
 import { useWarnDeprecation } from "@/components/DeprecationWarningProvider";
+import { WizardPreviousActionDefaults } from "@/components/Wizard/components/WizardPreviousActionDefaults/WizardPreviousActionDefaults";
 
 const actionButtonContext: ComponentPropsContext<"Button"> = {
   onPress: dynamic((props) => {
@@ -132,10 +133,17 @@ export const Action = flowComponent(
       },
     };
 
+    const content =
+      actionProps.wizard === "previous" ? (
+        <WizardPreviousActionDefaults>{children}</WizardPreviousActionDefaults>
+      ) : (
+        children
+      );
+
     return (
       <ActionContextProvider value={actionModel}>
         <PropsContextProvider props={propsContext}>
-          {children}
+          {content}
         </PropsContextProvider>
       </ActionContextProvider>
     );

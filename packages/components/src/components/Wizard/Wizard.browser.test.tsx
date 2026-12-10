@@ -1,0 +1,187 @@
+import Action from "@/components/Action";
+import Button from "@/components/Button";
+import buttonStyles from "@/components/Button/Button.module.scss";
+import Label from "@/components/Label";
+import TextField from "@/components/TextField";
+import {
+  Wizard,
+  WizardStep,
+  WizardStepList,
+  WizardStepTitle,
+  useWizardController,
+} from "@/components/Wizard";
+import { Field, Form, SubmitButton } from "@/integrations/react-hook-form";
+import { use, useState, type FC } from "react";
+import { useForm } from "react-hook-form";
+import { render } from "vitest-browser-react";
+import { page, userEvent } from "vitest/browser";
+
+const next = (
+  <Action wizard="next">
+    <Button>Next</Button>
+  </Action>
+);
+
+const back = (
+  <Action wizard="previous">
+    <Button>Back</Button>
+  </Action>
+);
+
+const heading = (name: string) =>
+  page.getByRole("heading", { name, exact: true });
+
+test("onStepChange is called with the new and the previous step", async () => {
+  const onStepChange = vi.fn();
+
+  await render(
+    <Wizard onStepChange={onStepChange}>
+      <WizardStep id="crew">
+        <WizardStepTitle>Crew</WizardStepTitle>
+        {next}
+      </WizardStep>
+      <WizardStep id="cargo">
+        <WizardStepTitle>Cargo</WizardStepTitle>
+        {back}
+      </WizardStep>
+    </Wizard>,
+  );
+
+  await page.getByRole("button", { name: "Next" }).click();
+  await expect.element(heading("Cargo")).toBeVisible();
+  expect(onStepChange).toHaveBeenLastCalledWith("cargo", "crew");
+
+  await page.getByRole("button", { name: "Back" }).click();
+  await expect.element(heading("Crew")).toBeVisible();
+  expect(onStepChange).toHaveBeenLastCalledWith("crew", "cargo");
+});
+
+test("a step rendered conditionally joins the steps where it is written", async () => {
+  const App: FC = () => {
+    const [withCargo, setWithCargo] = useState(false);
+
+    return (
+      <Wizard>
+        <WizardStepList aria-label="Steps" />
+        <WizardStep id="crew">
+          <WizardStepTitle>Crew</WizardStepTitle>
+          <Button onPress={() => setWithCargo(true)}>Add cargo</Button>
+          {next}
+        </WizardStep>
+        {withCargo && (
+          <WizardStep id="cargo">
+            <WizardStepTitle>Cargo</WizardStepTitle>
+          </WizardStep>
+        )}
+        <WizardStep id="launch">
+          <WizardStepTitle>Launch</WizardStepTitle>
+        </WizardStep>
+      </Wizard>
+    );
+  };
+
+  await render(<App />);
+  await page.getByRole("button", { name: "Add cargo" }).click();
+  await page.getByRole("button", { name: "Next" }).click();
+  await expect.element(heading("Cargo")).toBeVisible();
+});
+
+test("the wizard starts over when it mounts again", async () => {
+  const App: FC = () => {
+    const [isShown, setIsShown] = useState(true);
+
+    return (
+      <>
+        <Button onPress={() => setIsShown((shown) => !shown)}>Toggle</Button>
+        {isShown && (
+          <Wizard>
+            <WizardStep id="crew">
+              <WizardStepTitle>Crew</WizardStepTitle>
+              {next}
+            </WizardStep>
+            <WizardStep id="cargo">
+              <WizardStepTitle>Cargo</WizardStepTitle>
+            </WizardStep>
+          </Wizard>
+        )}
+      </>
+    );
+  };
+
+  await render(<App />);
+  await page.getByRole("button", { name: "Next" }).click();
+  await expect.element(heading("Cargo")).toBeVisible();
+
+  await page.getByRole("button", { name: "Toggle" }).click();
+  await page.getByRole("button", { name: "Toggle" }).click();
+  await expect.element(heading("Crew")).toBeVisible();
+});
+
+test("a title outside a step's direct children warns", async () => {
+  const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+
+  await render(
+    <Wizard>
+      <WizardStep id="crew">
+        <div>
+          <WizardStepTitle>Crew</WizardStepTitle>
+        </div>
+      </WizardStep>
+    </Wizard>,
+  );
+
+  await expect.element(heading("Crew")).toBeVisible();
+  expect(warn).toHaveBeenCalledWith(expect.stringContaining("WizardStepTitle"));
+  warn.mockRestore();
+});
+
+test("the submit button stays pending while the next step loads", async () => {
+  let resolveCargo = (): void => undefined;
+  const cargo = new Promise<void>((resolve) => (resolveCargo = resolve));
+
+  const Cargo: FC = () => {
+    use(cargo);
+    return <WizardStepTitle>Cargo</WizardStepTitle>;
+  };
+
+  const CrewForm: FC<{ onNext: () => Promise<void> }> = ({ onNext }) => {
+    const form = useForm({ defaultValues: { name: "Han" } });
+    return (
+      <Form form={form} onSubmit={() => onNext}>
+        <Field name="name">
+          <TextField>
+            <Label>Name</Label>
+          </TextField>
+        </Field>
+        <SubmitButton>Next</SubmitButton>
+      </Form>
+    );
+  };
+
+  const App: FC = () => {
+    const wizard = useWizardController();
+    return (
+      <Wizard controller={wizard}>
+        <WizardStep id="crew">
+          <WizardStepTitle>Crew</WizardStepTitle>
+          <CrewForm onNext={wizard.next} />
+        </WizardStep>
+        <WizardStep id="cargo">
+          <Cargo />
+        </WizardStep>
+      </Wizard>
+    );
+  };
+
+  await render(<App />);
+  const submit = page.getByRole("button", { name: "Next" });
+  await userEvent.click(submit);
+  await expect.element(submit).toHaveClass(buttonStyles.isSucceeded);
+  await expect
+    .element(submit, { timeout: 5000 })
+    .toHaveClass(buttonStyles.isPending);
+  await expect.element(heading("Crew")).toBeVisible();
+
+  resolveCargo();
+  await expect.element(heading("Cargo")).toBeVisible();
+});

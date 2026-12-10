@@ -103,3 +103,10 @@ export {
   type OverlayOpenStateHandler,
   type OverlayStateOptions,
 } from "./overlay/OverlayState";
+export {
+  WizardState,
+  type WizardStateOptions,
+  type WizardStepChangeHandler,
+  type WizardStepDescriptor,
+  type WizardStepId,
+} from "./wizard/WizardState";

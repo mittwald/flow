@@ -138,5 +138,7 @@ export * from "./RemoteTooltipTriggerElement";
 export * from "./RemoteTranslationProviderElement";
 export * from "./RemoteTruncateElement";
 export * from "./RemoteTunnelEntryElement";
+export * from "./RemoteWizardStepContentElement";
+export * from "./RemoteWizardStepListContentElement";
 export * from "./RemoteXAxisElement";
 export * from "./RemoteYAxisElement";

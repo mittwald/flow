@@ -1,0 +1,51 @@
+wizard:
+  step-list:
+    spacing:
+      value: "{size-px.m}"
+  step-connector:
+    min-width:
+      value: "{size-px.l}"
+    width:
+      value: "{separator.height}"
+    style:
+      value: "{separator.border-style}"
+    color:
+      value: "{separator.color}"
+  step:
+    spacing:
+      value: "{size-px.s}"
+    font-size:
+      value: "{font-size-text.s}"
+    font-weight:
+      default:
+        value: "{font-weight.normal}"
+      current:
+        value: "{font-weight.bold}"
+    color:
+      completed:
+        value: "{text.color.default}"
+      current:
+        value: "{text.highlight-color.default}"
+      upcoming:
+        value: "{text.color.disabled}"
+  step-number:
+    size:
+      value: "{size-px.l}"
+    font-size:
+      value: "{font-size-text.s}"
+    corner-radius:
+      value: 50%
+    background-color:
+      completed:
+        value: "{neutral-soft-background-color.default}"
+      current:
+        value: "{primary-solid-background-color.default}"
+      upcoming:
+        value: "{disabled-soft-background-color}"
+    content-color:
+      completed:
+        value: "{neutral-soft-content-color}"
+      current:
+        value: "{primary-solid-content-color}"
+      upcoming:
+        value: "{disabled-soft-content-color}"

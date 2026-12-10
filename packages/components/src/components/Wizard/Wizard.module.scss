@@ -1,0 +1,154 @@
+@use "@/styles/mixins/focus";
+
+@keyframes step-enter {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Elements */
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-px--m);
+  outline: none;
+  animation: step-enter var(--transition--duration--default) ease-out;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+.stepTitle {
+  outline: none;
+}
+
+/* In a modal, the step's title, content and actions are the dialog's own
+   sections — the step gives up its box, like a form does there. */
+[role="dialog"] > .step {
+  display: contents;
+  animation: none;
+
+  /* The action group is the dialog's footer bar: it stays, its buttons fade. */
+  /* stylelint-disable selector-max-type -- consumer form, no class */
+  > :not(form, :global(.flow--action-group)),
+  > form > :not(:global(.flow--action-group)),
+  > :global(.flow--action-group) > *,
+  > form > :global(.flow--action-group) > * {
+    animation: step-enter var(--transition--duration--default) ease-out;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+  /* stylelint-enable selector-max-type */
+
+  /* A `Form` around the step's content and actions, as in a modal itself. */
+  // stylelint-disable-next-line selector-max-type -- consumer form, no class
+  > form {
+    display: contents;
+  }
+
+  > .stepTitle {
+    padding-top: var(--modal--padding);
+    padding-inline: var(--modal--padding);
+  }
+}
+
+.stepNavigation {
+  container-type: inline-size;
+  margin-block-end: var(--size-px--m);
+}
+
+[role="dialog"] > .stepNavigation {
+  margin-block-end: 0;
+  padding-top: var(--modal--padding);
+  padding-inline: var(--modal--padding);
+}
+
+.stepList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wizard--step-list--spacing);
+}
+
+.stepListItem {
+  display: flex;
+  align-items: center;
+  gap: var(--wizard--step--spacing);
+  font-size: var(--wizard--step--font-size);
+  font-weight: var(--wizard--step--font-weight--default);
+  color: var(--wizard--step--color--upcoming);
+  cursor: default;
+  border-radius: var(--size-px--xs);
+
+  &:not(:last-child) {
+    flex: 1 1 auto;
+
+    &::after {
+      content: "";
+      flex: 1;
+      min-inline-size: var(--wizard--step-connector--min-width);
+      border-block-start: var(--wizard--step-connector--width)
+        var(--wizard--step-connector--style)
+        var(--wizard--step-connector--color);
+    }
+  }
+
+  &[data-completed] {
+    color: var(--wizard--step--color--completed);
+  }
+
+  &[data-current] {
+    color: var(--wizard--step--color--current);
+    font-weight: var(--wizard--step--font-weight--current);
+  }
+
+  &:not([data-disabled], [data-current]) {
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+  &[data-focus-visible] {
+    @include focus.focus;
+  }
+}
+
+.stepListItemTitle {
+  @container (max-width: 550px) {
+    .stepListItem:not([data-current]) & {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+}
+
+.stepNumber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--wizard--step-number--size);
+  block-size: var(--wizard--step-number--size);
+  font-size: var(--wizard--step-number--font-size);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-box: trim-both cap alphabetic;
+  border-radius: var(--wizard--step-number--corner-radius);
+  background-color: var(--wizard--step-number--background-color--upcoming);
+  color: var(--wizard--step-number--content-color--upcoming);
+
+  .stepListItem[data-completed] & {
+    background-color: var(--wizard--step-number--background-color--completed);
+    color: var(--wizard--step-number--content-color--completed);
+  }
+
+  .stepListItem[data-current] & {
+    background-color: var(--wizard--step-number--background-color--current);
+    color: var(--wizard--step-number--content-color--current);
+  }
+}
