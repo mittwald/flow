@@ -66,6 +66,52 @@ test("onOpenChange reports the close after picking an option", async () => {
   expect(onOpenChange.mock.lastCall?.[0]).toBe(false);
 });
 
+const expectExpandedToMatchListbox = async () => {
+  const combobox = page.getByRole("combobox");
+  await expect
+    .poll(
+      () =>
+        (combobox.element().getAttribute("aria-expanded") === "true") ===
+        (document.querySelector('[role="listbox"]') !== null),
+    )
+    .toBe(true);
+};
+
+const renderScrollableComboBox = () =>
+  render(
+    <div>
+      <div style={{ height: "200vh" }} />
+      <ComboBox>
+        <Label>Domain</Label>
+        <Option>rebelbase.org</Option>
+        <Option>tatooine.com</Option>
+      </ComboBox>
+      <div style={{ height: "200vh" }} />
+    </div>,
+  );
+
+test("The open state of a combo box and its options stay in sync when the page scrolls", async () => {
+  renderScrollableComboBox();
+
+  await page.getByRole("combobox").click();
+  await expect.element(page.getByRole("listbox")).toBeVisible();
+
+  window.scrollBy(0, 10);
+  await new Promise((resolve) => setTimeout(resolve, 100));
+
+  await expectExpandedToMatchListbox();
+});
+
+test("The open state of a combo box and its options stay in sync after filling a field scrolled out of view", async () => {
+  renderScrollableComboBox();
+  window.scrollTo(0, 0);
+
+  await userEvent.fill(page.getByRole("combobox"), "tat");
+  await new Promise((resolve) => setTimeout(resolve, 100));
+
+  await expectExpandedToMatchListbox();
+});
+
 testFormFieldContract("ComboBox", {
   render: (props) => (
     <ComboBox {...props}>
