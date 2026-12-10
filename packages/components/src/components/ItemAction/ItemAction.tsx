@@ -38,7 +38,7 @@ export const ItemAction = flowComponent("ItemAction", (props) => {
       className={clsx(styles.itemAction, className)}
       data-visibility={visibility}
     >
-      <Button {...rest} ref={ref} variant="plain" color="secondary" size="s" />
+      <Button {...rest} ref={ref} variant="plain" color="dark" size="s" />
     </span>
   );
 });
