@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.9.0-next.20](https://github.com/mittwald/flow/compare/1.9.0-next.19...1.9.0-next.20) (2026-12-10)
+
+### Bug Fixes
+
+* **ext-bridge:** support i18next 27 ([#3806](https://github.com/mittwald/flow/issues/3806)) ([7f6e890](https://github.com/mittwald/flow/commit/7f6e890ec34242107a1f42d8203d5a7671f527d9))
+
 ## [1.9.0-next.19](https://github.com/mittwald/flow/compare/1.9.0-next.18...1.9.0-next.19) (2026-12-09)
 
 **Note:** Version bump only for package @mittwald/ext-bridge
