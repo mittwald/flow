@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.10.0-next.0](https://github.com/mittwald/flow/compare/1.9.0-next.23...1.10.0-next.0) (2026-12-10)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.9.0 ([b870af2](https://github.com/mittwald/flow/commit/b870af21d518c165dd3fdde7c714ec14fb240162))
+* **sync:** take the stable changelogs from main ([14e6472](https://github.com/mittwald/flow/commit/14e6472b3b107d3e8df86810cdfb334442241409))
+
 ## [1.9.0-next.23](https://github.com/mittwald/flow/compare/1.9.0-next.22...1.9.0-next.23) (2026-12-10)
 
 **Note:** Version bump only for package @mittwald/flow-icons-pro

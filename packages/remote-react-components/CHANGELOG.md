@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.10.0-next.0](https://github.com/mittwald/flow/compare/1.9.0-next.23...1.10.0-next.0) (2026-12-10)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.9.0 ([b870af2](https://github.com/mittwald/flow/commit/b870af21d518c165dd3fdde7c714ec14fb240162))
+* **sync:** take the stable changelogs from main ([14e6472](https://github.com/mittwald/flow/commit/14e6472b3b107d3e8df86810cdfb334442241409))
+
+### Tests
+
+* **Navigation:** update item-action baselines for the dark ItemAction ([6bd3a36](https://github.com/mittwald/flow/commit/6bd3a36b76adbce4325191aff880066832dec657))
+* update visual regression screenshots ([5119d00](https://github.com/mittwald/flow/commit/5119d00a128dc8b32372ccf787238746d3140dad))
+
 ## [1.9.0-next.23](https://github.com/mittwald/flow/compare/1.9.0-next.22...1.9.0-next.23) (2026-12-10)
 
 ### Features
