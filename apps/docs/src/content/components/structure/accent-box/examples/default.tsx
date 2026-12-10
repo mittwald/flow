@@ -1,20 +1,29 @@
 import {
   AccentBox,
   Heading,
+  Icon,
   Link,
   Section,
   Text,
 } from "@mittwald/flow-react-components";
+import { IconMessage } from "@tabler/icons-react";
 
-<AccentBox backgroundColor="blue">
+<AccentBox backgroundColor="navy">
   <Section>
-    <Heading>Hilf uns, Flow noch besser zu machen!</Heading>
+    <Heading>
+      <Icon>
+        <IconMessage />
+      </Icon>
+      Hilf uns, Flow noch besser zu machen
+    </Heading>
     <Text>
-      Fehlt dir eine bestimmte Component oder etwas anderes?
-      Hast du Feedback? Dann teile es uns gerne auf GitHub
-      mit.
+      Fehlt dir eine Komponente oder etwas anderes? Teile
+      dein Feedback auf GitHub mit uns.
     </Text>
-    <Link href="#" target="_blank">
+    <Link
+      href="https://github.com/mittwald/flow/issues/new?template=general-style-guide-feedback.md"
+      target="_blank"
+    >
       Feedback zu Flow geben
     </Link>
   </Section>

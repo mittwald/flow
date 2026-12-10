@@ -4,6 +4,12 @@ import {
 } from "@mittwald/flow-react-components";
 
 <>
+  <AccentBox>
+    <Heading>Neutral</Heading>
+  </AccentBox>
+  <AccentBox backgroundColor="blue">
+    <Heading>Blue</Heading>
+  </AccentBox>
   <AccentBox backgroundColor="navy">
     <Heading>Navy</Heading>
   </AccentBox>
@@ -15,5 +21,8 @@ import {
   </AccentBox>
   <AccentBox backgroundColor="salmon">
     <Heading>Salmon</Heading>
+  </AccentBox>
+  <AccentBox backgroundColor="#d8f5d6" color="dark-static">
+    <Heading>Custom</Heading>
   </AccentBox>
 </>;

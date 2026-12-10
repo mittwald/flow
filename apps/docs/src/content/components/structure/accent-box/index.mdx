@@ -10,10 +10,17 @@ description:
 
 # Best Practices
 
+- Wähle den Hintergrund nach der Aufmerksamkeit, die der Inhalt braucht. Neutral
+  eignet sich für Kennzahlen, Blue oder Navy für ergänzende Hinweise und ein
+  Gradient für werbliche Inhalte.
+- Hebe in Texten einzelne Wörter mit `<strong>` hervor. Fordere bei werblichen
+  Inhalten mit einem Button oder Link zu einer Aktion auf.
 - Setze die AccentBox sparsam ein, um gezielt Aufmerksamkeit zu lenken.
 - Platziere keine kritischen Inhalte in der AccentBox. Müssen Informationen
   zwingend wahrgenommen werden, nutze stattdessen einen
   [Alert](/components/status/alert).
+- Sorge für ausreichenden Kontrast zum Inhalt. Reicht der Kontrast nicht, nutze
+  die [Light oder Dark Color](/foundations/design/colors#light-und-dark-color).
 
 ## AccentBox vs. Alert
 
@@ -45,37 +52,22 @@ werden.
 
 # Background Color
 
-## Base Colors
+**Neutral** ist der Default und eignet sich für leichte Hervorhebungen, etwa
+innerhalb einer [LayoutCard](/components/structure/layout-card). Für stärkere
+Akzente stehen die
+[Decorative Colors](/foundations/design/colors#decorative-color) zur Verfügung,
+auf diesen ist der Inhalt standardmäßig in der Dark Color dargestellt. Eine
+benutzerdefinierte Farbe ist ebenfalls möglich, nutze sie aber nur in
+Ausnahmefällen, damit die visuelle Konsistenz erhalten bleibt.
 
-Die AccentBox unterstützt die Basisfarben **Blue** und **Neutral** (Default).
-Diese helfen dabei, Inhalte für den User dezent hervorzuheben.
-
-<LiveCodeEditor example="baseColor" editorCollapsed />
-
-## Decorative Colors
-
-Die [Decorative Colors](/foundations/design/colors#decorative-color) **Navy**,
-**Lilac**, **Sage** und **Salmon** eignen sich besonders für werbliche Inhalte
-und Marketing-Storys. Auf allen farbigen Hintergründen ist der Inhalt
-standardmäßig in der Dark Color.
-
-<LiveCodeEditor example="brandColor" editorCollapsed row />
-
-## Custom Color
-
-Die AccentBox unterstützt zusätzlich eine benutzerdefinierte Farbe. Diese Option
-sollte nur in Ausnahmefällen genutzt werden. Für die meisten Use Cases sollten
-**Base Colors** oder **Decorative Colors** verwendet werden, damit die visuelle
-Konsistenz erhalten bleibt.
-
-<LiveCodeEditor example="customColor" editorCollapsed />
+<LiveCodeEditor example="backgroundColor" editorCollapsed row />
 
 ## Gradient
 
 Eine AccentBox mit Gradient hebt sich visuell stärker hervor. Dadurch eignet
 sich diese Variante besonders für aufmerksamkeitsstarke Inhalte wie
-Werbemaßnahmen. Zu jeder dieser Decorative Colors gibt es einen Gradient:
-**Navy**, **Sage**, **Lilac** und **Salmon**.
+Werbemaßnahmen. Je nach Anwendungsfall kann aus den Gradients **Navy**,
+**Sage**, **Lilac** und **Salmon** gewählt werden.
 
 <LiveCodeEditor example="gradient" editorCollapsed />
 
@@ -83,8 +75,12 @@ Werbemaßnahmen. Zu jeder dieser Decorative Colors gibt es einen Gradient:
 
 # Background Image
 
-Die AccentBox unterstützt ein Hintergrundbild. Über `aspectRatio` kann ein
-festes Seitenverhältnis definiert werden.
+Nutze für den Inhalt die
+[Light Static oder Dark Static Color](/foundations/design/colors#light-und-dark-color-light-static-und-dark-static),
+damit er unabhängig vom Theme lesbar auf dem Hintergrundbild bleibt. Mit
+`backgroundPosition` bestimmst du, welcher Ausschnitt des Bildes sichtbar
+bleibt, mit `backgroundSize`, wie groß das Bild dargestellt wird. Über
+`aspectRatio` kann ein festes Seitenverhältnis definiert werden.
 
 <LiveCodeEditor example="backgroundImage" editorCollapsed />
 
@@ -100,7 +96,7 @@ AccentBox klickbar, ohne selbst sichtbar zu sein. Weitere Links und Buttons in
 der AccentBox bleiben klickbar, andere interaktive Elemente funktionieren darin
 nicht.
 
-<LiveCodeEditor example="linkAndButton" editorCollapsed />
+<LiveCodeEditor example="link" editorCollapsed />
 
 ## LayoutCard
 
