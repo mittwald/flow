@@ -873,9 +873,6 @@ importers:
       axios:
         specifier: ^1.19.0
         version: 1.20.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
-      i18next:
-        specifier: ^26.0.0
-        version: 26.3.1(@typescript/typescript6@6.0.2)
       jose:
         specifier: ^6.2.10
         version: 6.2.13
@@ -901,6 +898,9 @@ importers:
       '@types/react-dom':
         specifier: ^19.2
         version: 19.3.0(@types/react@19.3.0)
+      i18next:
+        specifier: ^27.2.10
+        version: 27.2.10(@typescript/typescript6@6.0.2)
       nx:
         specifier: ^22.7.5
         version: 22.7.12
@@ -7016,10 +7016,11 @@ packages:
     resolution: {integrity: sha512-Y93lCzHYgGWdrJ66yIktxiaGULYc6oGiABxhcO5AufBeOyoIdZF7bIfLaOrbM0iGIOXQQgxxRrFEnb+Y6w1n4A==}
     engines: {node: '>=10.18'}
 
-  i18next@26.3.1:
-    resolution: {integrity: sha512-txQqd5EULsqEh9OJqRH15aCaOuy/nLJyhw5EHCSKLKJE1aBbb3Zve2+uQIxgWhPm1QqUQoWyQBm2kfmmIrzkcQ==}
+  i18next@27.2.10:
+    resolution: {integrity: sha512-v2hQPOZ4yvfhK5CNyXevVjneTX85rDxgTKSV96tftmp89yrF1MEFIDV0i6jYKEnzR3lnWDe62HktDFy6624/UQ==}
+    engines: {node: '>=22'}
     peerDependencies:
-      typescript: ^5 || ^6
+      typescript: ^5 || ^6 || ^7
     peerDependenciesMeta:
       typescript:
         optional: true
@@ -16251,7 +16252,7 @@ snapshots:
 
   hyperdyperid@1.2.0: {}
 
-  i18next@26.3.1(@typescript/typescript6@6.0.2):
+  i18next@27.2.10(@typescript/typescript6@6.0.2):
     optionalDependencies:
       typescript: '@typescript/typescript6@6.0.2'
 
