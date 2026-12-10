@@ -18,16 +18,17 @@ import {
   TextArea,
   TextField,
   useModalController,
+  Wizard,
+  WizardStep,
+  WizardStepTitle,
 } from "@mittwald/flow-react-components";
 import { useState } from "react";
 
 type RecordType =
   "a" | "cname" | "mx" | "txt" | "caa" | "srv";
-type Step = "selectType" | "configure";
 
 export default () => {
   const controller = useModalController();
-  const [step, setStep] = useState<Step>("selectType");
   const [type, setType] = useState<RecordType>("a");
 
   const recordTypes: {
@@ -73,15 +74,14 @@ export default () => {
     },
   ];
 
-  // The heading takes up the selection: "DNS-Eintrag anlegen" becomes
-  // e.g. "MX-Eintrag anlegen".
-  const headlines: Record<RecordType, string> = {
-    a: "A-/AAAA-Eintrag anlegen",
-    cname: "CNAME-Eintrag anlegen",
-    mx: "MX-Eintrag anlegen",
-    txt: "TXT-Eintrag anlegen",
-    caa: "CAA-Eintrag anlegen",
-    srv: "SRV-Eintrag anlegen",
+  // The step title takes up the selection: e.g. "MX-Eintrag".
+  const titles: Record<RecordType, string> = {
+    a: "A-/AAAA-Eintrag",
+    cname: "CNAME-Eintrag",
+    mx: "MX-Eintrag",
+    txt: "TXT-Eintrag",
+    caa: "CAA-Eintrag",
+    srv: "SRV-Eintrag",
   };
 
   // Every record type carries a time-to-live.
@@ -238,11 +238,18 @@ export default () => {
     }
   };
 
+  const abort = (
+    <Action closeModal>
+      <Button variant="soft" color="secondary">
+        Abbrechen
+      </Button>
+    </Action>
+  );
+
   return (
     <>
       <Button
         onPress={() => {
-          setStep("selectType");
           setType("a");
           controller.open();
         }}
@@ -251,71 +258,64 @@ export default () => {
       </Button>
 
       <Modal controller={controller} offCanvas>
-        <Heading>
-          {step === "selectType"
-            ? "DNS-Eintrag anlegen"
-            : headlines[type]}
-        </Heading>
+        <Heading>DNS-Eintrag anlegen</Heading>
 
-        <Content>
-          {step === "selectType" && (
-            <Section>
-              <Text>
-                Wähle aus, welche Art von Eintrag du anlegen
-                möchtest.
-              </Text>
-              <RadioGroup
-                aria-label="Eintragstyp"
-                value={type}
-                onChange={(value) =>
-                  setType(value as RecordType)
-                }
-              >
-                {recordTypes.map((record) => (
-                  <RadioButton
-                    key={record.id}
-                    value={record.id}
-                  >
-                    <Text>{record.name}</Text>
-                    <Content>{record.description}</Content>
-                  </RadioButton>
-                ))}
-              </RadioGroup>
-            </Section>
-          )}
+        <Wizard>
+          <WizardStep id="selectType">
+            <WizardStepTitle>Typ auswählen</WizardStepTitle>
+            <Content>
+              <Section>
+                <Text>
+                  Wähle aus, welche Art von Eintrag du
+                  anlegen möchtest.
+                </Text>
+                <RadioGroup
+                  aria-label="Eintragstyp"
+                  value={type}
+                  onChange={(value) =>
+                    setType(value as RecordType)
+                  }
+                >
+                  {recordTypes.map((record) => (
+                    <RadioButton
+                      key={record.id}
+                      value={record.id}
+                    >
+                      <Text>{record.name}</Text>
+                      <Content>
+                        {record.description}
+                      </Content>
+                    </RadioButton>
+                  ))}
+                </RadioGroup>
+              </Section>
+            </Content>
+            <ActionGroup>
+              <Action wizard="next">
+                <Button>Weiter</Button>
+              </Action>
+              {abort}
+            </ActionGroup>
+          </WizardStep>
 
-          {step === "configure" && (
-            <Section>{configFields(type)}</Section>
-          )}
-        </Content>
-
-        <ActionGroup>
-          {step === "selectType" && (
-            <Button onPress={() => setStep("configure")}>
-              Weiter
-            </Button>
-          )}
-          {step === "configure" && (
-            <>
+          <WizardStep id="configure">
+            <WizardStepTitle>
+              {titles[type]}
+            </WizardStepTitle>
+            <Content>
+              <Section>{configFields(type)}</Section>
+            </Content>
+            <ActionGroup>
               <Action closeModal>
                 <Button color="success">Anlegen</Button>
               </Action>
-              <Button
-                slot="secondary"
-                variant="soft"
-                color="secondary"
-                onPress={() => setStep("selectType")}
-              >
-                Zurück
-              </Button>
-            </>
-          )}
-          <Action closeModal>
-            <Button variant="soft" color="secondary">
-              Abbrechen
-            </Button>
-          </Action>
-        </ActionGroup>
+              <Action wizard="previous">
+                <Button>Zurück</Button>
+              </Action>
+              {abort}
+            </ActionGroup>
+          </WizardStep>
+        </Wizard>
       </Modal>
     </>
   );
