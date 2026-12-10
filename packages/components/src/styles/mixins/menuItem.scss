@@ -91,6 +91,10 @@
     :where(.icon) {
       color: var(--menu-item--icon-color--disabled);
     }
+
+    .controlIcon {
+      color: var(--choice--icon-color--disabled);
+    }
   }
 
   @include avatarButton.avatarButton();

@@ -2,6 +2,7 @@ declare const classNames: {
   readonly badge: "badge";
   readonly content: "content";
   readonly button: "button";
+  readonly icon: "icon";
   readonly action: "action";
   readonly close: "close";
   readonly scope: "scope";
@@ -20,6 +21,10 @@ declare const classNames: {
   readonly light: "light";
   readonly "dark-static": "dark-static";
   readonly "light-static": "light-static";
+  readonly "gradient-navy": "gradient-navy";
+  readonly "gradient-sage": "gradient-sage";
+  readonly "gradient-lilac": "gradient-lilac";
+  readonly "gradient-salmon": "gradient-salmon";
   readonly skeleton: "skeleton";
 };
 export default classNames;

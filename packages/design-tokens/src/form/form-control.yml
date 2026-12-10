@@ -22,7 +22,7 @@ form-control:
     default:
       value: "{content.color.100}"
     disabled:
-      value: "{unavailable.color.quiet.300}"
+      value: "{disabled-outline-content-color}"
 
   border-color:
     default:

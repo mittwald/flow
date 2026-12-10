@@ -10,7 +10,11 @@ import type { Components, Options } from "react-markdown";
 import ReactMarkdown from "react-markdown";
 import styles from "./Markdown.module.scss";
 import { extractTextFromFirstChild } from "@/lib/react/remote";
-import type { AlphaColor, PropsWithClassName } from "@/lib/types/props";
+import {
+  type AlphaColor,
+  isAlphaColor,
+  type PropsWithClassName,
+} from "@/lib/types/props";
 import clsx from "clsx";
 import remarkGfm from "remark-gfm";
 import { getHeadingLevelWithOffset } from "@/components/Markdown/lib/getHeadingLevelWithOffset";
@@ -64,6 +68,7 @@ export const Markdown = flowComponent("Markdown", (props) => {
   } = props;
 
   const isSkeleton = useSkeletonMode();
+  const childColor = isAlphaColor(color) ? color : undefined;
   /* Footnote ids are per document, so two instances on one page would share
      them and a back link would jump into the other one. */
   const clobberPrefix = `user-content-${useId().replace(/[^\w-]/g, "")}-`;
@@ -80,23 +85,25 @@ export const Markdown = flowComponent("Markdown", (props) => {
           aria-label={props["aria-label"]}
           aria-describedby={props["aria-describedby"]}
           target={isExternalHref(props.href) ? "_blank" : undefined}
-          color={color}
+          color={childColor}
           href={props.href}
         >
           {props.children}
         </Link>
       ),
       p: (props) => (
-        <Text elementType="p" color={color}>
+        <Text elementType="p" color={childColor}>
           {props.children}
         </Text>
       ),
-      code: (props) => <InlineCode color={color}>{props.children}</InlineCode>,
+      code: (props) => (
+        <InlineCode color={childColor}>{props.children}</InlineCode>
+      ),
       h1: (props) => (
         <Heading
           id={props.id}
           level={getHeadingLevelWithOffset(1, headingOffset)}
-          color={color}
+          color={childColor}
         >
           {props.children}
         </Heading>
@@ -105,7 +112,7 @@ export const Markdown = flowComponent("Markdown", (props) => {
         <Heading
           id={props.id}
           level={getHeadingLevelWithOffset(2, headingOffset)}
-          color={color}
+          color={childColor}
         >
           {props.children}
         </Heading>
@@ -114,7 +121,7 @@ export const Markdown = flowComponent("Markdown", (props) => {
         <Heading
           id={props.id}
           level={getHeadingLevelWithOffset(3, headingOffset)}
-          color={color}
+          color={childColor}
         >
           {props.children}
         </Heading>
@@ -123,7 +130,7 @@ export const Markdown = flowComponent("Markdown", (props) => {
         <Heading
           id={props.id}
           level={getHeadingLevelWithOffset(4, headingOffset)}
-          color={color}
+          color={childColor}
         >
           {props.children}
         </Heading>
@@ -132,7 +139,7 @@ export const Markdown = flowComponent("Markdown", (props) => {
         <Heading
           id={props.id}
           level={getHeadingLevelWithOffset(5, headingOffset)}
-          color={color}
+          color={childColor}
         >
           {props.children}
         </Heading>
@@ -141,7 +148,7 @@ export const Markdown = flowComponent("Markdown", (props) => {
         <Heading
           id={props.id}
           level={getHeadingLevelWithOffset(6, headingOffset)}
-          color={color}
+          color={childColor}
         >
           {props.children}
         </Heading>
@@ -171,12 +178,12 @@ export const Markdown = flowComponent("Markdown", (props) => {
         );
       },
       ul: ({ node: ignoredNode, ...props }) => (
-        <SkeletonBlockText color={color}>
+        <SkeletonBlockText color={childColor}>
           <ul {...props} />
         </SkeletonBlockText>
       ),
       ol: ({ node: ignoredNode, ...props }) => (
-        <SkeletonBlockText color={color}>
+        <SkeletonBlockText color={childColor}>
           <ol {...props} />
         </SkeletonBlockText>
       ),
@@ -207,12 +214,12 @@ export const Markdown = flowComponent("Markdown", (props) => {
       img: ({ node: ignoredNode, ...props }) =>
         isSkeleton ? null : <img {...props} />,
       blockquote: (props) => (
-        <SkeletonBlockText color={color}>
+        <SkeletonBlockText color={childColor}>
           <blockquote>{props.children}</blockquote>
         </SkeletonBlockText>
       ),
     }),
-    [color, headingOffset, isSkeleton],
+    [childColor, headingOffset, isSkeleton],
   );
 
   const textContent = extractTextFromFirstChild(children);

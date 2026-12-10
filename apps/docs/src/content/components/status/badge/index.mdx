@@ -50,6 +50,15 @@ Setze sie mit Bedacht ein, da sie leicht mit
 
 <LiveCodeEditor example="colors" editorCollapsed row />
 
+## Gradient
+
+Wie die [AccentBox](/components/structure/accent-box#background-color-gradient)
+gibt es das Badge in den Gradients **Navy**, **Sage**, **Lilac** und **Salmon**.
+Ein Gradient-Badge fällt stärker auf und passt z. B. als „Neu“-Hinweis an ein
+Feature, dessen Einstieg denselben Gradient trägt. Setze es sparsam ein.
+
+<LiveCodeEditor example="gradient" editorCollapsed row />
+
 ## Light und Dark
 
 Um auf farbigen oder dekorativen Hintergründen ausreichend Kontrast zu
@@ -69,6 +78,25 @@ Ein Scope ordnet das Badge einer Kategorie zu, die meist mehrere Werte hat (z.
 B. Priorität: hoch, Priorität: niedrig).
 
 <LiveCodeEditor example="scope" editorCollapsed />
+
+---
+
+# Mit Icon
+
+Der Default ist ein Badge ohne Icon, das hält die Oberfläche ruhig. Ein Icon vor
+dem Text kommt nur dazu, wenn es etwas beiträgt, das der Text allein nicht
+abdeckt:
+
+- **Verhalten:** Das Icon zeigt, wie sich das Badge verhält.
+- **Erkennung:** Das Icon steht produktweit und ausschließlich für eine
+  Feature-Familie, nach der User scannen, z. B. das AI-Icon.
+
+Wiederholt das Icon nur das Wort, bringt es nur Unruhe. Status-Icons (Success,
+Warning, Danger, Info) gehören in ein
+[AlertBadge](/components/status/alert-badge), nicht in ein Badge. Ein Badge mit
+Scope bekommt kein Icon.
+
+<LiveCodeEditor example="icon" editorCollapsed />
 
 ---
 

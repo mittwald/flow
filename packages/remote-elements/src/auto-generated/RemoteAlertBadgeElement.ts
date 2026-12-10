@@ -17,7 +17,9 @@ export class RemoteAlertBadgeElement extends FlowRemoteElement<RemoteAlertBadgeE
   }
 
   static override get remoteEvents() {
-    return {};
+    return {
+      press: {},
+    };
   }
 
   static override get remoteSlots() {

@@ -5,4 +5,4 @@ choice:
     selected:
       value: "{primary.color.strong.200}"
     disabled:
-      value: "{disabled-outline-content-color}"
+      value: "{disabled.color.content.100}"

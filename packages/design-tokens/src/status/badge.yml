@@ -105,6 +105,46 @@ badge:
   salmon-scope-content-color:
     value: "{light-plain-content-color}"
 
+  # Gradient Navy
+  gradient-navy-background-color:
+    value: "{gradient-navy.color}"
+  gradient-navy-content-color:
+    value: "{dark.color.strong.300}"
+  gradient-navy-scope-background-color:
+    value: "{decorative-navy.color.strong.100}"
+  gradient-navy-scope-content-color:
+    value: "{light-plain-content-color}"
+
+  # Gradient Sage
+  gradient-sage-background-color:
+    value: "{gradient-sage.color}"
+  gradient-sage-content-color:
+    value: "{dark.color.strong.300}"
+  gradient-sage-scope-background-color:
+    value: "{decorative-sage.color.strong.100}"
+  gradient-sage-scope-content-color:
+    value: "{light-plain-content-color}"
+
+  # Gradient Lilac
+  gradient-lilac-background-color:
+    value: "{gradient-lilac.color}"
+  gradient-lilac-content-color:
+    value: "{dark.color.strong.300}"
+  gradient-lilac-scope-background-color:
+    value: "{decorative-lilac.color.strong.100}"
+  gradient-lilac-scope-content-color:
+    value: "{light-plain-content-color}"
+
+  # Gradient Salmon
+  gradient-salmon-background-color:
+    value: "{gradient-salmon.color}"
+  gradient-salmon-content-color:
+    value: "{dark.color.strong.300}"
+  gradient-salmon-scope-background-color:
+    value: "{decorative-salmon.color.strong.100}"
+  gradient-salmon-scope-content-color:
+    value: "{light-plain-content-color}"
+
   # Danger
   danger-background-color:
     default:
@@ -212,9 +252,9 @@ badge:
 
   # Disabled
   disabled-background-color:
-    value: "{disabled-outline-background-color}"
+    value: "{disabled-soft-background-color}"
   disabled-content-color:
-    value: "{disabled-outline-content-color}"
+    value: "{disabled-soft-content-color}"
   disabled-scope-background-color:
     value: "{disabled-solid-background-color}"
   disabled-scope-content-color:

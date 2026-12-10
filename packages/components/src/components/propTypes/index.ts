@@ -87,6 +87,7 @@ import type { DatePickerProps } from "@/components/DatePicker";
 import type * as Aria from "react-aria-components";
 import type { DateRangePickerProps } from "@/components/DateRangePicker";
 import type { TimeFieldProps } from "@/components/TimeField";
+import type { ThemeScopeProps } from "@/components/ThemeScope";
 import type { TooltipProps, TooltipTriggerProps } from "@/components/Tooltip";
 import type { ListSummaryProps } from "@/components/List/components/ListSummary/ListSummary";
 import type { SegmentedControlProps } from "@/components/SegmentedControl";
@@ -264,6 +265,7 @@ export interface FlowComponentPropsTypes {
   Text: TextProps;
   TextArea: TextAreaProps;
   TextField: TextFieldProps;
+  ThemeScope: ThemeScopeProps;
   TimeField: TimeFieldProps;
   Tooltip: TooltipProps;
   TooltipTrigger: TooltipTriggerProps;
@@ -399,6 +401,7 @@ const propsContextSupportingComponentsMap: Record<
   Text: true,
   TextArea: true,
   TextField: true,
+  ThemeScope: true,
   TimeField: true,
   Tooltip: true,
   TooltipTrigger: true,

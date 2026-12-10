@@ -7,6 +7,16 @@ import type { MigrationEntry } from "./catalog/types.js";
 /** Every migration, newest first. Bodies live in `src/migrations`. */
 export const migrations: Omit<MigrationEntry, "body">[] = [
   {
+    id: "color-deprecated",
+    since: "1.9.0",
+    title: "Color deprecated",
+    kind: "deprecation",
+    action: "manual",
+    remotePackage: true,
+    apply:
+      "Remove every `Color`, picking the replacement per usage. Around an `Icon`: move `color` onto the `Icon` and drop the wrapper. Around text you want to emphasize: replace it with `<strong>`, or drop it where the text is already inside a `<strong>`. Inside a `Heading`: drop it, headings are no longer colored. Around text that carries a status (`danger`, `warning`, `info`, `success`): use `AlertText` with that `status`.",
+  },
+  {
     id: "select-exclude-from-tab-order-removed",
     since: "1.8.20",
     title: "Select no longer accepts excludeFromTabOrder",

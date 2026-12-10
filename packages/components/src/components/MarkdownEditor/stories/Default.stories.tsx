@@ -21,7 +21,6 @@ import { Action } from "@/components/Action";
 import { ActionGroup } from "@/components/ActionGroup";
 import { IconSignature } from "@tabler/icons-react";
 import { Icon } from "@/components/Icon";
-import { Color } from "@/components/Color";
 
 const meta: Meta<typeof MarkdownEditor> = {
   title: "Form Controls/MarkdownEditor",
@@ -114,7 +113,7 @@ const DemoMentionMarkdownPreview = ({
       components={{
         a: ({ children, href }) => {
           if (href?.includes("mention:")) {
-            return <Color color="sage">@{children}</Color>;
+            return <strong>@{children}</strong>;
           }
 
           return <a href={href}>{children}</a>;

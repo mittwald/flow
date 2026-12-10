@@ -11,6 +11,7 @@ import {
 } from "@/lib/hooks/dom/useKeepBrowserExtensionsInteractive";
 import { useIsActivityActive } from "@/components/Activity/context";
 import { SectionHeadingReset } from "@/components/Section/context";
+import { useOverlayThemeProps } from "@/lib/theming/useOverlayThemeProps";
 import {
   flowComponent,
   type FlowComponentProps,
@@ -147,6 +148,7 @@ export const OverlayContent = flowComponent(
     } = props;
 
     const isActivityActive = useIsActivityActive();
+    const themeProps = useOverlayThemeProps();
 
     useKeepBrowserExtensionsInteractive(restProps.isOpen ?? false);
 
@@ -164,7 +166,12 @@ export const OverlayContent = flowComponent(
 
     return (
       <UNSAFE_PortalProvider getContainer={getOverlayContainer}>
-        <Aria.ModalOverlay {...restProps} ref={ref} className={className}>
+        <Aria.ModalOverlay
+          {...restProps}
+          {...themeProps}
+          ref={ref}
+          className={className}
+        >
           {/* The centering viewport between the backdrop and react-aria's modal
             wrapper. Classed so Modal/OffCanvas/LightBox can position it
             without selecting a bare `div`. */}

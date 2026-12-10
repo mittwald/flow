@@ -122,6 +122,57 @@ test.skipIf(crossVersion({ below: "0.2.0-alpha.791" })).each(testEnvironments)(
   },
 );
 
+test.skipIf(crossVersion({ below: "0.2.0-alpha.791" })).each(testEnvironments)(
+  "ContextMenu disabled selection (%s)",
+  async ({
+    testScreenshot,
+    render,
+    components: {
+      ContextMenuTrigger,
+      Button,
+      ContextMenu,
+      ContextMenuSection,
+      MenuItem,
+      Separator,
+    },
+  }) => {
+    await render(
+      <ContextMenuTrigger>
+        <Button data-testid="trigger">Trigger</Button>
+        <ContextMenu>
+          <ContextMenuSection
+            selectionMode="single"
+            defaultSelectedKeys={["radio1"]}
+          >
+            <MenuItem id="radio1" isDisabled>
+              Radio selected
+            </MenuItem>
+            <MenuItem id="radio2" isDisabled>
+              Radio
+            </MenuItem>
+          </ContextMenuSection>
+          <Separator />
+          <ContextMenuSection
+            selectionMode="multiple"
+            defaultSelectedKeys={["checkbox1"]}
+          >
+            <MenuItem id="checkbox1" isDisabled>
+              Checkbox selected
+            </MenuItem>
+            <MenuItem id="checkbox2" isDisabled>
+              Checkbox
+            </MenuItem>
+          </ContextMenuSection>
+        </ContextMenu>
+      </ContextMenuTrigger>,
+    );
+
+    await page.getByTestId("trigger").click();
+
+    await testScreenshot("ContextMenu disabled selection");
+  },
+);
+
 test.skipIf(crossVersion({ below: selectAllFrom })).each(testEnvironments)(
   "ContextMenu with select all (%s)",
   async ({

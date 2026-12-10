@@ -3,6 +3,7 @@ import type { PropsWithChildren } from "react";
 import styles from "./Tooltip.module.scss";
 import clsx from "clsx";
 import { useIsActivityActive } from "@/components/Activity/context";
+import { useOverlayThemeProps } from "@/lib/theming/useOverlayThemeProps";
 import {
   flowComponent,
   type FlowComponentProps,
@@ -18,6 +19,7 @@ export const Tooltip = flowComponent("Tooltip", (props) => {
   const { children, className, ref, ...rest } = props;
 
   const isActivityActive = useIsActivityActive();
+  const themeProps = useOverlayThemeProps();
 
   const rootClassName = clsx(styles.tooltip, className);
 
@@ -26,7 +28,7 @@ export const Tooltip = flowComponent("Tooltip", (props) => {
   }
 
   return (
-    <Aria.Tooltip {...rest} ref={ref} className={rootClassName}>
+    <Aria.Tooltip {...rest} {...themeProps} ref={ref} className={rootClassName}>
       <Aria.OverlayArrow className={styles.tip}>
         <svg className={styles.tipIcon} viewBox="0 0 8 8">
           <path d="M0 0 L4 4 L8 0" />

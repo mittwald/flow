@@ -113,8 +113,9 @@
     "isNew": true
   },
   "@mittwald/flow-react-components#Color": {
-    "level": "stable",
-    "isNew": false
+    "level": "deprecated",
+    "isNew": false,
+    "deprecationNotice": "Use `<strong>` for text, or the `color` prop of `Icon`."
   },
   "@mittwald/flow-react-components#ColumnLayout": {
     "level": "stable",
@@ -432,6 +433,10 @@
   "@mittwald/flow-react-components#TextField": {
     "level": "stable",
     "isNew": false
+  },
+  "@mittwald/flow-react-components#ThemeScope": {
+    "level": "beta",
+    "isNew": true
   },
   "@mittwald/flow-react-components#TimeField": {
     "level": "stable",

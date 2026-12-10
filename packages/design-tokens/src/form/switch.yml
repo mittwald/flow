@@ -24,7 +24,7 @@ switch:
     default:
       value: "{neutral-plain-content-color}"
     disabled:
-      value: "{disabled-plain-content-color}"
+      value: "{disabled.color.content.100}"
   handle-background-color:
     value: "{elevation.color.100}"
   handle-size:

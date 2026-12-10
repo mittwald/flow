@@ -31,7 +31,8 @@
 @media (prefers-contrast: more) {
   @layer flow.tokens {
     :root:not([data-theme]),
-    :root[data-theme] {
+    :root[data-theme],
+    [data-theme] {
       --border--color--100: var(--border--color--300);
       --border--color--200: var(--border--color--300);
     }

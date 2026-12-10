@@ -28,13 +28,15 @@ const createContentColored = (color: AlphaColor): PropsContext => {
     },
   };
 
-  return { ...entries, Text: entries };
+  const withText = { ...entries, Text: entries };
+  return { ...withText, Markdown: withText };
 };
 
 /**
  * Props context entries that tint the neutral content of a colored surface in
- * `color`. `Text` clears the context for its children, so it carries them too.
- * Cached per color, so the props context stays referentially stable.
+ * `color`. `Text` and `Markdown` clear the context for their children, so they
+ * carry them too. Cached per color, so the props context stays referentially
+ * stable.
  */
 export const contentColored = (color: AlphaColor): PropsContext => {
   let entries = cache.get(color);

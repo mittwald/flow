@@ -1,7 +1,7 @@
 {
   "name": "@mittwald/flow-components-base",
   "private": "true",
-  "version": "1.8.25",
+  "version": "1.9.0",
   "type": "module",
   "main": "src/index.ts",
   "files": [

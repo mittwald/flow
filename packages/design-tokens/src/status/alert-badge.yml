@@ -1,7 +1,12 @@
 alert-badge:
   # Info
   info-background-color:
-    value: "{info-soft-background-color.default}"
+    default:
+      value: "{info-soft-background-color.default}"
+    hover:
+      value: "{info-soft-background-color.hover}"
+    pressed:
+      value: "{info-soft-background-color.pressed}"
   info-content-color:
     value: "{info-soft-content-color}"
   info-border-color:
@@ -9,7 +14,12 @@ alert-badge:
 
   # Success
   success-background-color:
-    value: "{success-soft-background-color.default}"
+    default:
+      value: "{success-soft-background-color.default}"
+    hover:
+      value: "{success-soft-background-color.hover}"
+    pressed:
+      value: "{success-soft-background-color.pressed}"
   success-content-color:
     value: "{success-soft-content-color}"
   success-border-color:
@@ -17,7 +27,12 @@ alert-badge:
 
   # Warning
   warning-background-color:
-    value: "{warning-soft-background-color.default}"
+    default:
+      value: "{warning-soft-background-color.default}"
+    hover:
+      value: "{warning-soft-background-color.hover}"
+    pressed:
+      value: "{warning-soft-background-color.pressed}"
   warning-content-color:
     value: "{warning-soft-content-color}"
   warning-border-color:
@@ -25,7 +40,12 @@ alert-badge:
 
   # Danger
   danger-background-color:
-    value: "{danger-soft-background-color.default}"
+    default:
+      value: "{danger-soft-background-color.default}"
+    hover:
+      value: "{danger-soft-background-color.hover}"
+    pressed:
+      value: "{danger-soft-background-color.pressed}"
   danger-content-color:
     value: "{danger-soft-content-color}"
   danger-border-color:
@@ -33,7 +53,12 @@ alert-badge:
 
   # Unavailable
   unavailable-background-color:
-    value: "{unavailable-soft-background-color.default}"
+    default:
+      value: "{unavailable-soft-background-color.default}"
+    hover:
+      value: "{unavailable-soft-background-color.hover}"
+    pressed:
+      value: "{unavailable-soft-background-color.pressed}"
   unavailable-content-color:
     value: "{unavailable-soft-content-color}"
   unavailable-border-color:

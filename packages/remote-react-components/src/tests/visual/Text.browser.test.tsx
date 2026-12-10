@@ -81,7 +81,7 @@ test.each(testEnvironments)(
   async ({
     testScreenshot,
     render,
-    components: { Text, Flex, Color, AlertText, Link, AccentBox },
+    components: { Text, Flex, AlertText, Link, AccentBox },
   }) => {
     await render(
       <Flex direction="column" gap="m">
@@ -97,9 +97,9 @@ test.each(testEnvironments)(
         </Text>
         <Text>
           Status:{" "}
-          <Color color="danger">
+          <AlertText status="danger">
             <strong>Error</strong>
-          </Color>
+          </AlertText>
         </Text>
         <Text>
           <AlertText status="danger">
