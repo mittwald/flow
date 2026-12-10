@@ -46,6 +46,7 @@ const RemoteTestUi: FC<PropsWithChildren> = ({ children }) => {
 export const renderRemote: typeof render = async (ui, options) => {
   await cleanup();
   const result = await render(<RemoteTestUi>{ui}</RemoteTestUi>, options);
+  await waitForHostTree();
   await setNeutralPointerPosition();
   resetFocus();
   return result;
@@ -108,6 +109,39 @@ const isPainted = (element: Element): boolean => {
   }
   const { display, visibility } = getComputedStyle(element);
   return display !== "none" && visibility !== "hidden";
+};
+
+/*
+ * `render()` resolves before <RemoteRenderer /> has materialised the host tree
+ * (see `waitForPaintedContent` below), so a key press sent right after it lands
+ * on `body` and the scenario runs on from a state it never asked for.
+ *
+ * Unlike the screenshot gate this one cannot look at the container alone: a
+ * scenario that renders only an overlay paints nothing but its portal. The
+ * react-aria live announcer is excluded because it outlives the scenario that
+ * created it and would end the wait before the next host tree exists.
+ */
+const isHostOutput = (element: Element, container: Element): boolean =>
+  container.contains(element)
+    ? element !== container
+    : !element.contains(container) && !element.closest("[data-live-announcer]");
+
+const waitForHostTree = async (): Promise<void> => {
+  const container = rootContainerLocator.element();
+  await expect
+    .poll(
+      () =>
+        Array.from(document.body.querySelectorAll("*")).some(
+          (element) => isHostOutput(element, container) && isPainted(element),
+        ),
+      {
+        // Below the browser project's 15s `testTimeout`, so this message reaches the report.
+        timeout: 10_000,
+        message:
+          "The remote scenario never painted any host output, neither in the root container nor in a portal.",
+      },
+    )
+    .toBe(true);
 };
 
 /*
