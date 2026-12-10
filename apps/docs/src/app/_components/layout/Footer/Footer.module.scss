@@ -12,9 +12,11 @@
     flex: 1 1 auto;
   }
 
+  // The wordmark draws in `currentColor`, so it takes the highlight here (#3809)
   .mittwaldLogo {
     width: 240px !important;
     height: 50px !important;
+    color: var(--text--highlight-color--default);
   }
 }
 
