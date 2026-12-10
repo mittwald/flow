@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.9.0-next.23](https://github.com/mittwald/flow/compare/1.9.0-next.22...1.9.0-next.23) (2026-12-10)
+
+**Note:** Version bump only for package @mittwald/ext-bridge
+
 ## [1.9.0-next.22](https://github.com/mittwald/flow/compare/1.8.24...1.9.0-next.22) (2026-12-10)
 
 ## [1.9.0-next.21](https://github.com/mittwald/flow/compare/1.8.23...1.9.0-next.21) (2026-12-10)

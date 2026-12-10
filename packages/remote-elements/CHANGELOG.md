@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.9.0-next.23](https://github.com/mittwald/flow/compare/1.9.0-next.22...1.9.0-next.23) (2026-12-10)
+
+### Features
+
+* **AccentBox:** add backgroundPosition and backgroundSize ([2b15283](https://github.com/mittwald/flow/commit/2b15283785fdc4f709928d5b35b51fb21bade28c))
+
 ## [1.9.0-next.22](https://github.com/mittwald/flow/compare/1.8.24...1.9.0-next.22) (2026-12-10)
 
 ## [1.9.0-next.21](https://github.com/mittwald/flow/compare/1.8.23...1.9.0-next.21) (2026-12-10)

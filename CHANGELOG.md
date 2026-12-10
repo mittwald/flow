@@ -3,6 +3,28 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.9.0-next.23](https://github.com/mittwald/flow/compare/1.9.0-next.22...1.9.0-next.23) (2026-12-10)
+
+### Features
+
+* **AccentBox:** add backgroundPosition and backgroundSize ([2b15283](https://github.com/mittwald/flow/commit/2b15283785fdc4f709928d5b35b51fb21bade28c))
+
+### Documentation
+
+* **AccentBox:** sharpen the examples and best practices ([eb9fdda](https://github.com/mittwald/flow/commit/eb9fdda6de6e2311fd90f2cc9c96506cdcc89aa1)), closes [#3761](https://github.com/mittwald/flow/issues/3761) [#3598](https://github.com/mittwald/flow/issues/3598)
+* **BigNumber:** show three metrics in the AccentBox example ([fafcf83](https://github.com/mittwald/flow/commit/fafcf835c1d7f8b2f6faab7d3df5c2b042095299))
+
+### Tests
+
+* update visual regression screenshots ([db4d2d8](https://github.com/mittwald/flow/commit/db4d2d8a836211e91572457b35eb378cf877d5c1))
+* **visual:** wait for the host tree in renderRemote ([#3812](https://github.com/mittwald/flow/issues/3812)) ([a6081a9](https://github.com/mittwald/flow/commit/a6081a9272e9d31f444fc002582cfc3f35cd0612))
+
+## [1.8.25](https://github.com/mittwald/flow/compare/1.8.24...1.8.25) (2026-12-10)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.8.25 ([002e378](https://github.com/mittwald/flow/commit/002e37893248ffee6275775f858409144f317c69))
+
 ## [1.9.0-next.22](https://github.com/mittwald/flow/compare/1.8.24...1.9.0-next.22) (2026-12-10)
 
 ### Styles
