@@ -1,0 +1,84 @@
+---
+component: Wizard
+description:
+  Ein Wizard führt in mehreren aufeinanderfolgenden Schritten durch eine Aufgabe
+  und zeigt dabei immer nur einen Schritt an.
+---
+
+<LiveCodeEditor />
+
+---
+
+# Best Practices
+
+- Teile eine Aufgabe nur dann in Schritte auf, wenn sie dadurch leichter zu
+  bewältigen ist. Zwei bis drei Schritte sind meist genug.
+- Gib jedem Schritt einen kurzen WizardStepTitle. Er benennt den Schritt in der
+  WizardStepList und erhält beim Schrittwechsel den Fokus.
+- Biete ab dem zweiten Schritt einen Zurück-Button an.
+
+---
+
+# Schritte
+
+Ein Wizard rendert nur den aktuellen WizardStep. Ein Schritt lädt seine Daten
+also erst, wenn er erreicht wird. Zwischen den Schritten wechselst du mit einer
+[Action](/components/actions/action): `wizard="next"` wechselt zum nächsten
+Schritt, `wizard="previous"` zum vorherigen.
+
+<LiveCodeEditor example="steps" editorCollapsed />
+
+---
+
+# Ohne WizardStepList
+
+Die WizardStepList ist optional. Ohne sie zeigt der Wizard nur den aktuellen
+Schritt.
+
+<LiveCodeEditor example="without-step-list" editorCollapsed />
+
+---
+
+# Controller
+
+Mit `useWizardController` steuerst du den Wizard auch von außerhalb: Der
+Controller liest den aktuellen Schritt (`useCurrentStep`), reagiert auf
+Schrittwechsel (`useOnStepChange`) und wechselt mit `next`, `previous`, `goTo`
+und `reset` den Schritt.
+
+<LiveCodeEditor example="controller" editorCollapsed />
+
+---
+
+# Kombiniere mit …
+
+## Modal
+
+Lege im [Modal](/components/overlays/modal) Content und ActionGroup direkt in
+den WizardStep, ein Form darf dazwischen liegen. Nur dann ordnet das Modal sie
+wie seinen eigenen Inhalt und seine Fußleiste an.
+
+<LiveCodeEditor example="modal" editorCollapsed />
+
+## React Hook Form
+
+Gib im `onSubmit` eines [Forms](/components/react-hook-form/form) `wizard.next`
+zurück, um nach dem erfolgreichen Absenden zum nächsten Schritt zu wechseln.
+
+Rufe `useForm` außerhalb des Wizards auf. Ein Schritt wird beim Verlassen
+entfernt, ein Formular darin verliert seine Eingaben, sobald der User
+zurückkehrt.
+
+<LiveCodeEditor example="form" editorCollapsed />
+
+---
+
+# Properties
+
+<PropertiesTables />
+
+---
+
+# Design Tokens
+
+<ComponentTokenTable />

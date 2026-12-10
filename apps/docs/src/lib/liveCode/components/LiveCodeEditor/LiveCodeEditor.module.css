@@ -29,6 +29,8 @@
   > :global(.flow--tabs),
   > :global(.flow--text),
   > :global(.flow--tab-navigation),
+  > :global(.flow--wizard--step),
+  > :global(.flow--wizard--step-navigation),
   > form {
     align-self: stretch;
   }
