@@ -73,6 +73,8 @@ export class RemoteAccentBoxElement extends FlowRemoteElement<RemoteAccentBoxEle
       autoSave: {},
       backgroundColor: {},
       backgroundImage: {},
+      backgroundPosition: {},
+      backgroundSize: {},
       className: {},
       color: {},
       content: {},

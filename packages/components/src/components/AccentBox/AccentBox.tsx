@@ -94,6 +94,19 @@ export interface AccentBoxProps
   color?: "default" | AlphaColor;
   /** The background image of the accent box. */
   backgroundImage?: string;
+  /**
+   * The position of the background image, as a CSS `background-position` value.
+   * Use it to keep the motif of the image visible when the box crops it.
+   *
+   * @default "0% 0%"
+   */
+  backgroundPosition?: CSSProperties["backgroundPosition"];
+  /**
+   * The size of the background image, as a CSS `background-size` value.
+   *
+   * @default "cover"
+   */
+  backgroundSize?: CSSProperties["backgroundSize"];
   /** The aspect ratio of the accent box. */
   aspectRatio?: CSSProperties["aspectRatio"];
 }
@@ -107,6 +120,8 @@ export const AccentBox = flowComponent("AccentBox", (props) => {
     color: colorFromProps,
     backgroundColor: backgroundColorFromProps = "neutral",
     backgroundImage,
+    backgroundPosition,
+    backgroundSize,
     children,
     elementType = "div",
     className,
@@ -149,6 +164,8 @@ export const AccentBox = flowComponent("AccentBox", (props) => {
   const style = {
     backgroundColor: isAFlowColor ? undefined : backgroundColor,
     backgroundImage: backgroundImage ? `url(${backgroundImage})` : undefined,
+    backgroundPosition,
+    backgroundSize,
     aspectRatio,
     ...styleFromProps,
   };

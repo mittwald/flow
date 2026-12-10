@@ -1,39 +1,41 @@
 import {
   AccentBox,
   BigNumber,
-  Button,
   ColumnLayout,
-  Flex,
+  Icon,
   Text,
 } from "@mittwald/flow-react-components";
+import {
+  IconArrowDownRight,
+  IconArrowUpRight,
+} from "@tabler/icons-react";
 
-<ColumnLayout>
+<ColumnLayout s={[1, 1, 1]}>
   <AccentBox>
-    <Flex direction="column" gap="s" align="center">
-      <BigNumber>
-        <Text>250 ms</Text>
-        <Text>Dateioperationen</Text>
-      </BigNumber>
-      <Text>
-        <small>Geringer Optimierungsbedarf</small>
-      </Text>
-      <Button size="s" variant="outline" color="secondary">
-        Details anzeigen
-      </Button>
-    </Flex>
+    <BigNumber>
+      <Text>1.284</Text>
+      <Icon color="success" aria-label="Gestiegen">
+        <IconArrowUpRight />
+      </Icon>
+      <Text>Besucher</Text>
+    </BigNumber>
   </AccentBox>
   <AccentBox>
-    <Flex direction="column" gap="xs" align="center">
-      <BigNumber>
-        <Text>100 ms</Text>
-        <Text>Serveroperationen</Text>
-      </BigNumber>
-      <Text>
-        <small>Optimierungsbedarf</small>
-      </Text>
-      <Button size="s" variant="outline" color="secondary">
-        Details anzeigen
-      </Button>
-    </Flex>
+    <BigNumber>
+      <Text>320 ms</Text>
+      <Icon color="danger" aria-label="Gestiegen">
+        <IconArrowUpRight />
+      </Icon>
+      <Text>Ladezeit</Text>
+    </BigNumber>
+  </AccentBox>
+  <AccentBox>
+    <BigNumber>
+      <Text>12 GB</Text>
+      <Icon color="success" aria-label="Gesunken">
+        <IconArrowDownRight />
+      </Icon>
+      <Text>Speicherplatz</Text>
+    </BigNumber>
   </AccentBox>
 </ColumnLayout>;

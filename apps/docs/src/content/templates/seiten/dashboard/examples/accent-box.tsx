@@ -6,13 +6,11 @@ import {
   Flex,
   Header,
   Heading,
-  Icon,
   LayoutCard,
   Link,
   Section,
   Text,
 } from "@mittwald/flow-react-components";
-import { IconHeartHandshake } from "@tabler/icons-react";
 
 export default () => {
   return (
@@ -80,25 +78,38 @@ export default () => {
         </LayoutCard>
       </ColumnLayout>
       <LayoutCard>
-        <AccentBox color="dark">
-          <Icon>
-            <IconHeartHandshake />
-          </Icon>
-          <Section>
-            <Heading>
-              Entwickle deine eigene Extension
-            </Heading>
-            <Text>
-              Du hast Lust als Organisation deine eigene
-              Extension zu bauen und sie der Community
-              bereitzustellen? Du hast vorab noch Fragen
-              rund um die Contribution? Lass uns drüber
-              quatschen.
-            </Text>
-            <Link href="#" target="_blank">
-              Contributor werden
+        <AccentBox backgroundColor="gradient-salmon">
+          <Flex
+            align="center"
+            justify="space-between"
+            wrap="wrap"
+            gap="m"
+          >
+            <Flex grow>
+              <Section>
+                <Heading size="l">
+                  Entwickle deine eigene Extension
+                </Heading>
+                <Text>
+                  Entwickle <strong>eigene Features</strong>
+                  , optimiere deine Workflows und teile
+                  deine Ideen mit der Community. Deiner
+                  Kreativität sind keine Grenzen gesetzt!
+                </Text>
+              </Section>
+            </Flex>
+            <Link href="https://www.mittwald.de/lp/contributoren-marktplatz">
+              <Button color="dark" variant="outline">
+                Contributor werden
+              </Button>
             </Link>
-          </Section>
+          </Flex>
+          <Link
+            slot="action"
+            href="https://www.mittwald.de/lp/contributoren-marktplatz"
+          >
+            Contributor werden
+          </Link>
         </AccentBox>
       </LayoutCard>
     </ColumnLayout>
