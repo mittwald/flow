@@ -22,20 +22,20 @@ Anfang an fest, genügt ein Overlay zum
 # Aufbau
 
 - **Overlay-Container** – Ein [Modal](/components/overlays/modal), meist als
-  `offCanvas`. Die Schritte sind Zustände darin, keine eigenen Seiten.
+  `offCanvas`. Darin führt ein [Wizard](/components/navigation/wizard) durch die
+  Schritte; sie sind Zustände des Overlays, keine eigenen Seiten.
 - **Auswahl am Anfang** – Der erste Schritt trifft die Auswahl, von der alle
   weiteren abhängen; eine Auswahl mitten im Vorgang würde vorherige Eingaben
   entwerten. Jeder Schritt bildet eine Entscheidung ab, nicht nur eine
   Feldergruppe.
-- **Überschrift** – Eine [Heading](/components/content/heading) wechselt mit dem
-  Schritt und nimmt die Auswahl auf – aus „DNS-Eintrag anlegen" wird „MX-Eintrag
-  anlegen".
-- **Aktionen** – Eine [ActionGroup](/components/actions/action-group) ordnet die
-  Buttons nach Farbe: die weiterführende Aktion rechts, „Abbrechen" links. Der
-  Zurück-Button führt zum vorherigen Schritt und erhält bei drei Buttons
-  `slot="secondary"`, damit er nicht mit „Abbrechen" zusammenfällt. Bereits
-  getätigte Eingaben bleiben beim Zurückgehen erhalten, soweit sie zur
-  geänderten Auswahl noch passen.
+- **Überschrift** – Die [Heading](/components/content/heading) des Modals
+  benennt den Vorgang. Der WizardStepTitle benennt den Schritt und nimmt die
+  Auswahl auf – aus „Typ auswählen" wird „MX-Eintrag".
+- **Aktionen** – Eine [ActionGroup](/components/actions/action-group) pro
+  Schritt: die weiterführende Aktion rechts, „Abbrechen" links. Ab dem zweiten
+  Schritt führt ein Zurück-Button zum vorherigen Schritt. Bereits getätigte
+  Eingaben bleiben beim Zurückgehen erhalten, solange du sie außerhalb des
+  Wizards hältst.
 
 ---
 

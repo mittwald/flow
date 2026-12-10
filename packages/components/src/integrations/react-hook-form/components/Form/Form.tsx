@@ -223,8 +223,9 @@ export function Form<F extends FieldValues>(props: FormProps<F>) {
     }
     // The callback runs after the submit itself has finished (and after
     // SubmitButton's success feedback), so it needs its own permission to close
-    // the Modal.
-    runWithGrantedModalClose(modalController, callback);
+    // the Modal. Its promise keeps the button pending, e.g. while a wizard
+    // loads its next step.
+    return runWithGrantedModalClose(modalController, callback);
   };
 
   const refWithHotkeySubmit = useHotkeySubmit({

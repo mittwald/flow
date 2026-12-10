@@ -18,10 +18,19 @@ export function getExecutionFunction(action: ActionModel): ActionFn {
     openModal,
     closeModal,
     toggleModal,
+    wizard,
   } = action.actionProps;
 
   if (onAction) {
     return onAction;
+  }
+
+  if (wizard) {
+    const { wizardController } = action;
+    return () =>
+      wizard === "next"
+        ? wizardController?.next()
+        : wizardController?.previous();
   }
 
   if (openOverlay) {

@@ -1,6 +1,11 @@
 import { Button, Link, MenuItem } from "@/auto-generated";
 import { watchMobxValue } from "@/lib/mobxSelector";
-import { dynamic, mapChildren } from "@/overlays/childProps";
+import {
+  dynamic,
+  flattenChildren,
+  mapChildren,
+  withContextProps,
+} from "@/overlays/childProps";
 import {
   injectOverlayContext,
   isOverlayController,
@@ -17,9 +22,14 @@ import {
   type ExtractPropTypes,
   type InjectionKey,
   type PropType,
+  type VNode,
 } from "vue";
 import { composition } from "@/lib/composition";
 import { useComponentUsage } from "@/composables/useComponentUsage";
+import {
+  injectWizardController,
+  type WizardController,
+} from "@/wizard/wizardController";
 
 export type ActionFn = (...args: never[]) => unknown | Promise<unknown>;
 
@@ -71,6 +81,15 @@ const actionProps = {
   openModal: { type: Boolean, default: undefined },
   /** Whether the surrounding modal is opened or closed. */
   toggleModal: { type: Boolean, default: undefined },
+  /**
+   * Moves the surrounding `Wizard` to the next or the previous step. A
+   * `previous` action is hidden while there is no step to return to, and its
+   * button defaults to the look of a secondary action.
+   */
+  wizard: {
+    type: String as PropType<"next" | "previous">,
+    default: undefined,
+  },
   /** Stops the execution here: parent actions are not executed. */
   break: { type: Boolean, default: undefined },
   /** The number of parent actions skipped. `true` skips one. */
@@ -89,6 +108,7 @@ interface ActionModel {
   parent?: ActionModel;
   state: ActionState;
   overlayContext: OverlayContext;
+  wizardController?: WizardController;
 }
 
 const actionKey: InjectionKey<ActionModel> = Symbol("flowAction");
@@ -152,10 +172,17 @@ const getExecutionFunction = (action: ActionModel): Fn => {
     openModal,
     closeModal,
     toggleModal,
+    wizard,
   } = action.props;
 
   if (onAction) {
     return onAction as Fn;
+  }
+  if (wizard) {
+    return () =>
+      wizard === "next"
+        ? action.wizardController?.next()
+        : action.wizardController?.previous();
   }
   if (openOverlay) {
     return () => resolveOverlay(action, openOverlay)?.open();
@@ -297,13 +324,19 @@ export const Action = defineComponent({
       parent: inject(actionKey, undefined),
       state: new ActionState(),
       overlayContext: injectOverlayContext(),
+      wizardController: injectWizardController(),
     };
     provide(actionKey, model);
 
     const state = watchMobxValue(() => model.state.state);
     const run = dynamic((...args: unknown[]) => execute(model, args));
+    const canGoBack = model.wizardController?.canGoBack;
 
     return () => {
+      const isWizardPrevious = props.wizard === "previous";
+      if (isWizardPrevious && !canGoBack?.value) {
+        return null;
+      }
       const states = {
         isPending: state.value === "isPending",
         isSucceeded: state.value === "isSucceeded",
@@ -311,7 +344,20 @@ export const Action = defineComponent({
         "aria-disabled": state.value === "isExecuting",
       };
 
-      return mapChildren(slots.default?.(), (child) =>
+      const withPreviousDefaults = (child: VNode): VNode =>
+        isWizardPrevious && child.type === Button
+          ? withContextProps(child, {
+              color: "secondary",
+              variant: "soft",
+              slot: "secondary",
+            })
+          : child;
+
+      const children = flattenChildren(slots.default?.()).map(
+        withPreviousDefaults,
+      );
+
+      return mapChildren(children, (child) =>
         child.type === Button
           ? { ...states, onPress: run }
           : child.type === MenuItem

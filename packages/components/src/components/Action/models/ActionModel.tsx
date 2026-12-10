@@ -9,6 +9,8 @@ import { ActionStateContext } from "@/components/Action/models/ActionStateContex
 import type { OverlayContext } from "@/lib/controller/overlay/context";
 import { useOverlayContext } from "@/lib/controller/overlay/context";
 import type { OverlayReference } from "@/lib/controller/overlay/OverlayController";
+import { useWizardContext } from "@/components/Wizard/lib/context";
+import type { WizardController } from "@/components/Wizard/lib/WizardController";
 
 interface InitObject {
   actionProps: ActionProps;
@@ -16,6 +18,7 @@ interface InitObject {
   confirmationModalController: OverlayController;
   needsConfirmation: boolean;
   overlayContext: OverlayContext;
+  wizardController?: WizardController;
   state: ActionState;
 }
 
@@ -26,6 +29,7 @@ export class ActionModel {
   public readonly parentAction?: ActionModel;
   public readonly confirmationModalController: OverlayController;
   public readonly overlayContext: OverlayContext;
+  public readonly wizardController?: WizardController;
 
   private constructor(init: InitObject) {
     const {
@@ -33,6 +37,7 @@ export class ActionModel {
       needsConfirmation,
       parentAction,
       overlayContext,
+      wizardController,
       confirmationModalController,
       state,
     } = init;
@@ -42,6 +47,7 @@ export class ActionModel {
     this.confirmationModalController = confirmationModalController;
     this.needsConfirmation = needsConfirmation;
     this.overlayContext = overlayContext;
+    this.wizardController = wizardController;
     this.state = state;
   }
 
@@ -51,12 +57,14 @@ export class ActionModel {
   ): ActionModel {
     const parentAction = useContext(actionContext);
     const overlayContext = useOverlayContext();
+    const wizardController = useWizardContext()?.controller;
     const confirmationModalController = OverlayController.useNew();
     const state = ActionState.useNew();
 
     return new ActionModel({
       parentAction,
       overlayContext,
+      wizardController,
       confirmationModalController,
       needsConfirmation: false,
       actionProps,
@@ -79,6 +87,7 @@ export class ActionModel {
       actionProps: action.actionProps,
       confirmationModalController: action.confirmationModalController,
       overlayContext: action.overlayContext,
+      wizardController: action.wizardController,
       state: action.state,
       needsConfirmation: false,
       parentAction: ActionModel.useNew(

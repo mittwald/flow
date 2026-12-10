@@ -5,7 +5,6 @@ import { Button } from "@/components/Button";
 import defaultMeta from "./Default.stories";
 import { Content } from "@/components/Content";
 import { Section } from "@/components/Section";
-import { Text } from "@/components/Text";
 import { ActionGroup } from "@/components/ActionGroup";
 import { TextField } from "@/components/TextField";
 import { dummyText } from "@/lib/dev/dummyText";
@@ -30,12 +29,9 @@ export const SizeChange: Story = {
         <Heading>{dummyText.short}</Heading>
         <Content>
           <Section>
-            {size === "s" && <Text>{dummyText.long}</Text>}
-            {size === "m" && (
-              <TextField>
-                <Label>{dummyText.short}</Label>
-              </TextField>
-            )}
+            <TextField>
+              <Label>{dummyText.short}</Label>
+            </TextField>
 
             <Button onPress={() => setSize(size === "s" ? "m" : "s")}>
               Change size
