@@ -39,6 +39,20 @@ export {
   type NotificationProviderProps,
   Wrap,
   type WrapProps,
+  Wizard,
+  type WizardProps,
+  WizardController,
+  type WizardControllerOptions,
+  type WizardStepChangeHandler,
+  type WizardStepId,
+  WizardStep,
+  type WizardStepProps,
+  WizardStepList,
+  type WizardStepListProps,
+  WizardStepTitle,
+  type WizardStepTitleProps,
+  useWizardController,
+  type UseWizardControllerOptions,
 } from "@/components/public";
 
 export * from "@/lib/controller/public";

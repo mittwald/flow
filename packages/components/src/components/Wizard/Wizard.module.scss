@@ -1,0 +1,199 @@
+@use "@/styles/mixins/ellipsis";
+@use "@/styles/mixins/focus";
+
+@keyframes step-enter {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Elements */
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-px--m);
+  outline: none;
+  animation: step-enter var(--transition--duration--default) ease-out;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+.stepTitle {
+  outline: none;
+}
+
+/* In a modal, the step's title, content and actions are the dialog's own
+   sections — the step gives up its box, like a form does there. */
+/* stylelint-disable selector-max-type -- consumer form, no class */
+[role="dialog"] > .step,
+[role="dialog"] > form > .step {
+  /* stylelint-enable selector-max-type */
+  display: contents;
+  animation: none;
+
+  /* The action group is the dialog's footer bar: it stays, its buttons fade. */
+  /* stylelint-disable selector-max-type -- consumer form, no class */
+  > :not(form, :global(.flow--action-group)),
+  > form > :not(:global(.flow--action-group)),
+  > :global(.flow--action-group) > *,
+  > form > :global(.flow--action-group) > * {
+    animation: step-enter var(--transition--duration--default) ease-out;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+  /* stylelint-enable selector-max-type */
+
+  /* A `Form` around the step's content and actions, as in a modal itself. */
+  // stylelint-disable-next-line selector-max-type -- consumer form, no class
+  > form {
+    display: contents;
+  }
+
+  > .stepTitle:not(.stepTitleHidden) {
+    padding-top: var(--modal--padding);
+    padding-inline: var(--modal--padding);
+  }
+}
+
+.stepNavigation {
+  margin-block-end: var(--size-px--m);
+}
+
+/* stylelint-disable selector-max-type -- consumer form, no class */
+[role="dialog"] > .stepNavigation,
+[role="dialog"] > form > .stepNavigation {
+  /* stylelint-enable selector-max-type */
+  margin-block-end: 0;
+  padding-top: var(--modal--padding);
+  padding-inline: var(--modal--padding);
+}
+
+.stepList {
+  display: flex;
+  gap: var(--wizard--step-list--spacing);
+}
+
+.stepListItem {
+  display: flex;
+  align-items: center;
+  gap: var(--wizard--step--spacing);
+  font-size: var(--wizard--step--font-size);
+  font-weight: var(--wizard--step--font-weight--default);
+  color: var(--wizard--step--color--upcoming);
+  cursor: default;
+  border-radius: var(--size-px--xs);
+
+  &:not(:last-child) {
+    flex: 1 1 auto;
+
+    &::after {
+      content: "";
+      flex: 1;
+      min-inline-size: var(--wizard--step-connector--min-width);
+      margin-inline-start: calc(
+        var(--wizard--step-list--spacing) - var(--wizard--step--spacing)
+      );
+      border-block-start: var(--wizard--step-connector--width)
+        var(--wizard--step-connector--style)
+        var(--wizard--step-connector--color);
+    }
+  }
+
+  /* An upcoming step the user can select (`allowsSelectingIncompleteSteps`). */
+  &:not([data-completed], [data-current], [data-disabled]) {
+    color: var(--wizard--step--color--selectable);
+  }
+
+  &[data-completed] {
+    color: var(--wizard--step--color--completed);
+  }
+
+  &[data-current] {
+    min-inline-size: 0;
+    color: var(--wizard--step--color--current);
+    font-weight: var(--wizard--step--font-weight--current);
+  }
+
+  &:not([data-disabled], [data-current]) {
+    cursor: pointer;
+  }
+
+  &[data-focus-visible] {
+    @include focus.focus;
+  }
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The step list shows the title, so the step keeps it for screen readers. */
+.stepTitleHidden {
+  @include visually-hidden;
+}
+
+.stepListItemTitle {
+  @include ellipsis.ellipsis;
+
+  .stepListItem:not([data-disabled], [data-current]) & {
+    text-decoration: underline;
+  }
+}
+
+/* Too narrow for every title: only the current step keeps its title. */
+.condensed .stepListItem:not([data-current]) .stepListItemTitle {
+  @include visually-hidden;
+}
+
+.stepNumber {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--wizard--step-number--size);
+  block-size: var(--wizard--step-number--size);
+  font-size: var(--wizard--step-number--font-size);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-box: trim-both cap alphabetic;
+  border-radius: var(--wizard--step-number--corner-radius);
+  background-color: var(--wizard--step-number--background-color--upcoming);
+  color: var(--wizard--step-number--content-color--upcoming);
+
+  .stepListItem:not([data-completed], [data-current], [data-disabled]) & {
+    background-color: var(--wizard--step-number--background-color--selectable);
+    color: var(--wizard--step-number--content-color--selectable);
+  }
+
+  .stepListItem[data-completed] & {
+    background-color: var(--wizard--step-number--background-color--completed);
+    color: var(--wizard--step-number--content-color--completed);
+  }
+
+  .stepListItem[data-current] & {
+    background-color: var(--wizard--step-number--background-color--current);
+    color: var(--wizard--step-number--content-color--current);
+  }
+}
+
+/* The modal's mobile padding, as its header and content use it. */
+@media (max-width: 768px) {
+  /* stylelint-disable selector-max-type -- consumer form, no class */
+  [role="dialog"] > .stepNavigation,
+  [role="dialog"] > form > .stepNavigation,
+  [role="dialog"] > .step > .stepTitle:not(.stepTitleHidden),
+  [role="dialog"] > form > .step > .stepTitle:not(.stepTitleHidden) {
+    /* stylelint-enable selector-max-type */
+    padding-inline: var(--modal--padding-mobile);
+  }
+}

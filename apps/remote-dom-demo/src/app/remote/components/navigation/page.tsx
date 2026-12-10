@@ -2,6 +2,8 @@
 import { useState } from "react";
 import { ComponentGroupPage } from "@/app/remote/components/_lib/ComponentGroupPage";
 import {
+  Action,
+  ActionGroup,
   AlertIcon,
   Breadcrumb,
   Button,
@@ -17,6 +19,11 @@ import {
   NavigationGroup,
   Section,
   TabNavigation,
+  Text,
+  Wizard,
+  WizardStep,
+  WizardStepList,
+  WizardStepTitle,
 } from "@mittwald/flow-remote-react-components";
 
 export default function Page() {
@@ -88,6 +95,43 @@ export default function Page() {
           </Link>
           <Link href="#">Backups</Link>
         </TabNavigation>
+      </Section>
+
+      <Section>
+        <Heading level={3}>Wizard</Heading>
+        <Wizard>
+          <WizardStepList aria-label="Mission steps" />
+          <WizardStep id="crew">
+            <WizardStepTitle>Crew</WizardStepTitle>
+            <Text>Assemble the crew for the run to Kessel.</Text>
+            <ActionGroup>
+              <Action wizard="next">
+                <Button>Next</Button>
+              </Action>
+            </ActionGroup>
+          </WizardStep>
+          <WizardStep id="cargo">
+            <WizardStepTitle>Cargo</WizardStepTitle>
+            <Text>Load the cargo into the hold.</Text>
+            <ActionGroup>
+              <Action wizard="next">
+                <Button>Next</Button>
+              </Action>
+              <Action wizard="previous">
+                <Button>Back</Button>
+              </Action>
+            </ActionGroup>
+          </WizardStep>
+          <WizardStep id="launch">
+            <WizardStepTitle>Launch</WizardStepTitle>
+            <Text>Ready for the jump to lightspeed.</Text>
+            <ActionGroup>
+              <Action wizard="previous">
+                <Button>Back</Button>
+              </Action>
+            </ActionGroup>
+          </WizardStep>
+        </Wizard>
       </Section>
     </ComponentGroupPage>
   );
