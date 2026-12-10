@@ -13,6 +13,12 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 * **sync:** take the stable changelogs from main ([14e6472](https://github.com/mittwald/flow/commit/14e6472b3b107d3e8df86810cdfb334442241409))
 
+## [1.8.23](https://github.com/mittwald/flow/compare/1.8.22...1.8.23) (2026-12-10)
+
+### Build System
+
+* **deps:** bump axios from 1.20.0 to 1.21.0 ([#3722](https://github.com/mittwald/flow/issues/3722)) ([66e3943](https://github.com/mittwald/flow/commit/66e3943cd8d0fed94bd4428d04d7dc42fa904e3b))
+
 ## [1.8.22](https://github.com/mittwald/flow/compare/1.8.21...1.8.22) (2026-12-10)
 
 ### Bug Fixes
