@@ -3,6 +3,165 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.9.0-next.22](https://github.com/mittwald/flow/compare/1.8.24...1.9.0-next.22) (2026-12-10)
+
+## [1.9.0-next.21](https://github.com/mittwald/flow/compare/1.8.23...1.9.0-next.21) (2026-12-10)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.9.0-next.21 ([d3b18e1](https://github.com/mittwald/flow/commit/d3b18e1f43c9f742d9a899c4ad7a3381dbdd65a8))
+
+## [1.9.0-next.20](https://github.com/mittwald/flow/compare/1.8.22...1.9.0-next.20) (2026-12-10)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.9.0-next.20 ([d284dcc](https://github.com/mittwald/flow/commit/d284dcca2ea980e55767f709edae82395369cd8c))
+
+## [1.9.0-next.19](https://github.com/mittwald/flow/compare/1.9.0-next.18...1.9.0-next.19) (2026-12-09)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.9.0-next.19 ([ce4443b](https://github.com/mittwald/flow/commit/ce4443b8a8c14cf3ed2c2f360160ec9a12f8a8e1))
+
+## [1.9.0-next.18](https://github.com/mittwald/flow/compare/1.8.21...1.9.0-next.18) (2026-12-09)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.9.0-next.18 ([10577d6](https://github.com/mittwald/flow/commit/10577d6102ed3839a20d9c51ee2e5bd5c7d155d8))
+
+## [1.9.0-next.17](https://github.com/mittwald/flow/compare/1.9.0-next.16...1.9.0-next.17) (2026-12-09)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.9.0-next.17 ([97b1a00](https://github.com/mittwald/flow/commit/97b1a005c18be3ff79d0c0da16c11c4731ed4a6e))
+
+### Code Refactoring
+
+* **design-tokens:** name disabled roles by step ([022cdff](https://github.com/mittwald/flow/commit/022cdff16b3b746cc074c0c42485c64a46f583c7))
+
+## [1.9.0-next.16](https://github.com/mittwald/flow/compare/1.9.0-next.15...1.9.0-next.16) (2026-12-09)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.9.0-next.16 ([4edee7e](https://github.com/mittwald/flow/commit/4edee7e7e1d8d1c832d2c3abe23ba4a8c78132ea))
+
+## [1.9.0-next.15](https://github.com/mittwald/flow/compare/1.9.0-next.14...1.9.0-next.15) (2026-12-09)
+
+### Features
+
+* **design-tokens:** give disabled its own semantic roles ([69d0b7e](https://github.com/mittwald/flow/commit/69d0b7eeaa03460a9d5f56f044de0b8d08fc32cd))
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.9.0-next.15 ([fc313c4](https://github.com/mittwald/flow/commit/fc313c4895cb5169ffb83d3cbfb57a7e7bf2110f))
+
+## [1.9.0-next.14](https://github.com/mittwald/flow/compare/1.8.19...1.9.0-next.14) (2026-12-08)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.9.0-next.14 ([a9fa8a4](https://github.com/mittwald/flow/commit/a9fa8a4dc6b9d4eb98bde8fb6d16370f9c51abae))
+
+## [1.9.0-next.13](https://github.com/mittwald/flow/compare/1.8.18...1.9.0-next.13) (2026-12-08)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.9.0-next.13 ([c03d6df](https://github.com/mittwald/flow/commit/c03d6df339ecb34e0a9ad324f95a2e892c827f6c))
+
+## [1.9.0-next.12](https://github.com/mittwald/flow/compare/1.9.0-next.11...1.9.0-next.12) (2026-12-08)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.9.0-next.12 ([80aabfd](https://github.com/mittwald/flow/commit/80aabfd4035496ac1ec6056721081abce8b00422))
+
+## [1.9.0-next.11](https://github.com/mittwald/flow/compare/1.8.17...1.9.0-next.11) (2026-12-08)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.9.0-next.11 ([2de200b](https://github.com/mittwald/flow/commit/2de200baf863546c873b42e366893e58aef3fe35))
+
+## [1.9.0-next.10](https://github.com/mittwald/flow/compare/1.9.0-next.9...1.9.0-next.10) (2026-12-08)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.9.0-next.10 ([9793924](https://github.com/mittwald/flow/commit/97939246c337a34d865fa56d4b0e881298dd8fe5))
+
+## [1.9.0-next.9](https://github.com/mittwald/flow/compare/1.9.0-next.8...1.9.0-next.9) (2026-12-08)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.9.0-next.9 ([5768cda](https://github.com/mittwald/flow/commit/5768cda7b8f533ddee90a74f13d61fda9e17ddb5))
+
+## [1.9.0-next.8](https://github.com/mittwald/flow/compare/1.8.16...1.9.0-next.8) (2026-12-07)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.9.0-next.8 ([8ae5e58](https://github.com/mittwald/flow/commit/8ae5e58d9da90b95b726052d88d720ee6b1babb2))
+
+### Tests
+
+* **design-tokens:** rate CodeEditor lint colors in the contrast audit ([5686299](https://github.com/mittwald/flow/commit/5686299c1768a707d6705534cc016788fb43fddb))
+
+## [1.9.0-next.7](https://github.com/mittwald/flow/compare/1.9.0-next.6...1.9.0-next.7) (2026-12-07)
+
+### Features
+
+* **CodeEditor:** style linter diagnostics with Flow tokens ([beced0c](https://github.com/mittwald/flow/commit/beced0cb7fc322c88cb62f006955a89d37adcb26))
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.9.0-next.7 ([7bfe61d](https://github.com/mittwald/flow/commit/7bfe61d1d017650b1939d51715aaf57647583a88))
+
+## [1.9.0-next.6](https://github.com/mittwald/flow/compare/1.9.0-next.5...1.9.0-next.6) (2026-12-07)
+
+### Features
+
+* **AlertBadge:** support onPress like Badge ([f613aaa](https://github.com/mittwald/flow/commit/f613aaa28950dddc70988def7a0789f911cd94e9)), closes [#3744](https://github.com/mittwald/flow/issues/3744)
+* **Badge:** support the brand gradients ([cbb3837](https://github.com/mittwald/flow/commit/cbb38377406f325cc2e5139dee10df6b3766d81f)), closes [#3679](https://github.com/mittwald/flow/issues/3679)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.9.0-next.6 ([42a9b37](https://github.com/mittwald/flow/commit/42a9b37d5fac9039c41011ddefb3175c46cb5a9b))
+
+## [1.9.0-next.5](https://github.com/mittwald/flow/compare/1.8.15...1.9.0-next.5) (2026-12-07)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.9.0-next.5 ([4839ea8](https://github.com/mittwald/flow/commit/4839ea899f8083cdc7a53fa15428760b303b379b))
+
+## [1.9.0-next.4](https://github.com/mittwald/flow/compare/1.8.5...1.9.0-next.4) (2026-12-07)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.9.0-next.4 ([fbd359d](https://github.com/mittwald/flow/commit/fbd359dc042ca3e00e2963d3daf5ac1210b216ed))
+
+## [1.9.0-next.3](https://github.com/mittwald/flow/compare/1.8.2...1.9.0-next.3) (2026-12-07)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.9.0-next.3 ([1365274](https://github.com/mittwald/flow/commit/136527442d03a15cb4c7ef5a67d5b33e45462923))
+
+## [1.9.0-next.2](https://github.com/mittwald/flow/compare/1.8.1...1.9.0-next.2) (2026-12-07)
+
+### Features
+
+* **ThemeScope:** render a page section in a fixed theme ([87dd24b](https://github.com/mittwald/flow/commit/87dd24ba59ca7d0942719fbf29808262c656eeba)), closes [#3643](https://github.com/mittwald/flow/issues/3643)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.9.0-next.2 ([b4de8b0](https://github.com/mittwald/flow/commit/b4de8b0f2e7cc0f49ea34a64aa3075e088b9d795))
+
+## [1.9.0-next.1](https://github.com/mittwald/flow/compare/1.9.0-next.0...1.9.0-next.1) (2026-12-04)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.9.0-next.1 ([3aa2655](https://github.com/mittwald/flow/commit/3aa265524fc938f604fe27f1fd525bef2100d754))
+
+## [1.9.0-next.0](https://github.com/mittwald/flow/compare/1.8.0...1.9.0-next.0) (2026-12-03)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.9.0-next.0 ([4338e40](https://github.com/mittwald/flow/commit/4338e40824ab470ffe133b28710c3ebdcbb95ca7))
+
 ## [1.9.0-next.21](https://github.com/mittwald/flow/compare/1.9.0-next.20...1.9.0-next.21) (2026-12-10)
 
 **Note:** Version bump only for package @mittwald/flow-design-tokens
