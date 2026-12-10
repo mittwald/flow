@@ -15,6 +15,8 @@ import {
 } from "@/auto-generated";
 import { IconClose } from "@/icons";
 import Action from "@/components/Action";
+import { Wizard } from "@/wizard/Wizard";
+import { WizardStep } from "@/wizard/WizardStep";
 import { useLanguage } from "@/composables/remoteContext";
 import { confirmCloseTexts } from "@/overlays/locales";
 import {
@@ -403,6 +405,20 @@ export const Modal = defineComponent({
                   },
                 }
               : nestedHeadingRules(grandChild),
+        };
+      }
+      if (child.type === Wizard) {
+        /* Flow's props context passes through the wizard to each step. */
+        return {
+          children: (step) =>
+            step.type === WizardStep
+              ? {
+                  children: (grandChild) =>
+                    grandChild.type === Heading
+                      ? undefined
+                      : childRules(grandChild),
+                }
+              : undefined,
         };
       }
       if (child.type === ActionGroup) {
