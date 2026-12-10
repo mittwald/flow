@@ -17,6 +17,8 @@ declare const classNames: {
   readonly "flow--tabs": "flow--tabs";
   readonly "flow--text": "flow--text";
   readonly "flow--tab-navigation": "flow--tab-navigation";
+  readonly "flow--wizard--step": "flow--wizard--step";
+  readonly "flow--wizard--step-navigation": "flow--wizard--step-navigation";
   readonly row: "row";
   readonly liveCodeEditor: "liveCodeEditor";
   readonly darkBackground: "darkBackground";
