@@ -13,6 +13,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 * **sync:** take the stable changelogs from main ([14e6472](https://github.com/mittwald/flow/commit/14e6472b3b107d3e8df86810cdfb334442241409))
 
+## [1.8.22](https://github.com/mittwald/flow/compare/1.8.21...1.8.22) (2026-12-10)
+
+### Bug Fixes
+
+* **ext-bridge:** support i18next 27 ([#3806](https://github.com/mittwald/flow/issues/3806)) ([7f6e890](https://github.com/mittwald/flow/commit/7f6e890ec34242107a1f42d8203d5a7671f527d9))
+* **release:** skip src-less images in the figure readiness check ([#3803](https://github.com/mittwald/flow/issues/3803)) ([8d9b53d](https://github.com/mittwald/flow/commit/8d9b53d52b595d57fa27bc92485bd746a3a11db6))
+
 ## [1.8.21](https://github.com/mittwald/flow/compare/1.8.20...1.8.21) (2026-12-09)
 
 ### Build System

@@ -9,6 +9,10 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 * **sync:** take the stable changelogs from main ([14e6472](https://github.com/mittwald/flow/commit/14e6472b3b107d3e8df86810cdfb334442241409))
 
+## [1.8.22](https://github.com/mittwald/flow/compare/1.8.21...1.8.22) (2026-12-10)
+
+**Note:** Version bump only for package @mittwald/flow-components-base
+
 ## [1.8.21](https://github.com/mittwald/flow/compare/1.8.20...1.8.21) (2026-12-09)
 
 **Note:** Version bump only for package @mittwald/flow-components-base

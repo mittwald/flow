@@ -309,7 +309,10 @@ const MEASURE_EXAMPLE = `(async ({ expectations }) => {
   // pixels tall and the capture shows a thin strip of it. Same pattern as the
   // fonts: the race bounds one evaluate, the check after it decides. A broken
   // image counts as not ready too — it must abort, not land in the figure.
-  const images = [...doc.images];
+  // An <img> without a source never loads (CodeMirror's cm-widgetBuffer).
+  const images = [...doc.images].filter(
+    (img) => img.getAttribute('src') || img.getAttribute('srcset'),
+  );
   await Promise.race([
     Promise.all(images.map((img) => img.decode().catch(() => {}))),
     new Promise((resolve) => setTimeout(resolve, 5000)),
