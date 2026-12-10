@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.25](https://github.com/mittwald/flow/compare/1.8.24...1.8.25) (2026-12-10)
+
+### Styles
+
+* **ItemAction:** use dark color ([#3805](https://github.com/mittwald/flow/issues/3805)) ([5f6a179](https://github.com/mittwald/flow/commit/5f6a179dff35bafa1d91eeeb2c45aa6fc6febcde))
+
 ## [1.8.24](https://github.com/mittwald/flow/compare/1.8.23...1.8.24) (2026-12-10)
 
 ### Bug Fixes
