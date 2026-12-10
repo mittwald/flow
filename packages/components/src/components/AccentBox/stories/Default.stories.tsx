@@ -54,6 +54,8 @@ export const BackgroundImage: Story = {
     backgroundImage: dummyText.imageSrc,
     color: "light-static",
     aspectRatio: 1,
+    backgroundPosition: "center",
+    backgroundSize: "cover",
   },
   render: (props) => (
     <ColumnLayout>

@@ -148,6 +148,8 @@ test.each(testEnvironments)(
         </AccentBox>
         <AccentBox
           backgroundImage={gopher}
+          backgroundPosition="center"
+          backgroundSize="contain"
           color="light-static"
           aspectRatio={2}
         >
