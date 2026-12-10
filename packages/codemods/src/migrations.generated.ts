@@ -37,6 +37,16 @@ export const migrations: Omit<MigrationEntry, "body">[] = [
       "Search your own CSS, SCSS and TS for `var(--blur)`. Replace it with `var(--blur--subtle)` (4px) behind a full-page backdrop such as an overlay, or with `var(--blur--intense)` (32px) behind a small surface such as a header navigation. JavaScript reading `blur` from the token JSON reads `blur.subtle` or `blur.intense`. `--blur` is removed without a fallback.",
   },
   {
+    id: "text-color-body-and-highlight",
+    since: "1.8.0",
+    title: "Text color: body text and highlight are two colors now",
+    kind: "migration",
+    action: "manual",
+    remotePackage: false,
+    apply:
+      "Search your own JSX, CSS and SCSS for logos and wordmarks — the mittwald logo above all — that draw in `currentColor` or `var(--text--color--default)`, inside an `Icon`, an inline SVG or a CSS mask. Set their color to `var(--text--highlight-color--default)`. Do the same for your own headings or key figures styled with the text color. Body text, labels and icons next to text keep the text color.",
+  },
+  {
     id: "categorical-colors-own-palette",
     since: "1.7.0",
     title: "Charts: categorical colors follow Flow's own palette",
