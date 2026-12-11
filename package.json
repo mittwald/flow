@@ -57,7 +57,7 @@
     "stylelint": "^17.14.1",
     "stylelint-config-recommended-scss": "^17.0.1",
     "stylelint-config-standard": "^40.0.0",
-    "stylelint-plugin-logical-css": "^2.1.0",
+    "stylelint-plugin-logical-css": "^2.1.1",
     "stylelint-scss": "^7.2.0",
     "tsx": "^4.23.12",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
