@@ -1,4 +1,4 @@
-import { type PropsWithChildren } from "react";
+import { type FC, type PropsWithChildren, useContext } from "react";
 import type { Key } from "react-aria-components";
 import * as Aria from "react-aria-components";
 import { Button } from "@/components/Button";
@@ -28,6 +28,27 @@ export interface ComboBoxProps
   /** Called with the key of the selected option whenever the selection changes. */
   onChange?: (value: string) => void;
 }
+
+const ComboBoxOptions: FC<
+  Pick<OptionsProps, "controller" | "renderEmptyState">
+> = (props) => {
+  const { controller, renderEmptyState } = props;
+  const state = useContext(Aria.ComboBoxStateContext);
+
+  return (
+    <Options
+      controller={controller}
+      onOpenChange={(isOpen) => {
+        if (!isOpen && state?.isOpen) {
+          state.close();
+        }
+      }}
+      renderEmptyState={renderEmptyState}
+    >
+      <UiComponentTunnelExit id="options" component="ComboBox" />
+    </Options>
+  );
+};
 
 /** @flr-generate all */
 export const ComboBox = flowComponent("ComboBox", (props) => {
@@ -89,7 +110,7 @@ export const ComboBox = flowComponent("ComboBox", (props) => {
       {...skeletonProps}
       onSelectionChange={handleSelectionChange}
       onOpenChange={(isOpen, menuTrigger) => {
-        controller.setOpen(isOpen);
+        controller.syncOpen(isOpen);
         onOpenChange?.(isOpen, menuTrigger);
       }}
     >
@@ -109,15 +130,10 @@ export const ComboBox = flowComponent("ComboBox", (props) => {
 
           {children}
 
-          <Options
+          <ComboBoxOptions
             controller={controller}
-            onOpenChange={() => {
-              // cut-off to avoid double controller state changes
-            }}
             renderEmptyState={renderEmptyState}
-          >
-            <UiComponentTunnelExit id="options" component="ComboBox" />
-          </Options>
+          />
         </FieldErrorCaptureContext>
         <FieldErrorView />
       </PropsContextProvider>
