@@ -13,6 +13,4 @@ export const IconDate = createTablerIcon("outline", "calendar", "Calendar", [
   ["path", { d: "M16 3v4" }],
   ["path", { d: "M8 3v4" }],
   ["path", { d: "M4 11h16" }],
-  ["path", { d: "M11 15h1" }],
-  ["path", { d: "M12 15v3" }],
 ]) as FC;
