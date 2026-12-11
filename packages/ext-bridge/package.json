@@ -51,7 +51,7 @@
   "devDependencies": {
     "@mittwald/flow-core": "workspace:*",
     "@mittwald/typescript-config": "workspace:*",
-    "@types/node": "^25.9.3",
+    "@types/node": "^25.9.12",
     "@types/react": "^19.2",
     "@types/react-dom": "^19.2",
     "i18next": "^27.2.10",

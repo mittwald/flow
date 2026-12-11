@@ -61,7 +61,7 @@
     "@mittwald/flow-remote-react-renderer": "workspace:*",
     "@mittwald/typescript-config": "workspace:*",
     "@quilted/threads": "^3.3.1",
-    "@types/node": "^25.9.3",
+    "@types/node": "^25.9.12",
     "@types/react": "^19.2",
     "@types/react-dom": "^19.2",
     "@vitest/browser": "^4.1.11",

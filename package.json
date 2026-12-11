@@ -37,7 +37,7 @@
     "@lerna-lite/cli": "^5.6.1",
     "@lerna-lite/publish": "^5.6.1",
     "@nx/devkit": "^22.7.5",
-    "@types/node": "^25.9.3",
+    "@types/node": "^25.9.12",
     "@types/verror": "^1.10.11",
     "@types/yieldable-json": "^2.0.2",
     "@typescript/native": "npm:typescript@^7.0.2",

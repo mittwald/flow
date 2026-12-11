@@ -40,7 +40,7 @@
     "@mittwald/flow-core": "workspace:*",
     "@mittwald/flow-react-components": "workspace:*",
     "@mittwald/typescript-config": "workspace:*",
-    "@types/node": "^25.9.3",
+    "@types/node": "^25.9.12",
     "nx": "^22.7.5",
     "rimraf": "^6.1.4",
     "rollup-preserve-directives": "^1.1.3",

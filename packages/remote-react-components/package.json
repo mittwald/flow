@@ -68,7 +68,7 @@
     "@mittwald/typescript-config": "workspace:*",
     "@quilted/threads": "^3.3.1",
     "@tabler/icons-react": "^3.44.0",
-    "@types/node": "^25.9.3",
+    "@types/node": "^25.9.12",
     "@types/react-dom": "^19.2",
     "@types/semver": "^7.8.0",
     "@vitejs/plugin-react": "5.2.0",
