@@ -228,10 +228,10 @@ left, keep the merge a true merge commit — is line-agnostic and stays.
 ## 6. `close-linked-issues.yml` — the branch filter
 
 GitHub resolves `Closes #123` only on the default branch, so the workflow closes
-the issues for the other lines. Its `pull_request_target` trigger lists `next`
-and `next-major` under `branches:` — not `2.x`. Add the line's branch there, or
-a PR merged into `2.x` with `Closes #123` leaves the issue open. The glob filter
-cannot express the regex the commit guard uses, so every line is spelled out.
+the issues for the other lines. Its `push` trigger lists `next` and `next-major`
+under `branches:` — not `2.x`. Add the line's branch there, or a PR merged into
+`2.x` with `Closes #123` leaves the issue open. The glob filter cannot express
+the regex the commit guard uses, so every line is spelled out.
 
 ## 7. Verify before the first real PR
 

@@ -24,30 +24,21 @@ name: Close linked issues
 # See `.github/scripts/close-linked-issues-lib.mjs`.
 
 on:
-  # `pull_request_target`, not `pull_request`: a `pull_request` run for a PR
-  # from a FORK gets a read-only token whatever the `permissions` block says, so
-  # it could not close anything — and it would fail red on exactly the
-  # contributor PRs where nobody on the team is watching for a stale issue.
+  # `push`, not `pull_request_target: closed`: GitHub blocks
+  # `pull_request_target` in public repositories by default since 2026-12-02,
+  # and every run here ended in `startup_failure`. With `push`, no pull request
+  # starts a run with a write token, and a fork's merged pull request still
+  # closes its issues, because the push belongs to this repository. The script
+  # finds the merged pull request from the pushed merge commit.
   #
-  # The usual danger of `pull_request_target` — base-repo write token plus
-  # attacker-controlled code — is closed off here, and both halves have to stay
-  # that way:
+  # `main` is absent on purpose — GitHub already does this there, and running
+  # both would produce two closing comments.
   #
-  #   1. The checkout below pins `ref:` to the BASE branch. The head is never
-  #      checked out, so no code from the pull request runs. Do not add a
-  #      checkout of `github.event.pull_request.head.*`.
-  #   2. The PR body reaches the script through `env:`, never through a `${{ }}`
-  #      interpolation inside a `run:` block, so its content cannot become
-  #      shell.
-  pull_request_target:
-    types: [closed]
-    # Base branches. `main` is absent on purpose — GitHub already does this
-    # there, and running both would produce two closing comments.
-    #
-    # A major line is the other case that needs it. `next-major` is listed
-    # already; a numbered line (`2.x`) has to be spelled out when it opens,
-    # because GitHub's branch filter globs cannot express the pattern
-    # `commit-guard.yml` matches with a regex.
+  # A major line is the other case that needs it. `next-major` is listed
+  # already; a numbered line (`2.x`) has to be spelled out when it opens,
+  # because GitHub's branch filter globs cannot express the pattern
+  # `commit-guard.yml` matches with a regex.
+  push:
     branches:
       - next
       - next-major
@@ -58,36 +49,23 @@ permissions:
   pull-requests: read # read the merged PR's commits
 
 concurrency:
-  group: close-linked-issues-${{ github.event.pull_request.number }}
+  group: close-linked-issues-${{ github.sha }}
   cancel-in-progress: false
 
 jobs:
   close:
     name: Close what the pull request closes
-    # A sync PR (`sync/main-to-next`) carries `main`'s commits a second time.
-    # GitHub closed those issues when they reached `main`, so there is nothing
-    # left to do — and an issue that was deliberately REOPENED since would be
-    # closed again by the replay. The promotion and release heads never reach
-    # this workflow: they target `main`.
-    if: >-
-      github.event.pull_request.merged == true &&
-      !startsWith(github.event.pull_request.head.ref, 'sync/')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       REPO: ${{ github.repository }}
-      PR_NUMBER: ${{ github.event.pull_request.number }}
-      PR_BODY: ${{ github.event.pull_request.body }}
-      BASE_REF: ${{ github.event.pull_request.base.ref }}
+      SHA: ${{ github.sha }}
+      BASE_REF: ${{ github.ref_name }}
     steps:
-      - name: Checkout the base branch ⬇️
+      - name: Checkout the pushed commit ⬇️
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
-          # `repository` defaults to the BASE repo under `pull_request_target`,
-          # and `branches:` above constrains this ref to `next` / `next-major` —
-          # so this is a trusted branch of this repository, never a fork's.
-          ref: ${{ github.event.pull_request.base.ref }}
           # Nothing here uses git after the checkout: `gh` authenticates through
           # `GH_TOKEN`. Not writing the token into `.git/config` keeps it out of
           # reach of any step a later edit might add.
