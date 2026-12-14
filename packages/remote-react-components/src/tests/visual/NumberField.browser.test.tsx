@@ -1,6 +1,12 @@
 import { crossVersion, testEnvironments } from "@/tests/lib/environments";
 import { test } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { alphaColorAccentBoxBackground } from "@/tests/lib/alphaColorAccentBoxBackground";
+import {
+  alphaColors,
+  isAlphaColor,
+} from "@mittwald/flow-react-components/internal";
+import { firstLetterToUppercase } from "@/tests/lib/firstLetterToUppercase";
 
 // The unit prop landed in 1.5.0-next.41 and shipped in 1.5.0.
 const customUnitFrom = "1.5.0-next.41";
@@ -122,5 +128,46 @@ test.each(testEnvironments)(
     await increment.click();
 
     await testScreenshot("NumberField interaction - increment clicked");
+  },
+);
+
+const colors = ["default", ...alphaColors] as const;
+
+test.skipIf(crossVersion({ below: "1.10.0-next.2" })).each(testEnvironments)(
+  "NumberField colors (%s)",
+  async ({
+    testScreenshot,
+    render,
+    components: {
+      ColumnLayout,
+      Flex,
+      Wrap,
+      AccentBox,
+      NumberField,
+      Label,
+      FieldDescription,
+    },
+  }) => {
+    await render(
+      <ColumnLayout s={[1, 1]} m={[1, 1, 1]} l={[1, 1, 1]}>
+        {colors.map((color) => (
+          <Wrap if={isAlphaColor(color)} key={color}>
+            <AccentBox backgroundColor={alphaColorAccentBoxBackground(color)}>
+              <Flex direction="column" gap="m">
+                <NumberField color={color} defaultValue={42}>
+                  <Label>{firstLetterToUppercase(color)}</Label>
+                  <FieldDescription>Description</FieldDescription>
+                </NumberField>
+                <NumberField color={color}>
+                  <Label>Empty</Label>
+                </NumberField>
+              </Flex>
+            </AccentBox>
+          </Wrap>
+        ))}
+      </ColumnLayout>,
+    );
+
+    await testScreenshot("NumberField colors");
   },
 );

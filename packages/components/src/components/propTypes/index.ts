@@ -33,6 +33,7 @@ import type { NotificationProps } from "@/components/Notification";
 import type {
   AreaProps,
   BarProps,
+  CartesianChartProps,
   CartesianGridProps,
   ChartGridProps,
   ChartLegendProps,
@@ -159,6 +160,7 @@ export interface FlowComponentPropsTypes {
   BigNumber: BigNumberProps;
   Area: AreaProps;
   Bar: BarProps;
+  CartesianChart: CartesianChartProps;
   CartesianGrid: CartesianGridProps;
   ChartGrid: ChartGridProps;
   ChartLegend: ChartLegendProps;
@@ -294,6 +296,7 @@ const propsContextSupportingComponentsMap: Record<
   BigNumber: true,
   Area: true,
   Bar: true,
+  CartesianChart: true,
   CartesianGrid: true,
   ChartGrid: true,
   ChartLegend: true,

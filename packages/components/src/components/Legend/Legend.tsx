@@ -25,9 +25,7 @@ export const Legend = flowComponent(
       </ul>
     );
   },
-  /* Outer `Text` props contexts (e.g. the content color of `AccentBox`) keep
-     reaching the item texts. */
-  { type: "layout" },
+  { inheritContentColor: true },
 );
 
 export default Legend;

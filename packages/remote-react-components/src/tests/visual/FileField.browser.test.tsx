@@ -1,7 +1,13 @@
-import { testEnvironments } from "@/tests/lib/environments";
+import { crossVersion, testEnvironments } from "@/tests/lib/environments";
 import { test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { useState } from "react";
+import { alphaColorAccentBoxBackground } from "@/tests/lib/alphaColorAccentBoxBackground";
+import { firstLetterToUppercase } from "@/tests/lib/firstLetterToUppercase";
+import {
+  alphaColors,
+  isAlphaColor,
+} from "@mittwald/flow-react-components/internal";
 
 test.each(testEnvironments)(
   "FileField states (%s)",
@@ -108,5 +114,43 @@ test.each(testEnvironments)(
     ]);
 
     await testScreenshot("FileField upload multiple - uploaded");
+  },
+);
+
+test.skipIf(crossVersion({ below: "1.10.0-next.2" })).each(testEnvironments)(
+  "FileField colors (%s)",
+  async ({
+    testScreenshot,
+    render,
+    components: {
+      ColumnLayout,
+      Wrap,
+      AccentBox,
+      FileField,
+      Label,
+      Button,
+      FieldDescription,
+    },
+  }) => {
+    await render(
+      <ColumnLayout s={[1, 1]} m={[1, 1, 1]} l={[1, 1, 1]}>
+        {(["default", ...alphaColors] as const).map((color) => (
+          <Wrap if={isAlphaColor(color)} key={color}>
+            <AccentBox
+              color={color}
+              backgroundColor={alphaColorAccentBoxBackground(color)}
+            >
+              <FileField name="file">
+                <Label>{firstLetterToUppercase(color)}</Label>
+                <Button>Select file</Button>
+                <FieldDescription>Description</FieldDescription>
+              </FileField>
+            </AccentBox>
+          </Wrap>
+        ))}
+      </ColumnLayout>,
+    );
+
+    await testScreenshot("FileField colors");
   },
 );

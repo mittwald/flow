@@ -19,6 +19,7 @@ export class RemoteCheckboxElement extends FlowRemoteElement<RemoteCheckboxEleme
       "aria-labelledby": {},
       autoFocus: {},
       className: {},
+      color: {},
       defaultSelected: {},
       dir: {},
       excludeFromTabOrder: {},

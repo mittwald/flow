@@ -1,5 +1,11 @@
-import { testEnvironments } from "@/tests/lib/environments";
+import { crossVersion, testEnvironments } from "@/tests/lib/environments";
 import { test } from "vitest";
+import { alphaColorAccentBoxBackground } from "@/tests/lib/alphaColorAccentBoxBackground";
+import {
+  alphaColors,
+  isAlphaColor,
+} from "@mittwald/flow-react-components/internal";
+import { firstLetterToUppercase } from "@/tests/lib/firstLetterToUppercase";
 
 test.each(testEnvironments)(
   "CheckboxGroup (%s)",
@@ -93,5 +99,46 @@ test.each(testEnvironments)(
     );
 
     await testScreenshot("CheckboxGroup with CheckboxButton cards");
+  },
+);
+
+const colors = ["default", ...alphaColors] as const;
+
+test.skipIf(crossVersion({ below: "1.10.0-next.2" })).each(testEnvironments)(
+  "CheckboxGroup colors (%s)",
+  async ({
+    testScreenshot,
+    render,
+    components: {
+      ColumnLayout,
+      Flex,
+      Wrap,
+      AccentBox,
+      CheckboxGroup,
+      Label,
+      FieldDescription,
+      Checkbox,
+    },
+  }) => {
+    await render(
+      <ColumnLayout s={[1, 1]} m={[1, 1, 1]} l={[1, 1, 1]}>
+        {colors.map((color) => (
+          <Wrap if={isAlphaColor(color)} key={color}>
+            <AccentBox backgroundColor={alphaColorAccentBoxBackground(color)}>
+              <Flex direction="column" gap="m">
+                <CheckboxGroup color={color} defaultValue={["1"]}>
+                  <Label>{firstLetterToUppercase(color)}</Label>
+                  <Checkbox value="1">Checkbox 1</Checkbox>
+                  <Checkbox value="2">Checkbox 2</Checkbox>
+                  <FieldDescription>Description</FieldDescription>
+                </CheckboxGroup>
+              </Flex>
+            </AccentBox>
+          </Wrap>
+        ))}
+      </ColumnLayout>,
+    );
+
+    await testScreenshot("CheckboxGroup colors");
   },
 );

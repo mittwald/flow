@@ -14,6 +14,7 @@ export class RemoteXAxisElement extends FlowRemoteElement<RemoteXAxisElementProp
       allowDataOverflow: {},
       allowDecimals: {},
       className: {},
+      color: {},
       dataKey: {},
       domain: {},
       hide: {},

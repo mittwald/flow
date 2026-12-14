@@ -1,5 +1,11 @@
 import { crossVersion, testEnvironments } from "@/tests/lib/environments";
 import { expect, onTestFinished, test } from "vitest";
+import { alphaColorAccentBoxBackground } from "@/tests/lib/alphaColorAccentBoxBackground";
+import { firstLetterToUppercase } from "@/tests/lib/firstLetterToUppercase";
+import {
+  alphaColors,
+  isAlphaColor,
+} from "@mittwald/flow-react-components/internal";
 
 // Older versions have no `Bar`, so the host renders `undefined` as an
 // element type and fails with "Element type is invalid".
@@ -214,5 +220,61 @@ test.skipIf(crossVersion({ below: barSince })).each(testEnvironments)(
       .toBeGreaterThanOrEqual(0);
 
     await testScreenshot("CartesianChart with horizontal Bars under CSS zoom");
+  },
+);
+
+test.skipIf(crossVersion({ below: "1.10.0-next.2" })).each(testEnvironments)(
+  "CartesianChart colors (%s)",
+  async ({
+    testScreenshot,
+    render,
+    components: {
+      ColumnLayout,
+      Flex,
+      Wrap,
+      AccentBox,
+      Text,
+      CartesianChart,
+      ChartGrid,
+      Area,
+      Line,
+      XAxis,
+      YAxis,
+      ChartLegend,
+    },
+  }) => {
+    await render(
+      <ColumnLayout s={[1, 1]} m={[1, 1, 1]} l={[1, 1, 1]}>
+        {(["default", ...alphaColors] as const).map((color) => (
+          <Wrap if={isAlphaColor(color)} key={color}>
+            <AccentBox
+              color={color}
+              backgroundColor={alphaColorAccentBoxBackground(color)}
+            >
+              <Flex direction="column" gap="s">
+                <Text>{firstLetterToUppercase(color)}</Text>
+                <CartesianChart
+                  height="150px"
+                  data={[
+                    { name: "Stat 1", first: 40, second: 75 },
+                    { name: "Stat 2", first: 30, second: 50 },
+                    { name: "Stat 3", first: 20, second: 100 },
+                  ]}
+                >
+                  <ChartGrid />
+                  <Area dataKey="first" />
+                  <Line dataKey="second" />
+                  <XAxis dataKey="name" />
+                  <YAxis />
+                  <ChartLegend />
+                </CartesianChart>
+              </Flex>
+            </AccentBox>
+          </Wrap>
+        ))}
+      </ColumnLayout>,
+    );
+
+    await testScreenshot("CartesianChart colors");
   },
 );

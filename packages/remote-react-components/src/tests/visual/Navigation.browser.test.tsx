@@ -2,6 +2,12 @@ import { crossVersion, testEnvironments } from "@/tests/lib/environments";
 import { expect, test } from "vitest";
 import { waitForFocusInTheScenario } from "@/tests/lib/scenarioFocus";
 import { page, userEvent } from "vitest/browser";
+import { alphaColorAccentBoxBackground } from "@/tests/lib/alphaColorAccentBoxBackground";
+import {
+  alphaColors,
+  isAlphaColor,
+} from "@mittwald/flow-react-components/internal";
+import { firstLetterToUppercase } from "@/tests/lib/firstLetterToUppercase";
 
 test.each(testEnvironments)(
   "Navigation (%s)",
@@ -166,5 +172,54 @@ test.skipIf(crossVersion({ below: "1.9.0-next.15" })).each(testEnvironments)(
       .element(page.getByRole("button", { name: "Pin" }).first())
       .toHaveFocus();
     await testScreenshot("Navigation item actions - action focused");
+  },
+);
+
+const colors = ["default", ...alphaColors] as const;
+
+test.skipIf(crossVersion({ below: "1.10.0-next.2" })).each(testEnvironments)(
+  "Navigation colors (%s)",
+  async ({
+    testScreenshot,
+    render,
+    components: {
+      ColumnLayout,
+      Wrap,
+      AccentBox,
+      Navigation,
+      NavigationGroup,
+      Label,
+      Link,
+    },
+  }) => {
+    await render(
+      <ColumnLayout
+        l={[1, 1, 1, 1, 1]}
+        m={[1, 1, 1, 1, 1]}
+        s={[1, 1, 1, 1, 1]}
+        columnGap="xl"
+      >
+        {colors.map((color) => (
+          <Wrap if={isAlphaColor(color)} key={color}>
+            <AccentBox backgroundColor={alphaColorAccentBoxBackground(color)}>
+              <Navigation color={color}>
+                <Link>{firstLetterToUppercase(color)}</Link>
+                <Link aria-current="page">Current</Link>
+                <NavigationGroup>
+                  <Label>Group</Label>
+                  <Link>Link</Link>
+                </NavigationGroup>
+                <NavigationGroup collapsable>
+                  <Label>Collapsable</Label>
+                  <Link>Link</Link>
+                </NavigationGroup>
+              </Navigation>
+            </AccentBox>
+          </Wrap>
+        ))}
+      </ColumnLayout>,
+    );
+
+    await testScreenshot("Navigation colors");
   },
 );

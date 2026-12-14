@@ -1,6 +1,12 @@
 import { crossVersion, testEnvironments } from "@/tests/lib/environments";
 import { test } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { alphaColorAccentBoxBackground } from "@/tests/lib/alphaColorAccentBoxBackground";
+import {
+  alphaColors,
+  isAlphaColor,
+} from "@mittwald/flow-react-components/internal";
+import { firstLetterToUppercase } from "@/tests/lib/firstLetterToUppercase";
 
 test.each(testEnvironments)(
   "MarkdownEditor states (%s)",
@@ -85,5 +91,40 @@ test.each(testEnvironments)(
     await preview.click();
 
     await testScreenshot("MarkdownEditor - preview");
+  },
+);
+
+const colors = ["default", ...alphaColors] as const;
+
+test.skipIf(crossVersion({ below: "1.10.0-next.2" })).each(testEnvironments)(
+  "MarkdownEditor colors (%s)",
+  async ({
+    testScreenshot,
+    render,
+    components: {
+      ColumnLayout,
+      Wrap,
+      AccentBox,
+      MarkdownEditor,
+      Label,
+      FieldDescription,
+    },
+  }) => {
+    await render(
+      <ColumnLayout s={[1, 1]} m={[1, 1]} l={[1, 1]}>
+        {colors.map((color) => (
+          <Wrap if={isAlphaColor(color)} key={color}>
+            <AccentBox backgroundColor={alphaColorAccentBoxBackground(color)}>
+              <MarkdownEditor color={color} rows={1} defaultValue="**Value**">
+                <Label>{firstLetterToUppercase(color)}</Label>
+                <FieldDescription>Description</FieldDescription>
+              </MarkdownEditor>
+            </AccentBox>
+          </Wrap>
+        ))}
+      </ColumnLayout>,
+    );
+
+    await testScreenshot("MarkdownEditor colors");
   },
 );

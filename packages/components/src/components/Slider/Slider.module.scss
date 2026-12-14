@@ -2,6 +2,12 @@
 @use "@/styles/mixins/formControl";
 
 .slider {
+  @each $color in dark, light, dark-static, light-static {
+    &.#{$color} {
+      color: var(--slider--text-color-#{$color});
+    }
+  }
+
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -98,6 +104,31 @@
 
   .decrement {
     inset-inline-start: 0;
+  }
+
+  /* On a colored surface the slider takes the content color, and the empty
+     track the look of a field on that surface. */
+  @each $color in dark, light, dark-static, light-static {
+    &.#{$color}:not(.disabled, [data-skeleton] *) {
+      .text .value {
+        color: var(--slider--value-color-#{$color});
+      }
+
+      .track {
+        background-color: var(--slider--track-color-#{$color});
+        border-color: var(--slider--track-border-color-#{$color});
+      }
+
+      .fill,
+      .initialMarker {
+        background-color: var(--slider--color-#{$color});
+      }
+
+      .handle {
+        border-color: var(--slider--color-#{$color});
+        background-color: var(--slider--color-#{$color});
+      }
+    }
   }
 
   &.disabled {

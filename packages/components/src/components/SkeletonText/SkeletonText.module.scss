@@ -3,6 +3,12 @@
 .skeletonText {
   @include skeleton.surface;
 
+  @each $color in dark, light, dark-static, light-static {
+    &.#{$color} {
+      --skeleton--background-color: var(--skeleton--background-color-#{$color});
+    }
+  }
+
   width: 100%;
   display: inline-block;
   max-width: 100%;

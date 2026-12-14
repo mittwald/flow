@@ -1,5 +1,9 @@
 declare const classNames: {
   readonly slider: "slider";
+  readonly dark: "dark";
+  readonly light: "light";
+  readonly "dark-static": "dark-static";
+  readonly "light-static": "light-static";
   readonly text: "text";
   readonly value: "value";
   readonly label: "label";

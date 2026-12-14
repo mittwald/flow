@@ -1,5 +1,11 @@
 import { crossVersion, testEnvironments } from "@/tests/lib/environments";
 import { test } from "vitest";
+import { alphaColorAccentBoxBackground } from "@/tests/lib/alphaColorAccentBoxBackground";
+import { firstLetterToUppercase } from "@/tests/lib/firstLetterToUppercase";
+import {
+  alphaColors,
+  isAlphaColor,
+} from "@mittwald/flow-react-components/internal";
 
 test.each(testEnvironments)(
   "CheckboxButton states (%s)",
@@ -69,5 +75,45 @@ test.skipIf(crossVersion({ below: "0.2.0-alpha.926" })).each(testEnvironments)(
     );
 
     await testScreenshot("CheckboxButton edge cases");
+  },
+);
+
+test.skipIf(crossVersion({ below: "1.10.0-next.2" })).each(testEnvironments)(
+  "CheckboxButton colors (%s)",
+  async ({
+    testScreenshot,
+    render,
+    components: {
+      ColumnLayout,
+      Flex,
+      Wrap,
+      AccentBox,
+      Text,
+      Content,
+      CheckboxButton,
+    },
+  }) => {
+    await render(
+      <ColumnLayout s={[1, 1]} m={[1, 1, 1]} l={[1, 1, 1]}>
+        {(["default", ...alphaColors] as const).map((color) => (
+          <Wrap if={isAlphaColor(color)} key={color}>
+            <AccentBox
+              color={color}
+              backgroundColor={alphaColorAccentBoxBackground(color)}
+            >
+              <Flex direction="column" gap="m">
+                <CheckboxButton>{firstLetterToUppercase(color)}</CheckboxButton>
+                <CheckboxButton isSelected>
+                  <Text>Selected</Text>
+                  <Content>Content</Content>
+                </CheckboxButton>
+              </Flex>
+            </AccentBox>
+          </Wrap>
+        ))}
+      </ColumnLayout>,
+    );
+
+    await testScreenshot("CheckboxButton colors");
   },
 );

@@ -1,6 +1,12 @@
-import { testEnvironments } from "@/tests/lib/environments";
+import { crossVersion, testEnvironments } from "@/tests/lib/environments";
 import { test } from "vitest";
 import { Time } from "@internationalized/date";
+import { alphaColorAccentBoxBackground } from "@/tests/lib/alphaColorAccentBoxBackground";
+import {
+  alphaColors,
+  isAlphaColor,
+} from "@mittwald/flow-react-components/internal";
+import { firstLetterToUppercase } from "@/tests/lib/firstLetterToUppercase";
 
 test.each(testEnvironments)(
   "TimeField states (%s)",
@@ -48,5 +54,46 @@ test.each(testEnvironments)(
     );
 
     await testScreenshot("TimeField states");
+  },
+);
+
+const colors = ["default", ...alphaColors] as const;
+
+test.skipIf(crossVersion({ below: "1.10.0-next.2" })).each(testEnvironments)(
+  "TimeField colors (%s)",
+  async ({
+    testScreenshot,
+    render,
+    components: {
+      ColumnLayout,
+      Flex,
+      Wrap,
+      AccentBox,
+      TimeField,
+      Label,
+      FieldDescription,
+    },
+  }) => {
+    await render(
+      <ColumnLayout s={[1, 1]} m={[1, 1, 1]} l={[1, 1, 1]}>
+        {colors.map((color) => (
+          <Wrap if={isAlphaColor(color)} key={color}>
+            <AccentBox backgroundColor={alphaColorAccentBoxBackground(color)}>
+              <Flex direction="column" gap="m">
+                <TimeField color={color} defaultValue={new Time(11, 45)}>
+                  <Label>{firstLetterToUppercase(color)}</Label>
+                  <FieldDescription>Description</FieldDescription>
+                </TimeField>
+                <TimeField color={color}>
+                  <Label>Empty</Label>
+                </TimeField>
+              </Flex>
+            </AccentBox>
+          </Wrap>
+        ))}
+      </ColumnLayout>,
+    );
+
+    await testScreenshot("TimeField colors");
   },
 );

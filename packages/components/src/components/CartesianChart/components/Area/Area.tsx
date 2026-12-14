@@ -1,3 +1,4 @@
+import { useCartesianChartContext } from "@/components/CartesianChart/context";
 import {
   flowComponent,
   type FlowComponentProps,
@@ -64,6 +65,7 @@ export const Area = flowComponent("Area", (props) => {
 
   const tokens = useDesignTokens();
   const stackId = useScopedStackId(stackIdFromProps);
+  const { contentColor } = useCartesianChartContext();
   const animation = useChartAnimation();
 
   const categoricalColorValue = useCategoricalColorValue();
@@ -81,7 +83,11 @@ export const Area = flowComponent("Area", (props) => {
       {...rest}
       activeDot={<AreaDot color={color} />}
       fill={color}
-      stroke={tokens.area["border-color"].value}
+      stroke={
+        contentColor
+          ? tokens.area[`border-color-${contentColor}`].value
+          : tokens.area["border-color"].value
+      }
       strokeWidth={tokens.area["border-width"].value}
       {...animation}
     />

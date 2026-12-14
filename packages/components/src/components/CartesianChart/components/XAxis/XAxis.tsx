@@ -9,6 +9,7 @@ import type {
   DataKeyValue,
 } from "@/components/CartesianChart/types";
 import { useDesignTokens } from "@/lib/theming";
+import { type AlphaColor, isAlphaColor } from "@/lib/types/props";
 
 export type XAxisProps<
   TData extends ChartDataValue = ChartDataValue,
@@ -30,6 +31,8 @@ export type XAxisProps<
     | "unit"
   > & {
     children?: never;
+    /** The content color of a surface the chart sits on. @default "default" */
+    color?: "default" | AlphaColor;
     dataKey?: TDataKey;
     tickFormatter?: (value: TDataKeyValue, index: number) => string;
   };
@@ -45,18 +48,20 @@ export type XAxisProps<
  * @flr-ignore-props tickFormatter
  */
 export const XAxis = flowComponent("XAxis", (props) => {
-  const { type = "auto", ...rest } = props;
+  const { type = "auto", color = "default", ...rest } = props;
 
   const tokens = useDesignTokens();
+  const tickFill = isAlphaColor(color)
+    ? tokens.axis[`color-${color}`].value
+    : tokens.axis["color"].value;
 
   return (
     <Recharts.XAxis
       {...rest}
       type={type}
       fontSize={tokens.axis["font-size"].value}
-      tick={{
-        fill: tokens.axis["color"].value,
-      }}
+      tick={{ fill: tickFill }}
+      stroke={isAlphaColor(color) ? tickFill : undefined}
       tickMargin={parseInt(tokens.axis.spacing.value)}
       tickSize={parseInt(tokens.axis["tick-size"].value)}
     />

@@ -29,3 +29,13 @@ kbd:
     value: "{size-px.xxs}"
   inner-shadow-size-y-end:
     value: "{size-px.xs}"
+
+  # Plain, on a colored surface (content color)
+  content-color-plain-dark:
+    value: "{form-control.dark.placeholder-color}"
+  content-color-plain-light:
+    value: "{form-control.light.placeholder-color}"
+  content-color-plain-dark-static:
+    value: "{form-control.dark-static.placeholder-color}"
+  content-color-plain-light-static:
+    value: "{form-control.light-static.placeholder-color}"

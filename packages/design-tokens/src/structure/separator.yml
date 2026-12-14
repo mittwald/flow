@@ -5,3 +5,11 @@ separator:
     value: "{border-width.100}"
   border-style:
     value: "{border-style.default}"
+  color-dark:
+    value: "{dark.color.quiet.300}"
+  color-light:
+    value: "{light.color.quiet.300}"
+  color-dark-static:
+    value: "{dark-static.color.quiet.300}"
+  color-light-static:
+    value: "{light-static.color.quiet.300}"

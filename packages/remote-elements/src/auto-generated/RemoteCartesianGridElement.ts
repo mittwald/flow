@@ -12,6 +12,7 @@ export class RemoteCartesianGridElement extends FlowRemoteElement<RemoteCartesia
   static override get remoteProperties() {
     return {
       className: {},
+      color: {},
       horizontal: {},
       strokeDasharray: {},
       vertical: {},

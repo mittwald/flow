@@ -8,12 +8,21 @@ import {
 import { Heading } from "@/components/Heading";
 import { Text } from "@/components/Text";
 import { Link } from "@/components/Link";
+import { StoryBackground } from "@/lib/dev/StoryBackground";
+import { alphaColors } from "@/lib/types/props";
 
 const meta: Meta<typeof Label> = {
   title: "Content/Label",
   component: Label,
-  args: { optional: false },
-  render: (props) => <Label {...props}>Label</Label>,
+  argTypes: {
+    color: { control: "inline-radio", options: ["default", ...alphaColors] },
+  },
+  args: { optional: false, color: "default" },
+  render: (props, context) => (
+    <StoryBackground color={props.color} theme={context.globals.theme}>
+      <Label {...props}>Label</Label>
+    </StoryBackground>
+  ),
 };
 export default meta;
 

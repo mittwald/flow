@@ -1,6 +1,12 @@
-import { testEnvironments } from "@/tests/lib/environments";
+import { crossVersion, testEnvironments } from "@/tests/lib/environments";
 import { test } from "vitest";
 import { page } from "vitest/browser";
+import { alphaColorAccentBoxBackground } from "@/tests/lib/alphaColorAccentBoxBackground";
+import {
+  alphaColors,
+  isAlphaColor,
+} from "@mittwald/flow-react-components/internal";
+import { firstLetterToUppercase } from "@/tests/lib/firstLetterToUppercase";
 
 test.each(testEnvironments)(
   "Select (%s)",
@@ -103,5 +109,51 @@ test.each(testEnvironments)(
     await option2.click();
 
     await testScreenshot("Select multiple - option selected");
+  },
+);
+
+const colors = ["default", ...alphaColors] as const;
+
+test.skipIf(crossVersion({ below: "1.10.0-next.2" })).each(testEnvironments)(
+  "Select colors (%s)",
+  async ({
+    testScreenshot,
+    render,
+    components: {
+      ColumnLayout,
+      Flex,
+      Wrap,
+      AccentBox,
+      Select,
+      Label,
+      FieldDescription,
+      Option,
+    },
+  }) => {
+    await render(
+      <ColumnLayout s={[1, 1]} m={[1, 1, 1]} l={[1, 1, 1]}>
+        {colors.map((color) => (
+          <Wrap if={isAlphaColor(color)} key={color}>
+            <AccentBox backgroundColor={alphaColorAccentBoxBackground(color)}>
+              <Flex direction="column" gap="m">
+                <Select color={color} defaultValue="1">
+                  <Label>{firstLetterToUppercase(color)}</Label>
+                  <Option value="1">Option 1</Option>
+                  <Option value="2">Option 2</Option>
+                  <FieldDescription>Description</FieldDescription>
+                </Select>
+                <Select color={color}>
+                  <Label>Empty</Label>
+                  <Option value="1">Option 1</Option>
+                  <Option value="2">Option 2</Option>
+                </Select>
+              </Flex>
+            </AccentBox>
+          </Wrap>
+        ))}
+      </ColumnLayout>,
+    );
+
+    await testScreenshot("Select colors");
   },
 );

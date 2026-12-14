@@ -17,6 +17,7 @@ export class RemoteCheckboxGroupElement extends FlowRemoteElement<RemoteCheckbox
       "aria-label": {},
       "aria-labelledby": {},
       className: {},
+      color: {},
       defaultValue: {},
       dir: {},
       form: {},

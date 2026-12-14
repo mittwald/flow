@@ -3,3 +3,11 @@ cartesian-grid:
     value: "{border.color.200}"
   stroke-width:
     value: "{border-width.100}"
+  color-dark:
+    value: "{dark.color.quiet.300}"
+  color-light:
+    value: "{light.color.quiet.300}"
+  color-dark-static:
+    value: "{dark-static.color.quiet.300}"
+  color-light-static:
+    value: "{light-static.color.quiet.300}"

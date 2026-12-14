@@ -1,3 +1,4 @@
+import { type AlphaColor, isAlphaColor } from "@/lib/types/props";
 import clsx from "clsx";
 import styles from "./Separator.module.scss";
 import * as Aria from "react-aria-components";
@@ -7,6 +8,8 @@ import { flowComponent } from "@/lib/componentFactory/flowComponent";
 export interface SeparatorProps
   extends Aria.SeparatorProps, FlowComponentProps<HTMLElement> {
   children?: never;
+  /** The content color of a surface the separator sits on. @default "default" */
+  color?: "default" | AlphaColor;
 }
 
 /**
@@ -16,11 +19,17 @@ export interface SeparatorProps
  * @flr-generate all
  */
 export const Separator = flowComponent("Separator", (props) => {
-  const { className, orientation = "horizontal", ...rest } = props;
+  const {
+    className,
+    orientation = "horizontal",
+    color = "default",
+    ...rest
+  } = props;
 
   const rootClassName = clsx(
     styles.separator,
     orientation === "vertical" && styles.vertical,
+    isAlphaColor(color) && styles[color],
     className,
   );
 

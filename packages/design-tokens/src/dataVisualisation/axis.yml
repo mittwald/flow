@@ -9,3 +9,11 @@ axis:
     value: "{border-width.100}"
   tick-size:
     value: "{size-px.s}"
+  color-dark:
+    value: "{dark.color.strong.300}"
+  color-light:
+    value: "{light.color.strong.300}"
+  color-dark-static:
+    value: "{dark-static.color.strong.300}"
+  color-light-static:
+    value: "{light-static.color.strong.300}"

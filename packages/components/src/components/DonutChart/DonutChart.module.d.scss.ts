@@ -1,10 +1,14 @@
 declare const classNames: {
   readonly donutChart: "donutChart";
+  readonly dark: "dark";
+  readonly value: "value";
+  readonly light: "light";
+  readonly "dark-static": "dark-static";
+  readonly "light-static": "light-static";
   readonly border: "border";
   readonly background: "background";
   readonly fill: "fill";
   readonly segment: "segment";
-  readonly value: "value";
   readonly "size-l": "size-l";
   readonly info: "info";
   readonly success: "success";

@@ -1,12 +1,15 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { ProgressBar } from "../index";
 import { Label } from "@/components/Label";
+import { StoryBackground } from "@/lib/dev/StoryBackground";
+import { alphaColors } from "@/lib/types/props";
 
 const meta: Meta<typeof ProgressBar> = {
   title: "Status/ProgressBar",
   component: ProgressBar,
-  args: { showMaxValue: false, size: "m", status: "info" },
+  args: { showMaxValue: false, size: "m", status: "info", color: "default" },
   argTypes: {
+    color: { control: "inline-radio", options: ["default", ...alphaColors] },
     status: {
       control: "inline-radio",
       options: ["info", "success", "warning", "danger"],
@@ -16,16 +19,18 @@ const meta: Meta<typeof ProgressBar> = {
       options: ["s", "m", "l"],
     },
   },
-  render: (props) => (
-    <ProgressBar
-      value={500}
-      maxValue={1000}
-      minValue={0}
-      formatOptions={{ style: "unit", unit: "gigabyte" }}
-      {...props}
-    >
-      <Label>Storage</Label>
-    </ProgressBar>
+  render: (props, context) => (
+    <StoryBackground color={props.color} theme={context.globals.theme}>
+      <ProgressBar
+        value={500}
+        maxValue={1000}
+        minValue={0}
+        formatOptions={{ style: "unit", unit: "gigabyte" }}
+        {...props}
+      >
+        <Label>Storage</Label>
+      </ProgressBar>
+    </StoryBackground>
   ),
 };
 

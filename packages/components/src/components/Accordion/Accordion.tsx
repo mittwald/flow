@@ -6,6 +6,8 @@ import clsx from "clsx";
 import styles from "./Accordion.module.scss";
 import type { PropsContext } from "@/lib/propsContext";
 import { dynamic, PropsContextProvider } from "@/lib/propsContext";
+import mergePropsContext from "@/lib/propsContext/mergePropsContext";
+import { contentColorEntries } from "@/lib/propsContext/contentColor";
 import { Button, type ButtonProps } from "@/components/Button";
 import { IconChevronDown } from "@/components/Icon/components/icons";
 import {
@@ -19,6 +21,7 @@ import {
   useAccordionGroupContext,
 } from "@/components/AccordionGroup/context";
 import { SectionHeadingReset } from "@/components/Section/context";
+import { type AlphaColor, isAlphaColor } from "@/lib/types/props";
 
 export interface AccordionProps
   extends
@@ -37,6 +40,8 @@ export interface AccordionProps
    * @deprecated Use `AccordionGroup` or a `LayoutCard` to set accordions apart.
    */
   variant?: "default" | "outline";
+  /** The content color, e.g. on a colored surface. @default "default" */
+  color?: "default" | AlphaColor;
 }
 
 /*
@@ -133,6 +138,7 @@ export const Accordion = flowComponent(
       id,
       defaultExpanded = false,
       variant,
+      color = "default",
       ...rest
     } = props;
 
@@ -176,14 +182,20 @@ export const Accordion = flowComponent(
       styles.accordion,
       state.isExpanded && styles.expanded,
       group && styles.grouped,
+      isAlphaColor(color) && styles[color],
       className,
+    );
+
+    const accordionPropsContext = mergePropsContext(
+      contentColorEntries(isAlphaColor(color) ? color : undefined),
+      propsContext,
     );
 
     return (
       <div {...rest} id={id} className={rootClassName}>
         <SectionHeadingReset>
           <TriggerContext value={triggerProps}>
-            <PropsContextProvider props={propsContext}>
+            <PropsContextProvider props={accordionPropsContext}>
               {children}
               <div {...panelProps} ref={panelRef} className={styles.content}>
                 {/* An accordion inside the content is not part of this group. */}

@@ -1,5 +1,6 @@
 import { createContext, useContext } from "react";
 import type { CartesianChartLayout } from "@/components/CartesianChart/types";
+import type { AlphaColor } from "@/lib/types/props";
 
 interface CartesianChartContext {
   layout: CartesianChartLayout;
@@ -9,6 +10,7 @@ interface CartesianChartContext {
    * share their clip paths.
    */
   stackIdPrefix: string;
+  contentColor?: AlphaColor;
 }
 
 const cartesianChartContext = createContext<CartesianChartContext>({

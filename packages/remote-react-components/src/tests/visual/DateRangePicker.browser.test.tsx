@@ -1,8 +1,14 @@
-import { testEnvironments } from "@/tests/lib/environments";
+import { crossVersion, testEnvironments } from "@/tests/lib/environments";
 import { waitForFocusInTheScenario } from "@/tests/lib/scenarioFocus";
 import { test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { CalendarDate } from "@internationalized/date";
+import { alphaColorAccentBoxBackground } from "@/tests/lib/alphaColorAccentBoxBackground";
+import {
+  alphaColors,
+  isAlphaColor,
+} from "@mittwald/flow-react-components/internal";
+import { firstLetterToUppercase } from "@/tests/lib/firstLetterToUppercase";
 
 test.each(testEnvironments)(
   "DateRangePicker states (%s)",
@@ -132,5 +138,52 @@ test.each(testEnvironments)(
     const button = page.getByLocator("button");
     await button.click();
     await testScreenshot("DateRangePicker - customPresets");
+  },
+);
+
+const colors = ["default", ...alphaColors] as const;
+
+test.skipIf(crossVersion({ below: "1.10.0-next.2" })).each(testEnvironments)(
+  "DateRangePicker colors (%s)",
+  async ({
+    testScreenshot,
+    render,
+    components: {
+      ColumnLayout,
+      Flex,
+      Wrap,
+      AccentBox,
+      DateRangePicker,
+      Label,
+      FieldDescription,
+    },
+  }) => {
+    await render(
+      <ColumnLayout s={[1, 1]} m={[1, 1, 1]} l={[1, 1, 1]}>
+        {colors.map((color) => (
+          <Wrap if={isAlphaColor(color)} key={color}>
+            <AccentBox backgroundColor={alphaColorAccentBoxBackground(color)}>
+              <Flex direction="column" gap="m">
+                <DateRangePicker
+                  color={color}
+                  defaultValue={{
+                    start: new CalendarDate(2025, 1, 1),
+                    end: new CalendarDate(2025, 1, 31),
+                  }}
+                >
+                  <Label>{firstLetterToUppercase(color)}</Label>
+                  <FieldDescription>Description</FieldDescription>
+                </DateRangePicker>
+                <DateRangePicker color={color}>
+                  <Label>Empty</Label>
+                </DateRangePicker>
+              </Flex>
+            </AccentBox>
+          </Wrap>
+        ))}
+      </ColumnLayout>,
+    );
+
+    await testScreenshot("DateRangePicker colors");
   },
 );

@@ -12,6 +12,7 @@ export class RemoteChartGridElement extends FlowRemoteElement<RemoteChartGridEle
   static override get remoteProperties() {
     return {
       className: {},
+      color: {},
       horizontal: {},
       strokeDasharray: {},
       vertical: {},

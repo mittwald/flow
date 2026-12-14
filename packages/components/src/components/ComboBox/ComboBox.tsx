@@ -1,3 +1,4 @@
+import type { AlphaColor } from "@/lib/types/props";
 import { type FC, type PropsWithChildren, useContext } from "react";
 import type { Key } from "react-aria-components";
 import * as Aria from "react-aria-components";
@@ -25,6 +26,8 @@ export interface ComboBoxProps
     Pick<OptionsProps, "renderEmptyState">,
     PropsWithChildren,
     FlowComponentProps<HTMLInputElement> {
+  /** The color of the label, the description and the control. @default "default" */
+  color?: "default" | AlphaColor;
   /** Called with the key of the selected option whenever the selection changes. */
   onChange?: (value: string) => void;
 }
@@ -51,94 +54,98 @@ const ComboBoxOptions: FC<
 };
 
 /** @flr-generate all */
-export const ComboBox = flowComponent("ComboBox", (props) => {
-  const {
-    children,
-    className,
-    menuTrigger = "focus",
-    onChange,
-    onOpenChange,
-    onSelectionChange,
-    placeholder,
-    ref,
-    renderEmptyState,
-    ...rest
-  } = props;
+export const ComboBox = flowComponent(
+  "ComboBox",
+  (props) => {
+    const {
+      children,
+      className,
+      menuTrigger = "focus",
+      onChange,
+      onOpenChange,
+      onSelectionChange,
+      placeholder,
+      ref,
+      renderEmptyState,
+      ...rest
+    } = props;
 
-  const {
-    FieldErrorView,
-    FieldErrorCaptureContext,
-    wrapperProps,
-    controlProps,
-    fieldPropsContext,
-    skeletonProps,
-  } = useFieldComponent(props, "ComboBox");
+    const {
+      FieldErrorView,
+      FieldErrorCaptureContext,
+      wrapperProps,
+      controlProps,
+      fieldPropsContext,
+      skeletonProps,
+    } = useFieldComponent(props, "ComboBox");
 
-  const stringFormatter = useLocalizedStringFormatter(locales, "ComboBox");
+    const stringFormatter = useLocalizedStringFormatter(locales, "ComboBox");
 
-  const rootClassName = clsx(
-    wrapperProps.className,
-    styles.comboBox,
-    className,
-  );
+    const rootClassName = clsx(
+      wrapperProps.className,
+      styles.comboBox,
+      className,
+    );
 
-  const propsContext: PropsContext = {
-    Option: {
-      tunnel: getOptionsTunnelProps("ComboBox"),
-    },
-    ...fieldPropsContext,
-  };
+    const propsContext: PropsContext = {
+      Option: {
+        tunnel: getOptionsTunnelProps("ComboBox"),
+      },
+      ...fieldPropsContext,
+    };
 
-  const handleSelectionChange = (key: Key | null) => {
-    if (key === null) {
-      return;
-    }
-    onChange?.(String(key));
-    onSelectionChange?.(key);
-  };
+    const handleSelectionChange = (key: Key | null) => {
+      if (key === null) {
+        return;
+      }
+      onChange?.(String(key));
+      onSelectionChange?.(key);
+    };
 
-  const controller = useOverlayController("ComboBox", {
-    reuseControllerFromContext: false,
-  });
+    const controller = useOverlayController("ComboBox", {
+      reuseControllerFromContext: false,
+    });
 
-  return (
-    <Aria.ComboBox
-      menuTrigger={menuTrigger}
-      className={rootClassName}
-      {...rest}
-      {...controlProps}
-      {...skeletonProps}
-      onSelectionChange={handleSelectionChange}
-      onOpenChange={(isOpen, menuTrigger) => {
-        controller.syncOpen(isOpen);
-        onOpenChange?.(isOpen, menuTrigger);
-      }}
-    >
-      <PropsContextProvider props={propsContext}>
-        <FieldErrorCaptureContext>
-          <div className={styles.input}>
-            <Aria.Input placeholder={placeholder} ref={ref} />
-            <Button
-              className={styles.toggle}
-              aria-label={stringFormatter.format("showOptions")}
-              variant="plain"
-              color="secondary"
-            >
-              <IconChevronDown />
-            </Button>
-          </div>
+    return (
+      <Aria.ComboBox
+        menuTrigger={menuTrigger}
+        className={rootClassName}
+        {...rest}
+        {...controlProps}
+        {...skeletonProps}
+        onSelectionChange={handleSelectionChange}
+        onOpenChange={(isOpen, menuTrigger) => {
+          controller.syncOpen(isOpen);
+          onOpenChange?.(isOpen, menuTrigger);
+        }}
+      >
+        <PropsContextProvider props={propsContext}>
+          <FieldErrorCaptureContext>
+            <div className={styles.input}>
+              <Aria.Input placeholder={placeholder} ref={ref} />
+              <Button
+                className={styles.toggle}
+                aria-label={stringFormatter.format("showOptions")}
+                variant="plain"
+                color="secondary"
+              >
+                <IconChevronDown />
+              </Button>
+            </div>
 
-          {children}
+            {children}
 
-          <ComboBoxOptions
-            controller={controller}
-            renderEmptyState={renderEmptyState}
-          />
-        </FieldErrorCaptureContext>
-        <FieldErrorView />
-      </PropsContextProvider>
-    </Aria.ComboBox>
-  );
-});
+            <ComboBoxOptions
+              controller={controller}
+              renderEmptyState={renderEmptyState}
+            />
+          </FieldErrorCaptureContext>
+          <FieldErrorView />
+        </PropsContextProvider>
+      </Aria.ComboBox>
+    );
+  },
+  { inheritContentColor: true },
+);
 
 export default ComboBox;

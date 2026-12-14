@@ -1,6 +1,12 @@
-import { testEnvironments } from "@/tests/lib/environments";
+import { crossVersion, testEnvironments } from "@/tests/lib/environments";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { alphaColorAccentBoxBackground } from "@/tests/lib/alphaColorAccentBoxBackground";
+import {
+  alphaColors,
+  isAlphaColor,
+} from "@mittwald/flow-react-components/internal";
+import { firstLetterToUppercase } from "@/tests/lib/firstLetterToUppercase";
 
 test.each(testEnvironments)(
   "PasswordCreationField (%s)",
@@ -127,5 +133,42 @@ test.each(testEnvironments)(
       .toBe("100");
 
     await testScreenshot("PasswordCreationField invalid strong password");
+  },
+);
+
+const colors = ["default", ...alphaColors] as const;
+
+test.skipIf(crossVersion({ below: "1.10.0-next.2" })).each(testEnvironments)(
+  "PasswordCreationField colors (%s)",
+  async ({
+    testScreenshot,
+    render,
+    components: {
+      Flex,
+      Wrap,
+      AccentBox,
+      PasswordCreationField,
+      Label,
+      FieldDescription,
+    },
+  }) => {
+    await render(
+      <Flex direction="column" gap="m">
+        {colors.map((color) => (
+          <Wrap if={isAlphaColor(color)} key={color}>
+            <AccentBox backgroundColor={alphaColorAccentBoxBackground(color)}>
+              <Flex direction="column" gap="m">
+                <PasswordCreationField color={color}>
+                  <Label>{firstLetterToUppercase(color)}</Label>
+                  <FieldDescription>Description</FieldDescription>
+                </PasswordCreationField>
+              </Flex>
+            </AccentBox>
+          </Wrap>
+        ))}
+      </Flex>,
+    );
+
+    await testScreenshot("PasswordCreationField colors");
   },
 );

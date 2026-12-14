@@ -10,7 +10,10 @@ import {
   type PropsContext,
   PropsContextProvider,
 } from "@/lib/propsContext";
-import { contentColored } from "@/lib/propsContext/contentColor";
+import contentColored, {
+  contentColorEntries,
+} from "@/lib/propsContext/contentColor";
+import mergePropsContext from "@/lib/propsContext/mergePropsContext";
 import { IconContextMenu } from "@/components/Icon/components/icons";
 import {
   flowComponent,
@@ -61,7 +64,10 @@ export const Message = flowComponent("Message", (props) => {
     Avatar: { Initials: { "aria-hidden": true } },
   };
 
-  const contentColorProps = type === "sender" ? contentColored("dark") : {};
+  const contentColorProps =
+    type === "sender"
+      ? mergePropsContext(contentColored("dark"), contentColorEntries("dark"))
+      : {};
 
   const propsContext: PropsContext = {
     Content: {

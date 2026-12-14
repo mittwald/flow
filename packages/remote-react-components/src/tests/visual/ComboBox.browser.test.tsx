@@ -1,6 +1,12 @@
-import { testEnvironments } from "@/tests/lib/environments";
+import { crossVersion, testEnvironments } from "@/tests/lib/environments";
 import { test } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { alphaColorAccentBoxBackground } from "@/tests/lib/alphaColorAccentBoxBackground";
+import {
+  alphaColors,
+  isAlphaColor,
+} from "@mittwald/flow-react-components/internal";
+import { firstLetterToUppercase } from "@/tests/lib/firstLetterToUppercase";
 
 test.each(testEnvironments)(
   "ComboBox (%s)",
@@ -68,5 +74,51 @@ test.each(testEnvironments)(
     await option.click();
 
     await testScreenshot("ComboBox - option selected");
+  },
+);
+
+const colors = ["default", ...alphaColors] as const;
+
+test.skipIf(crossVersion({ below: "1.10.0-next.2" })).each(testEnvironments)(
+  "ComboBox colors (%s)",
+  async ({
+    testScreenshot,
+    render,
+    components: {
+      ColumnLayout,
+      Flex,
+      Wrap,
+      AccentBox,
+      ComboBox,
+      Label,
+      FieldDescription,
+      Option,
+    },
+  }) => {
+    await render(
+      <ColumnLayout s={[1, 1]} m={[1, 1, 1]} l={[1, 1, 1]}>
+        {colors.map((color) => (
+          <Wrap if={isAlphaColor(color)} key={color}>
+            <AccentBox backgroundColor={alphaColorAccentBoxBackground(color)}>
+              <Flex direction="column" gap="m">
+                <ComboBox color={color} defaultSelectedKey="1">
+                  <Label>{firstLetterToUppercase(color)}</Label>
+                  <Option value="1">Option 1</Option>
+                  <Option value="2">Option 2</Option>
+                  <FieldDescription>Description</FieldDescription>
+                </ComboBox>
+                <ComboBox color={color}>
+                  <Label>Empty</Label>
+                  <Option value="1">Option 1</Option>
+                  <Option value="2">Option 2</Option>
+                </ComboBox>
+              </Flex>
+            </AccentBox>
+          </Wrap>
+        ))}
+      </ColumnLayout>,
+    );
+
+    await testScreenshot("ComboBox colors");
   },
 );

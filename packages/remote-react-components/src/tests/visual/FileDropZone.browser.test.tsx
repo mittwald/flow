@@ -1,5 +1,11 @@
-import { testEnvironments } from "@/tests/lib/environments";
+import { crossVersion, testEnvironments } from "@/tests/lib/environments";
 import { test } from "vitest";
+import { alphaColorAccentBoxBackground } from "@/tests/lib/alphaColorAccentBoxBackground";
+import { firstLetterToUppercase } from "@/tests/lib/firstLetterToUppercase";
+import {
+  alphaColors,
+  isAlphaColor,
+} from "@mittwald/flow-react-components/internal";
 
 test.each(testEnvironments)(
   "FileDropZone states (%s)",
@@ -70,5 +76,50 @@ test.each(testEnvironments)(
     );
 
     await testScreenshot("FileDropZone with FieldError");
+  },
+);
+
+test.skipIf(crossVersion({ below: "1.10.0-next.2" })).each(testEnvironments)(
+  "FileDropZone colors (%s)",
+  async ({
+    testScreenshot,
+    render,
+    components: {
+      ColumnLayout,
+      Wrap,
+      AccentBox,
+      FileDropZone,
+      IconUpload,
+      Heading,
+      Text,
+      FileField,
+      Button,
+    },
+  }) => {
+    await render(
+      <ColumnLayout s={[1, 1]} m={[1, 1, 1]} l={[1, 1, 1]}>
+        {(["default", ...alphaColors] as const).map((color) => (
+          <Wrap if={isAlphaColor(color)} key={color}>
+            <AccentBox
+              color={color}
+              backgroundColor={alphaColorAccentBoxBackground(color)}
+            >
+              <FileDropZone>
+                <IconUpload />
+                <Heading>{firstLetterToUppercase(color)}</Heading>
+                <Text>
+                  max. <strong>10 MB</strong>
+                </Text>
+                <FileField name="file">
+                  <Button>Select file</Button>
+                </FileField>
+              </FileDropZone>
+            </AccentBox>
+          </Wrap>
+        ))}
+      </ColumnLayout>,
+    );
+
+    await testScreenshot("FileDropZone colors");
   },
 );

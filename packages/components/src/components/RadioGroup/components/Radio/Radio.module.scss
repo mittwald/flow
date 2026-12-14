@@ -2,6 +2,21 @@
 @use "@/styles/mixins/formControl";
 
 .radio {
+  /* On a colored surface the circle takes the content color. */
+  @each $color in dark, light, dark-static, light-static {
+    &.#{$color} {
+      color: var(--choice--label-color-#{$color});
+    }
+
+    &.#{$color}:not([data-disabled]) .icon {
+      color: var(--choice--icon-color-#{$color}--default);
+    }
+
+    &.#{$color}[data-selected]:not([data-disabled]) .icon {
+      color: var(--choice--icon-color-#{$color}--selected);
+    }
+  }
+
   display: grid;
   column-gap: var(--form-control--spacing-x);
   grid-template-columns: auto 1fr;

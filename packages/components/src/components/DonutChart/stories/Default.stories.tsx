@@ -1,11 +1,14 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { DonutChart } from "../index";
+import { StoryBackground } from "@/lib/dev/StoryBackground";
+import { alphaColors } from "@/lib/types/props";
 
 const meta: Meta<typeof DonutChart> = {
   title: "Data Visualisation/DonutChart",
   component: DonutChart,
-  args: { size: "m", status: "info" },
+  args: { size: "m", status: "info", color: "default" },
   argTypes: {
+    color: { control: "inline-radio", options: ["default", ...alphaColors] },
     status: {
       control: "inline-radio",
       options: ["info", "success", "warning", "danger"],
@@ -22,7 +25,11 @@ const meta: Meta<typeof DonutChart> = {
   parameters: {
     controls: { exclude: ["segments"] },
   },
-  render: (props) => <DonutChart aria-label="Storage" value={30} {...props} />,
+  render: (props, context) => (
+    <StoryBackground color={props.color} theme={context.globals.theme}>
+      <DonutChart aria-label="Storage" value={30} {...props} />
+    </StoryBackground>
+  ),
 };
 
 export default meta;

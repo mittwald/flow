@@ -3,10 +3,14 @@ declare const classNames: {
   readonly textHeader: "textHeader";
   readonly header: "header";
   readonly headerButton: "headerButton";
+  readonly dark: "dark";
+  readonly chevron: "chevron";
+  readonly light: "light";
+  readonly "dark-static": "dark-static";
+  readonly "light-static": "light-static";
   readonly headerContent: "headerContent";
   readonly content: "content";
   readonly contentInner: "contentInner";
-  readonly chevron: "chevron";
   readonly grouped: "grouped";
   readonly expanded: "expanded";
 };

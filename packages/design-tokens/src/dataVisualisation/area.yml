@@ -5,3 +5,19 @@ area:
     value: "{elevation.color.100}"
   dot-background-color:
     value: "{elevation.color.100}"
+  border-color-dark:
+    value: "{light.color.strong.100}"
+  border-color-light:
+    value: "{dark.color.strong.100}"
+  border-color-dark-static:
+    value: "{light-static.color.strong.100}"
+  border-color-light-static:
+    value: "{dark-static.color.strong.100}"
+  dot-background-color-dark:
+    value: "{light.color.strong.100}"
+  dot-background-color-light:
+    value: "{dark.color.strong.100}"
+  dot-background-color-dark-static:
+    value: "{light-static.color.strong.100}"
+  dot-background-color-light-static:
+    value: "{dark-static.color.strong.100}"

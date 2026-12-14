@@ -54,3 +54,37 @@ progress-bar:
   # Indeterminate
   indeterminate-fill-background-color:
     value: "{neutral-solid-background-color.default}"
+
+  # On a colored surface (content color)
+  color-dark:
+    value: "{dark.color.strong.300}"
+  value-color-dark:
+    value: "{text.highlight-color.dark}"
+  background-color-dark:
+    value: "{form-control.dark.background-color.default}"
+  border-color-dark:
+    value: "{form-control.dark.border-color}"
+  color-light:
+    value: "{light.color.strong.300}"
+  value-color-light:
+    value: "{text.highlight-color.light}"
+  background-color-light:
+    value: "{form-control.light.background-color.default}"
+  border-color-light:
+    value: "{form-control.light.border-color}"
+  color-dark-static:
+    value: "{dark-static.color.strong.300}"
+  value-color-dark-static:
+    value: "{text.highlight-color.dark-static}"
+  background-color-dark-static:
+    value: "{form-control.dark-static.background-color.default}"
+  border-color-dark-static:
+    value: "{form-control.dark-static.border-color}"
+  color-light-static:
+    value: "{light-static.color.strong.300}"
+  value-color-light-static:
+    value: "{text.highlight-color.light-static}"
+  background-color-light-static:
+    value: "{form-control.light-static.background-color.default}"
+  border-color-light-static:
+    value: "{form-control.light-static.border-color}"

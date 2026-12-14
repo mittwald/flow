@@ -2,6 +2,12 @@ import { crossVersion, testEnvironments } from "@/tests/lib/environments";
 import { waitForHighlightedCode } from "@/tests/lib/codeHighlighting";
 import { rootContainerLocator } from "@/tests/lib/RootContainer";
 import { expect, test } from "vitest";
+import { alphaColorAccentBoxBackground } from "@/tests/lib/alphaColorAccentBoxBackground";
+import {
+  alphaColors,
+  isAlphaColor,
+} from "@mittwald/flow-react-components/internal";
+import { firstLetterToUppercase } from "@/tests/lib/firstLetterToUppercase";
 
 /*
  * The linter runs debounced after the editor is created, so its markers appear
@@ -107,5 +113,41 @@ test.skipIf(crossVersion({ below: "1.5.0" })).each(testEnvironments)(
     await waitForHighlightedCode(1);
 
     await testScreenshot("CodeEditor disabled");
+  },
+);
+
+const colors = ["default", ...alphaColors] as const;
+
+test.skipIf(crossVersion({ below: "1.10.0-next.2" })).each(testEnvironments)(
+  "CodeEditor colors (%s)",
+  async ({
+    testScreenshot,
+    render,
+    components: { Flex, Wrap, AccentBox, CodeEditor, Label, FieldDescription },
+  }) => {
+    await render(
+      <Flex direction="column" gap="m">
+        {colors.map((color) => (
+          <Wrap if={isAlphaColor(color)} key={color}>
+            <AccentBox backgroundColor={alphaColorAccentBoxBackground(color)}>
+              <Flex direction="column" gap="m">
+                <CodeEditor
+                  color={color}
+                  language="json"
+                  value={`{ "name": "My Project" }`}
+                >
+                  <Label>{firstLetterToUppercase(color)}</Label>
+                  <FieldDescription>Description</FieldDescription>
+                </CodeEditor>
+              </Flex>
+            </AccentBox>
+          </Wrap>
+        ))}
+      </Flex>,
+    );
+
+    await waitForHighlightedCode(colors.length);
+
+    await testScreenshot("CodeEditor colors");
   },
 );

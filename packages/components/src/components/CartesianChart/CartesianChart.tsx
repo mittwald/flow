@@ -29,6 +29,10 @@ import { TypedChartTooltip } from "@/components/CartesianChart/components/ChartT
 import { TypedLine } from "@/components/CartesianChart/components/Line";
 import { useWarnDeprecation } from "@/components/DeprecationWarningProvider";
 import { useSkeletonMode } from "@/components/SkeletonMode/skeletonModeContext";
+import { type AlphaColor, isAlphaColor } from "@/lib/types/props";
+import { PropsContextProvider } from "@/lib/propsContext";
+import { contentColorEntries } from "@/lib/propsContext/contentColor";
+import { useProps } from "@/lib/hooks/useProps";
 
 /** @deprecated Use a ReactNode instead */
 export interface CartesianChartEmptyViewProps {
@@ -67,6 +71,12 @@ export interface CartesianChartProps<TData = ChartDataValue>
    * used in combination with `height`
    */
   flexGrow?: boolean;
+
+  /**
+   * The content color of a surface the chart sits on. Colors the axes and the
+   * grid. @default "default"
+   */
+  color?: "default" | AlphaColor;
 }
 
 const reactComponentTypes = [
@@ -93,8 +103,9 @@ export const CartesianChart: FC<CartesianChartProps> = (props) => {
     flexGrow,
     emptyView,
     layout = "horizontal",
+    color = "default",
     ...rest
-  } = props;
+  } = useProps("CartesianChart", props);
   const warnDeprecation = useWarnDeprecation();
 
   const { viewDimensions, ref: containerRef } = useChartClipRect();
@@ -116,9 +127,10 @@ export const CartesianChart: FC<CartesianChartProps> = (props) => {
   }
 
   const chartId = useId().replaceAll(/[^\w-]/g, "");
+  const contentColor = isAlphaColor(color) ? color : undefined;
   const contextValue = useMemo(
-    () => ({ layout, stackIdPrefix: `${chartId}-` }),
-    [layout, chartId],
+    () => ({ layout, stackIdPrefix: `${chartId}-`, contentColor }),
+    [layout, chartId, contentColor],
   );
 
   const isSkeleton = useSkeletonMode();
@@ -141,40 +153,42 @@ export const CartesianChart: FC<CartesianChartProps> = (props) => {
 
   return (
     <CartesianChartContextProvider value={contextValue}>
-      <Wrap if={height}>
-        <div style={{ height, flex: flexGrow ? 1 : undefined }}>
-          <ResponsiveContainer
-            initialDimension={{
-              // fix warning on initial render
-              width: 1,
-              height: 1,
-            }}
-            width={height ? undefined : "100%"}
-            aspect={height ? undefined : 3}
-            ref={containerRef}
-          >
-            <ComposedChart
-              data={data}
-              className={rootClassName}
-              layout={layout}
-              {...rest}
+      <PropsContextProvider props={contentColorEntries(contentColor)}>
+        <Wrap if={height}>
+          <div style={{ height, flex: flexGrow ? 1 : undefined }}>
+            <ResponsiveContainer
+              initialDimension={{
+                // fix warning on initial render
+                width: 1,
+                height: 1,
+              }}
+              width={height ? undefined : "100%"}
+              aspect={height ? undefined : 3}
+              ref={containerRef}
             >
-              {children}
-              {showEmptyView && viewDimensions && (
-                <foreignObject {...viewDimensions}>
-                  <DivView className={styles.emptyViewContainer}>
-                    {EmptyViewComponent ? (
-                      <EmptyViewComponent data={data} />
-                    ) : (
-                      emptyView
-                    )}
-                  </DivView>
-                </foreignObject>
-              )}
-            </ComposedChart>
-          </ResponsiveContainer>
-        </div>
-      </Wrap>
+              <ComposedChart
+                data={data}
+                className={rootClassName}
+                layout={layout}
+                {...rest}
+              >
+                {children}
+                {showEmptyView && viewDimensions && (
+                  <foreignObject {...viewDimensions}>
+                    <DivView className={styles.emptyViewContainer}>
+                      {EmptyViewComponent ? (
+                        <EmptyViewComponent data={data} />
+                      ) : (
+                        emptyView
+                      )}
+                    </DivView>
+                  </foreignObject>
+                )}
+              </ComposedChart>
+            </ResponsiveContainer>
+          </div>
+        </Wrap>
+      </PropsContextProvider>
     </CartesianChartContextProvider>
   );
 };

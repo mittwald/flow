@@ -1,6 +1,7 @@
 import type { FC } from "react";
 import type * as Recharts from "recharts";
 import { useDesignTokens } from "@/lib/theming";
+import { useCartesianChartContext } from "@/components/CartesianChart/context";
 
 export interface AreaDotProps extends Recharts.DotProps {
   color: string;
@@ -8,10 +9,13 @@ export interface AreaDotProps extends Recharts.DotProps {
 
 export const AreaDot: FC<AreaDotProps> = ({ cx, cy, color }) => {
   const tokens = useDesignTokens();
+  const { contentColor } = useCartesianChartContext();
 
   if (cx === undefined || cy === undefined) return null;
 
-  const backgroundColor = tokens.area["dot-background-color"].value;
+  const backgroundColor = contentColor
+    ? tokens.area[`dot-background-color-${contentColor}`].value
+    : tokens.area["dot-background-color"].value;
 
   return (
     <svg

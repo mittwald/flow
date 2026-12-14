@@ -3,6 +3,8 @@ import type React from "react";
 import * as Aria from "react-aria-components";
 import type { PropsContext } from "@/lib/propsContext";
 import { PropsContextProvider } from "@/lib/propsContext";
+import mergePropsContext from "@/lib/propsContext/mergePropsContext";
+import { contentColorEntries } from "@/lib/propsContext/contentColor";
 import {
   type AlphaColor,
   isAlphaColor,
@@ -47,86 +49,96 @@ export interface TextProps
 }
 
 /** @flr-generate all */
-export const Text = flowComponent("Text", (props) => {
-  const {
-    children,
-    className,
-    elementType = "span",
-    emulateBoldWidth,
-    ref,
-    color = "default",
-    align = "start",
-    wrap,
-    style: styleFromProps,
-    whiteSpace,
-    wordBreak,
-    noLigatures,
-    ...rest
-  } = props;
+export const Text = flowComponent(
+  "Text",
+  (props) => {
+    const {
+      children,
+      className,
+      elementType = "span",
+      emulateBoldWidth,
+      ref,
+      color = "default",
+      align = "start",
+      wrap,
+      style: styleFromProps,
+      whiteSpace,
+      wordBreak,
+      noLigatures,
+      ...rest
+    } = props;
 
-  const isSkeleton = useSkeletonMode();
+    const isSkeleton = useSkeletonMode();
 
-  const rootClassName = clsx(
-    styles.text,
-    isAlphaColor(color) && styles[color],
-    align && styles[`align-${align}`],
-    wrap && styles[`wrap-${wrap}`],
-    noLigatures && styles[`no-ligatures`],
-    className,
-  );
-
-  const textProps = {
-    ...rest,
-    className: rootClassName,
-    inert: isSkeleton || undefined,
-  };
-
-  const propsContext: PropsContext = {
-    Link: {
-      inline: true,
-      color: isAlphaColor(color) ? color : undefined,
-    },
-    Icon: { className: styles.icon },
-    Kbd: { variant: "soft" },
-  };
-
-  const style = {
-    whiteSpace,
-    wordBreak,
-    ...styleFromProps,
-  };
-
-  const childrenElement = (
-    <PropsContextProvider props={propsContext}>
-      <Wrap if={emulateBoldWidth}>
-        <EmulatedBoldText>
-          <SkeletonTextContent defaultWidth="8em">
-            {children}
-          </SkeletonTextContent>
-        </EmulatedBoldText>
-      </Wrap>
-    </PropsContextProvider>
-  );
-
-  if (!props.slot) {
-    const Element = elementType;
-    return (
-      <Element style={style} {...textProps} ref={ref}>
-        {childrenElement}
-      </Element>
+    const rootClassName = clsx(
+      styles.text,
+      isAlphaColor(color) && styles[color],
+      align && styles[`align-${align}`],
+      wrap && styles[`wrap-${wrap}`],
+      noLigatures && styles[`no-ligatures`],
+      className,
     );
-  }
 
-  invariant(
-    typeof elementType === "string",
-    "'elementType' in Text component must be of type string",
-  );
+    const textProps = {
+      ...rest,
+      className: rootClassName,
+      inert: isSkeleton || undefined,
+    };
 
-  return (
-    <Aria.Text style={style} {...textProps} elementType={elementType} ref={ref}>
-      {childrenElement}
-    </Aria.Text>
-  );
-});
+    const alphaColor = isAlphaColor(color) ? color : undefined;
+    const propsContext: PropsContext = mergePropsContext(
+      contentColorEntries(alphaColor),
+      {
+        Link: { inline: true, color: alphaColor },
+        Icon: { className: styles.icon },
+        Kbd: { variant: "soft" },
+      },
+    );
+
+    const style = {
+      whiteSpace,
+      wordBreak,
+      ...styleFromProps,
+    };
+
+    const childrenElement = (
+      <PropsContextProvider props={propsContext}>
+        <Wrap if={emulateBoldWidth}>
+          <EmulatedBoldText>
+            <SkeletonTextContent defaultWidth="8em">
+              {children}
+            </SkeletonTextContent>
+          </EmulatedBoldText>
+        </Wrap>
+      </PropsContextProvider>
+    );
+
+    if (!props.slot) {
+      const Element = elementType;
+      return (
+        <Element style={style} {...textProps} ref={ref}>
+          {childrenElement}
+        </Element>
+      );
+    }
+
+    invariant(
+      typeof elementType === "string",
+      "'elementType' in Text component must be of type string",
+    );
+
+    return (
+      <Aria.Text
+        style={style}
+        {...textProps}
+        elementType={elementType}
+        ref={ref}
+      >
+        {childrenElement}
+      </Aria.Text>
+    );
+  },
+  { inheritContentColor: true },
+);
 
 export default Text;

@@ -3,6 +3,8 @@ import { Switch } from "../index";
 import { action } from "storybook/actions";
 import { Label } from "@/components/Label";
 import { FieldError } from "@/components/FieldError";
+import { StoryBackground } from "@/lib/dev/StoryBackground";
+import { alphaColors } from "@/lib/types/props";
 
 const meta: Meta<typeof Switch> = {
   title: "Form Controls/Switch",
@@ -12,20 +14,24 @@ const meta: Meta<typeof Switch> = {
     labelPosition: "trailing",
     isDisabled: false,
     isReadOnly: false,
+    color: "default",
   },
   parameters: {
     controls: { exclude: ["onChange"] },
   },
   argTypes: {
+    color: { control: "inline-radio", options: ["default", ...alphaColors] },
     labelPosition: {
       control: "inline-radio",
       options: ["trailing", "leading"],
     },
   },
-  render: (props) => (
-    <Switch {...props}>
-      <Label>Hyperdrive</Label>
-    </Switch>
+  render: (props, context) => (
+    <StoryBackground color={props.color} theme={context.globals.theme}>
+      <Switch {...props}>
+        <Label>Hyperdrive</Label>
+      </Switch>
+    </StoryBackground>
   ),
 };
 

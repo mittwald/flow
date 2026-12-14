@@ -22,6 +22,7 @@ import {
   SkeletonModeReset,
   useSkeletonMode,
 } from "@/components/SkeletonMode/skeletonModeContext";
+import { type AlphaColor, isAlphaColor } from "@/lib/types/props";
 
 export interface RatingProps
   extends
@@ -58,6 +59,8 @@ export interface RatingProps
   iconEmpty?: ReactElement;
   /** An alternative icon for the filled state */
   iconFilled?: ReactElement;
+  /** The color of the label and the stars. @default "default" */
+  color?: "default" | AlphaColor;
 }
 
 const segmentsTunnelId = "segments";
@@ -70,101 +73,107 @@ const toSegmentValue = (value?: number) =>
  * @flr-generate all
  * @flr-slot-props iconEmpty, iconFilled
  */
-export const Rating = flowComponent("Rating", (props) => {
-  const {
-    value,
-    defaultValue,
-    size = "m",
-    maxValue = 5,
-    fill = "cumulative",
-    className,
-    children,
-    ref,
-    iconEmpty,
-    iconFilled,
-    ...rest
-  } = props;
+export const Rating = flowComponent(
+  "Rating",
+  (props) => {
+    const {
+      value,
+      defaultValue,
+      size = "m",
+      maxValue = 5,
+      fill = "cumulative",
+      className,
+      children,
+      ref,
+      iconEmpty,
+      iconFilled,
+      color = "default",
+      ...rest
+    } = props;
 
-  const {
-    FieldErrorView,
-    FieldErrorCaptureContext,
-    wrapperProps,
-    controlProps,
-    fieldPropsContext,
-  } = useFieldComponent(props, "Rating");
+    const {
+      FieldErrorView,
+      FieldErrorCaptureContext,
+      wrapperProps,
+      controlProps,
+      fieldPropsContext,
+    } = useFieldComponent(props, "Rating");
 
-  const isSkeleton = useSkeletonMode();
+    const isSkeleton = useSkeletonMode();
 
-  const rootClassName = clsx(
-    styles.rating,
-    styles[`size-${size}`],
-    styles[`fill-${fill}`],
-    isSkeleton && styles.skeleton,
-    wrapperProps.className,
-    className,
-  );
+    const rootClassName = clsx(
+      styles.rating,
+      styles[`size-${size}`],
+      styles[`fill-${fill}`],
+      isSkeleton && styles.skeleton,
+      isAlphaColor(color) && styles[color],
+      wrapperProps.className,
+      className,
+    );
 
-  const localRef = useObjectRef(ref);
+    const localRef = useObjectRef(ref);
 
-  useMakeFocusable(localRef);
+    useMakeFocusable(localRef);
 
-  const segmentProps = { size, iconEmpty, iconFilled };
+    const segmentProps = { size, iconEmpty, iconFilled };
 
-  const propsContext: PropsContext = {
-    ...fieldPropsContext,
-    RatingSegment: {
-      ...segmentProps,
-      tunnel: { id: segmentsTunnelId, component: "Rating" },
-    },
-  };
+    const propsContext: PropsContext = {
+      ...fieldPropsContext,
+      RatingSegment: {
+        ...segmentProps,
+        tunnel: { id: segmentsTunnelId, component: "Rating" },
+      },
+    };
 
-  const defaultSegments = Array.from({ length: maxValue }, (_, index) => (
-    <RatingSegment key={index} {...segmentProps} />
-  ));
-
-  const renderSegments = (tunnelChildren: ReactNode) => {
-    const tunneledSegments = Children.toArray(tunnelChildren);
-    const segments =
-      tunneledSegments.length > 0 ? tunneledSegments : defaultSegments;
-
-    return segments.map((segment, index) => (
-      <RatingSegmentContextProvider
-        key={index}
-        value={{ value: index + 1, count: segments.length }}
-      >
-        {segment}
-      </RatingSegmentContextProvider>
+    const defaultSegments = Array.from({ length: maxValue }, (_, index) => (
+      <RatingSegment key={index} {...segmentProps} />
     ));
-  };
 
-  return (
-    <Aria.RadioGroup
-      {...rest}
-      aria-describedby={controlProps["aria-describedby"]}
-      className={rootClassName}
-      value={toSegmentValue(value)}
-      defaultValue={toSegmentValue(defaultValue)}
-      ref={localRef}
-      inert={isSkeleton || undefined}
-    >
-      <FieldErrorCaptureContext>
-        <PropsContextProvider
-          props={propsContext}
-          dependencies={[size, iconEmpty, iconFilled]}
+    const renderSegments = (tunnelChildren: ReactNode) => {
+      const tunneledSegments = Children.toArray(tunnelChildren);
+      const segments =
+        tunneledSegments.length > 0 ? tunneledSegments : defaultSegments;
+
+      return segments.map((segment, index) => (
+        <RatingSegmentContextProvider
+          key={index}
+          value={{ value: index + 1, count: segments.length }}
         >
-          {children}
-        </PropsContextProvider>
-        <div className={styles.ratingSegments}>
-          <SkeletonModeReset>
-            <UiComponentTunnelExit id={segmentsTunnelId} component="Rating">
-              {renderSegments}
-            </UiComponentTunnelExit>
-          </SkeletonModeReset>
-        </div>
-      </FieldErrorCaptureContext>
-      <FieldErrorView />
-    </Aria.RadioGroup>
-  );
-});
+          {segment}
+        </RatingSegmentContextProvider>
+      ));
+    };
+
+    return (
+      <Aria.RadioGroup
+        {...rest}
+        aria-describedby={controlProps["aria-describedby"]}
+        className={rootClassName}
+        value={toSegmentValue(value)}
+        defaultValue={toSegmentValue(defaultValue)}
+        ref={localRef}
+        inert={isSkeleton || undefined}
+      >
+        <FieldErrorCaptureContext>
+          <PropsContextProvider
+            props={propsContext}
+            dependencies={[size, iconEmpty, iconFilled]}
+          >
+            {children}
+          </PropsContextProvider>
+          <div className={styles.ratingSegments}>
+            <SkeletonModeReset>
+              <UiComponentTunnelExit id={segmentsTunnelId} component="Rating">
+                {renderSegments}
+              </UiComponentTunnelExit>
+            </SkeletonModeReset>
+          </div>
+        </FieldErrorCaptureContext>
+        <FieldErrorView />
+      </Aria.RadioGroup>
+    );
+  },
+  { inheritContentColor: true },
+);
 
 export default Rating;

@@ -5,3 +5,11 @@ skeleton:
     value: "{light-static.color.quiet.200}"
   shimmer-duration:
     value: 3000ms
+  background-color-dark:
+    value: "{dark.color.quiet.100}"
+  background-color-light:
+    value: "{light.color.quiet.100}"
+  background-color-dark-static:
+    value: "{dark-static.color.quiet.100}"
+  background-color-light-static:
+    value: "{light-static.color.quiet.100}"

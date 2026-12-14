@@ -1,3 +1,4 @@
+import type { AlphaColor } from "@/lib/types/props";
 import { type PropsWithChildren } from "react";
 import clsx from "clsx";
 import { PropsContextProvider } from "@/lib/propsContext";
@@ -17,60 +18,67 @@ import { useControlledHostValueProps } from "@/lib/remote/useControlledHostValue
 export interface DatePickerProps<T extends Aria.DateValue = Aria.DateValue>
   extends
     PropsWithChildren<Omit<Aria.DatePickerProps<T>, "children" | "ref">>,
-    FlowComponentProps<HTMLSpanElement> {}
+    FlowComponentProps<HTMLSpanElement> {
+  /** The color of the label, the description and the control. @default "default" */
+  color?: "default" | AlphaColor;
+}
 
 /** @flr-generate all */
-export const DatePicker = flowComponent("DatePicker", (props) => {
-  // `null` is what react-aria's date picker state uses for "no date"
-  const { children, className, onChange, onOpenChange, ref, ...rest } =
-    useControlledHostValueProps(props, null);
+export const DatePicker = flowComponent(
+  "DatePicker",
+  (props) => {
+    // `null` is what react-aria's date picker state uses for "no date"
+    const { children, className, onChange, onOpenChange, ref, ...rest } =
+      useControlledHostValueProps(props, null);
 
-  const popoverController = useOverlayController("Popover", {
-    reuseControllerFromContext: false,
-  });
-  const {
-    FieldErrorView,
-    FieldErrorCaptureContext,
-    wrapperProps,
-    controlProps,
-    fieldPropsContext,
-    skeletonProps,
-  } = useFieldComponent(props, "DatePicker");
+    const popoverController = useOverlayController("Popover", {
+      reuseControllerFromContext: false,
+    });
+    const {
+      FieldErrorView,
+      FieldErrorCaptureContext,
+      wrapperProps,
+      controlProps,
+      fieldPropsContext,
+      skeletonProps,
+    } = useFieldComponent(props, "DatePicker");
 
-  const rootClassName = clsx(wrapperProps.className, className);
+    const rootClassName = clsx(wrapperProps.className, className);
 
-  return (
-    <Aria.DatePicker
-      {...rest}
-      {...controlProps}
-      {...skeletonProps}
-      className={rootClassName}
-      onOpenChange={(v) => popoverController.setOpen(v)}
-      isOpen={popoverController.isOpen}
-      onChange={(value) => {
-        if (onChange) {
-          onChange(value);
-        }
-        popoverController.close();
-      }}
-    >
-      <FieldErrorCaptureContext>
-        <DateInput isDisabled={props.isDisabled} ref={ref} />
-        <PropsContextProvider props={fieldPropsContext}>
-          {children}
-        </PropsContextProvider>
-        <Popover
-          placement="bottom end"
-          isDialogContent
-          controller={popoverController}
-          onOpenChange={onOpenChange}
-        >
-          <Calendar className={styles.calendar} />
-        </Popover>
-      </FieldErrorCaptureContext>
-      <FieldErrorView />
-    </Aria.DatePicker>
-  );
-});
+    return (
+      <Aria.DatePicker
+        {...rest}
+        {...controlProps}
+        {...skeletonProps}
+        className={rootClassName}
+        onOpenChange={(v) => popoverController.setOpen(v)}
+        isOpen={popoverController.isOpen}
+        onChange={(value) => {
+          if (onChange) {
+            onChange(value);
+          }
+          popoverController.close();
+        }}
+      >
+        <FieldErrorCaptureContext>
+          <DateInput isDisabled={props.isDisabled} ref={ref} />
+          <PropsContextProvider props={fieldPropsContext}>
+            {children}
+          </PropsContextProvider>
+          <Popover
+            placement="bottom end"
+            isDialogContent
+            controller={popoverController}
+            onOpenChange={onOpenChange}
+          >
+            <Calendar className={styles.calendar} />
+          </Popover>
+        </FieldErrorCaptureContext>
+        <FieldErrorView />
+      </Aria.DatePicker>
+    );
+  },
+  { inheritContentColor: true },
+);
 
 export default DatePicker;

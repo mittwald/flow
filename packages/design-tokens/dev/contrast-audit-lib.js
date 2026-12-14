@@ -433,6 +433,41 @@ export const SURFACE_CONTENT = [
     on: CONTENT_SURFACES,
   },
   {
+    // Content colors of the components a colored surface tints
+    kind: "text",
+    tokens: [
+      "choice.label-color-*",
+      "rating.color-*",
+      "progress-bar.color-*",
+      "progress-bar.value-color-*",
+      "donut-chart.color-*",
+      "donut-chart.value-color-*",
+      "slider.text-color-*",
+      "slider.value-color-*",
+      "navigation.item-color-*.*",
+      "kbd.content-color-plain-*",
+      "axis.color-*",
+      "form-control.*.content-color",
+      "form-control.*.placeholder-color",
+    ],
+    on: CONTENT_SURFACES,
+  },
+  {
+    kind: "ui",
+    tokens: [
+      "choice.icon-color-*.*",
+      "rating.star-color-*",
+      "slider.color-*",
+      "slider.track-border-color-*",
+      "switch.track-background-color-*",
+      "accordion.chevron-color-*",
+      "progress-bar.border-color-*",
+      "donut-chart.border-color-*",
+      "form-control.*.border-color",
+    ],
+    on: CONTENT_SURFACES,
+  },
+  {
     // CodeEditor lint markers in the editor, their icons in the tooltip
     kind: "ui",
     tokens: ["code-editor.lint-color.*"],

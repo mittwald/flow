@@ -6,12 +6,14 @@ import { Avatar } from "@/components/Avatar";
 import { typedList } from "@/components/List";
 import { Image } from "@/components/Image";
 import { Text } from "@/components/Text";
-import { statusTypes } from "@/lib/types/props";
+import { alphaColors, statusTypes } from "@/lib/types/props";
+import { StoryBackground } from "@/lib/dev/StoryBackground";
 
 const meta: Meta<typeof AlertText> = {
   title: "Status/AlertText",
   component: AlertText,
   argTypes: {
+    color: { control: "inline-radio", options: ["default", ...alphaColors] },
     status: {
       control: "inline-radio",
       options: statusTypes,
@@ -19,8 +21,13 @@ const meta: Meta<typeof AlertText> = {
   },
   args: {
     status: "info",
+    color: "default",
   },
-  render: (props) => <AlertText {...props}>{dummyText.short}</AlertText>,
+  render: (props, context) => (
+    <StoryBackground color={props.color} theme={context.globals.theme}>
+      <AlertText {...props}>{dummyText.short}</AlertText>
+    </StoryBackground>
+  ),
 };
 
 export default meta;

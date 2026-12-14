@@ -1,9 +1,13 @@
 declare const classNames: {
   readonly progressBar: "progressBar";
-  readonly legend: "legend";
-  readonly label: "label";
+  readonly dark: "dark";
   readonly value: "value";
   readonly bar: "bar";
+  readonly light: "light";
+  readonly "dark-static": "dark-static";
+  readonly "light-static": "light-static";
+  readonly legend: "legend";
+  readonly label: "label";
   readonly fill: "fill";
   readonly segment: "segment";
   readonly "size-s": "size-s";

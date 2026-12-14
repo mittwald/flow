@@ -29,6 +29,7 @@ export class RemoteTextAreaElement extends FlowRemoteElement<RemoteTextAreaEleme
       autoFocus: {},
       autoResizeMaxRows: {},
       className: {},
+      color: {},
       defaultValue: {},
       dir: {},
       enterKeyHint: {},

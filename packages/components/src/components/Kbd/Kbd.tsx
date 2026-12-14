@@ -1,6 +1,10 @@
 import { useLocalizedStringFormatter } from "@/components/TranslationProvider/useLocalizedStringFormatter";
 import locales from "./locales/*.locale.json";
-import type { PropsWithClassName } from "@/lib/types/props";
+import {
+  type AlphaColor,
+  isAlphaColor,
+  type PropsWithClassName,
+} from "@/lib/types/props";
 import clsx from "clsx";
 import styles from "./Kbd.module.scss";
 import {
@@ -20,6 +24,8 @@ export interface KbdProps
   isDisabled?: boolean;
   /** The visual variant @default "plain" */
   variant?: "plain" | "soft";
+  /** The color of the `plain` variant. @default "default" */
+  color?: "default" | AlphaColor;
 }
 
 /**
@@ -33,6 +39,7 @@ export const Kbd = flowComponent("Kbd", (props) => {
     isDisabled,
     children,
     variant = "plain",
+    color = "default",
     ...rest
   } = props;
 
@@ -43,6 +50,7 @@ export const Kbd = flowComponent("Kbd", (props) => {
     styles.kbd,
     isDisabled && styles.disabled,
     styles[variant],
+    isAlphaColor(color) && styles[color],
     isSkeleton && styles.skeleton,
     className,
   );

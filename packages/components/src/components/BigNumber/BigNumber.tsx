@@ -34,9 +34,7 @@ export const BigNumber = flowComponent(
       </PropsContextProvider>
     );
   },
-  /* Outer `Text` props contexts (e.g. the content color of `AccentBox`) keep
-     reaching the texts. */
-  { type: "layout" },
+  { inheritContentColor: true },
 );
 
 export default BigNumber;

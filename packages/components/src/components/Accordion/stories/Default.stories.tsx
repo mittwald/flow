@@ -6,21 +6,28 @@ import { Text } from "@/components/Text";
 import { Badge } from "@/components/Badge";
 import { AlertBadge } from "@/components/AlertBadge";
 import { Label } from "@/components/Label";
+import { StoryBackground } from "@/lib/dev/StoryBackground";
+import { alphaColors } from "@/lib/types/props";
 
 const meta: Meta<typeof Accordion> = {
   title: "Structure/Accordion",
   component: Accordion,
-  args: { defaultExpanded: true },
-  render: (props) => (
-    <Accordion {...props}>
-      <Heading>The Death Star</Heading>
-      <Content>
-        <Text>
-          A moon-sized battle station of the Galactic Empire, armed with a
-          superlaser capable of destroying an entire planet.
-        </Text>
-      </Content>
-    </Accordion>
+  argTypes: {
+    color: { control: "inline-radio", options: ["default", ...alphaColors] },
+  },
+  args: { defaultExpanded: true, color: "default" },
+  render: (props, context) => (
+    <StoryBackground color={props.color} theme={context.globals.theme}>
+      <Accordion {...props}>
+        <Heading>The Death Star</Heading>
+        <Content>
+          <Text>
+            A moon-sized battle station of the Galactic Empire, armed with a
+            superlaser capable of destroying an entire planet.
+          </Text>
+        </Content>
+      </Accordion>
+    </StoryBackground>
   ),
   parameters: {
     controls: { exclude: ["variant"] },

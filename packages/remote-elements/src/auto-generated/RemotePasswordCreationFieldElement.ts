@@ -24,6 +24,7 @@ export class RemotePasswordCreationFieldElement extends FlowRemoteElement<Remote
       autoCorrect: {},
       autoFocus: {},
       className: {},
+      color: {},
       defaultValue: {},
       dir: {},
       enterKeyHint: {},

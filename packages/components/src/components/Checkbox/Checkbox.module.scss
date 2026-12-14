@@ -2,6 +2,25 @@
 @use "@/styles/mixins/formControl";
 
 .checkbox {
+  /* On a colored surface the box takes the content color, checked or not. */
+  @each $color in dark, light, dark-static, light-static {
+    &.#{$color} {
+      color: var(--choice--label-color-#{$color});
+
+      .input:not([data-disabled], [data-invalid]) .icon {
+        color: var(--choice--icon-color-#{$color}--default);
+      }
+
+      .input:is([data-selected], [data-indeterminate]):not(
+          [data-disabled],
+          [data-invalid]
+        )
+        .icon {
+        color: var(--choice--icon-color-#{$color}--selected);
+      }
+    }
+  }
+
   @include formControl.formHiddenInputScrollBehaviorFix;
 
   .input {

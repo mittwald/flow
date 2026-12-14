@@ -17,6 +17,7 @@ import {
   SkeletonModeReset,
   useSkeletonMode,
 } from "@/components/SkeletonMode/skeletonModeContext";
+import { type AlphaColor, isAlphaColor } from "@/lib/types/props";
 
 export interface CheckboxProps
   extends
@@ -26,11 +27,20 @@ export interface CheckboxProps
     FlowComponentProps<HTMLInputElement> {
   /** The class name of the underlying input element. */
   inputClassName?: string;
+  /** The color of the label and the box. @default "default" */
+  color?: "default" | AlphaColor;
 }
 
 /** @flr-generate all */
 export const Checkbox = flowComponent("Checkbox", (props) => {
-  const { children, className, ref, inputClassName, ...rest } = props;
+  const {
+    children,
+    className,
+    ref,
+    inputClassName,
+    color = "default",
+    ...rest
+  } = props;
 
   const {
     FieldErrorView,
@@ -69,7 +79,12 @@ export const Checkbox = flowComponent("Checkbox", (props) => {
   return (
     <div
       {...skeletonProps}
-      className={clsx(wrapperProps.className, styles.checkbox, className)}
+      className={clsx(
+        wrapperProps.className,
+        styles.checkbox,
+        isAlphaColor(color) && styles[color],
+        className,
+      )}
     >
       <FieldErrorCaptureContext>
         <Aria.Checkbox

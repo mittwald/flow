@@ -17,6 +17,7 @@ export class RemoteSegmentedControlElement extends FlowRemoteElement<RemoteSegme
       "aria-label": {},
       "aria-labelledby": {},
       className: {},
+      color: {},
       containerBreakpointSize: {},
       defaultValue: {},
       dir: {},

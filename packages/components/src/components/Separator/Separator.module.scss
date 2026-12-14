@@ -1,6 +1,12 @@
 .separator {
   border: 0;
 
+  @each $color in dark, light, dark-static, light-static {
+    &.#{$color} {
+      --separator--color: var(--separator--color-#{$color});
+    }
+  }
+
   &:where(:not(.vertical)) {
     border-top: var(--separator--height) var(--separator--border-style)
       var(--separator--color);

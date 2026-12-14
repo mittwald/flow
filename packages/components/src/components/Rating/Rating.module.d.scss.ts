@@ -4,6 +4,10 @@ declare const classNames: {
   readonly ratingSegment: "ratingSegment";
   readonly empty: "empty";
   readonly filled: "filled";
+  readonly dark: "dark";
+  readonly light: "light";
+  readonly "dark-static": "dark-static";
+  readonly "light-static": "light-static";
   readonly "fill-cumulative": "fill-cumulative";
   readonly current: "current";
   readonly "fill-single": "fill-single";

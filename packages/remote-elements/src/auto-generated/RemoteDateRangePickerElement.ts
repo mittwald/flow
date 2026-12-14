@@ -18,6 +18,7 @@ export class RemoteDateRangePickerElement extends FlowRemoteElement<RemoteDateRa
       "aria-labelledby": {},
       autoFocus: {},
       className: {},
+      color: {},
       defaultOpen: {},
       defaultValue: {},
       dir: {},
