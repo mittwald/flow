@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.10.0-next.1](https://github.com/mittwald/flow/compare/1.10.0-next.0...1.10.0-next.1) (2026-12-14)
+
+### Bug Fixes
+
+* **ComboBox:** keep the open state of input and options in sync ([#3813](https://github.com/mittwald/flow/issues/3813)) ([81d612b](https://github.com/mittwald/flow/commit/81d612b775bb6aeae185f9cd1ce76dff88a07457))
+
+### Build System
+
+* **deps:** bundle open Dependabot bumps ([#3815](https://github.com/mittwald/flow/issues/3815)) ([c1a0735](https://github.com/mittwald/flow/commit/c1a0735dcdbbb59ed526b2aba394839bd91a514f))
+
+### Continuous Integration
+
+* close linked issues on push to next instead of pull_request_target ([#3787](https://github.com/mittwald/flow/issues/3787)) ([0a4ffae](https://github.com/mittwald/flow/commit/0a4ffae4909368e9ec59316f2ce9bd9685972206))
+
 ## [1.10.0-next.0](https://github.com/mittwald/flow/compare/1.9.0-next.23...1.10.0-next.0) (2026-12-10)
 
 ### Documentation
