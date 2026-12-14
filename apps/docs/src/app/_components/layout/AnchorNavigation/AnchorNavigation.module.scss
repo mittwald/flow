@@ -5,7 +5,7 @@
 .anchorLink {
   font-size: var(--font-size-text--s);
   text-decoration: underline;
-  padding: 0 !important;
+  padding-block: 0 !important;
 
   &[aria-current] {
     text-decoration: none;
