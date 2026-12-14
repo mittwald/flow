@@ -66,10 +66,10 @@
   "devDependencies": {
     "@mittwald/flow-core": "workspace:*",
     "@mittwald/typescript-config": "workspace:*",
-    "@types/node": "^25.9.3",
+    "@types/node": "^25.9.12",
     "@types/react": "^19.2",
     "@types/react-dom": "^19.2",
-    "glob": "^13.0.6",
+    "glob": "^14.0.6",
     "nx": "^22.7.5",
     "react-docgen-typescript": "^2.4.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
