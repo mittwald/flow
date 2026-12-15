@@ -74,11 +74,7 @@ export const SearchField = flowComponent("SearchField", (props) => {
             ref={ref}
           />
           <UiComponentTunnelExit id="kbd" component="SearchField" />
-          <Button
-            className={styles.clearButton}
-            variant="plain"
-            color="secondary"
-          >
+          <Button className={styles.clearButton} variant="plain" color="dark">
             <IconClose />
           </Button>
         </div>

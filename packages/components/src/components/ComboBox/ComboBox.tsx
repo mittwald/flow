@@ -122,7 +122,7 @@ export const ComboBox = flowComponent("ComboBox", (props) => {
               className={styles.toggle}
               aria-label={stringFormatter.format("showOptions")}
               variant="plain"
-              color="secondary"
+              color="dark"
             >
               <IconChevronDown />
             </Button>

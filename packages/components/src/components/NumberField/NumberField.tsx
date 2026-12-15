@@ -76,7 +76,7 @@ export const NumberField = flowComponent("NumberField", (props) => {
           className={styles.decrementButton}
           size="s"
           variant="plain"
-          color="secondary"
+          color="dark"
         >
           <IconChevronDown />
           <IconMinus className={styles.coarsePointerIcon} />
@@ -90,7 +90,7 @@ export const NumberField = flowComponent("NumberField", (props) => {
           className={styles.incrementButton}
           size="s"
           variant="plain"
-          color="secondary"
+          color="dark"
         >
           <IconChevronUp />
           <IconPlus className={styles.coarsePointerIcon} />

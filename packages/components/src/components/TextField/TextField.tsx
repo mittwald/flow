@@ -60,7 +60,7 @@ export const TextField = flowComponent("TextField", (props) => {
     Button: {
       className: styles.button,
       variant: "plain",
-      color: "secondary",
+      color: "dark",
       tunnel: {
         id: "button",
         component: "TextField",
@@ -68,6 +68,7 @@ export const TextField = flowComponent("TextField", (props) => {
     },
     CopyButton: {
       className: styles.button,
+      color: "dark",
       tunnel: {
         id: "button",
         component: "TextField",
@@ -99,7 +100,7 @@ export const TextField = flowComponent("TextField", (props) => {
 
   const passwordVisibilityButton = (
     <Button
-      color="secondary"
+      color="dark"
       variant="plain"
       className={styles.button}
       onPress={togglePasswordVisibility}
