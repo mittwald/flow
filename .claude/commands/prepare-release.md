@@ -146,7 +146,7 @@ requires `--from`/`--to` overrides before doing anything else.
 
    ```json
    {
-     "example": "components/content/skeleton-mode/default",
+     "example": "components/utilities/skeleton-mode/default",
      "expect": [{ "selector": "[data-example-stage]", "text": "Storage" }],
      "name": "skeleton-mode-loaded",
      "replace": {

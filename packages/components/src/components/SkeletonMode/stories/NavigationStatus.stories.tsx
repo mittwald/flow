@@ -24,7 +24,7 @@ import { Rating } from "@/components/Rating";
 import { LoadingSpinner } from "@/components/LoadingSpinner";
 
 const meta: Meta<typeof SkeletonMode> = {
-  title: "Content/SkeletonMode/NavigationStatus",
+  title: "Utilities/SkeletonMode/NavigationStatus",
   component: SkeletonMode,
   args: {
     isEnabled: true,

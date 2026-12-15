@@ -38,7 +38,7 @@ const nginxConfig = `server {
 }`;
 
 const meta: Meta<typeof SkeletonMode> = {
-  title: "Content/SkeletonMode/Content",
+  title: "Utilities/SkeletonMode/Content",
   component: SkeletonMode,
   args: {
     isEnabled: true,

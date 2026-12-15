@@ -27,7 +27,7 @@ import {
 import { dummyText } from "@/lib/dev/dummyText";
 
 const meta: Meta<typeof SkeletonMode> = {
-  title: "Content/SkeletonMode/Visual",
+  title: "Utilities/SkeletonMode/Visual",
   component: SkeletonMode,
   args: {
     isEnabled: true,

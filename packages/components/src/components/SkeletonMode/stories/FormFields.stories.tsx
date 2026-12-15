@@ -31,7 +31,7 @@ import { Radio, RadioButton, RadioGroup } from "@/components/RadioGroup";
 import { Switch } from "@/components/Switch";
 
 const meta: Meta<typeof SkeletonMode> = {
-  title: "Content/SkeletonMode/FormFields",
+  title: "Utilities/SkeletonMode/FormFields",
   component: SkeletonMode,
   args: {
     isEnabled: true,
