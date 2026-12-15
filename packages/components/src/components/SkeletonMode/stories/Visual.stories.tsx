@@ -19,6 +19,7 @@ import { Button } from "@/components/Button";
 import { CopyButton } from "@/components/CopyButton";
 import { ActionGroup } from "@/components/ActionGroup";
 import { Align } from "@/components/Align";
+import { Flex } from "@/components/Flex";
 import {
   ContextMenu,
   ContextMenuTrigger,
@@ -38,15 +39,9 @@ const meta: Meta<typeof SkeletonMode> = {
         <Heading>
           Webshop Relaunch
           <Badge color="success">Neu</Badge>
-          <ContextMenuTrigger>
-            <Button variant="plain" color="secondary">
-              Aktionen
-            </Button>
-            <ContextMenu>
-              <MenuItem>Umbenennen</MenuItem>
-              <MenuItem>Löschen</MenuItem>
-            </ContextMenu>
-          </ContextMenuTrigger>
+          <Button variant="soft" color="secondary">
+            Bearbeiten
+          </Button>
         </Heading>
         <Align>
           <Avatar>
@@ -64,9 +59,10 @@ const meta: Meta<typeof SkeletonMode> = {
         <Image
           src={dummyText.imageSrc}
           alt="Vorschau des Webshops"
+          width={160}
           height={160}
         />
-        <Align>
+        <Flex gap="s" align="center">
           <Badge>PHP 8.4</Badge>
           <AlertBadge status="warning">Zertifikat läuft ab</AlertBadge>
           <Button
@@ -77,13 +73,22 @@ const meta: Meta<typeof SkeletonMode> = {
             <IconNotification />
             <CounterBadge count={3} />
           </Button>
-        </Align>
+        </Flex>
         <ActionGroup>
           <Link href="#">
             <Button color="secondary" variant="soft">
               Zum Projekt
             </Button>
           </Link>
+          <ContextMenuTrigger>
+            <Button variant="soft" color="secondary">
+              Aktionen
+            </Button>
+            <ContextMenu>
+              <MenuItem>Umbenennen</MenuItem>
+              <MenuItem>Löschen</MenuItem>
+            </ContextMenu>
+          </ContextMenuTrigger>
           <Button color="primary">Speichern</Button>
         </ActionGroup>
       </Section>
