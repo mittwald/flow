@@ -93,7 +93,7 @@
   &.skeleton {
     @include skeleton.shape;
 
-    --skeleton-radius: var(--corner-radius--s);
+    --skeleton-radius: var(--corner-radius--round);
   }
 }
 
