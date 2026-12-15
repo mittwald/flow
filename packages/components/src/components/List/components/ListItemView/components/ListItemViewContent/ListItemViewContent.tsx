@@ -41,13 +41,36 @@ const contentProps: Record<string, ComponentProps<"div">> = {
   },
 };
 
+/* A secondary button hovers in the item's own hover tone; dark hovers translucent. */
+const darkWhenSecondary = (
+  color: string | undefined,
+  variant: string,
+): "dark" | undefined =>
+  color === "secondary" && variant !== "solid" ? "dark" : undefined;
+
+const buttonOnItem = {
+  color: dynamic<"Button", "color">(
+    (p) => darkWhenSecondary(p.color, p.variant ?? "solid") ?? p.color,
+  ),
+};
+
+const copyButtonOnItem = {
+  color: dynamic<"CopyButton", "color">(
+    (p) =>
+      darkWhenSecondary(p.color ?? "secondary", p.variant ?? "plain") ??
+      p.color,
+  ),
+};
+
 const propsContext: PropsContext = {
   ContextMenu: {
     placement: "bottom end",
   },
   Button: {
     className: styles.action,
+    ...buttonOnItem,
   },
+  CopyButton: copyButtonOnItem,
   ActionGroup: {
     className: styles.action,
   },
@@ -66,9 +89,13 @@ const propsContext: PropsContext = {
     elementType: "span",
     Badge: { className: styles.badge },
     AlertBadge: { className: styles.badge },
+    Button: buttonOnItem,
+    CopyButton: copyButtonOnItem,
   },
   Text: {
     className: styles.text,
+    Button: buttonOnItem,
+    CopyButton: copyButtonOnItem,
   },
   Link: {
     unstyled: true,
