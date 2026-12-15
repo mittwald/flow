@@ -43,15 +43,17 @@ export const InlineCode = flowComponent("InlineCode", (props) => {
   };
 
   return (
-    <code
-      {...rest}
-      ref={ref}
-      style={style}
-      className={rootClassName}
-      inert={isSkeleton || undefined}
-    >
-      <SkeletonTextContent defaultWidth="6em">{children}</SkeletonTextContent>
-    </code>
+    <span className={styles.wrapper}>
+      <code
+        {...rest}
+        ref={ref}
+        style={style}
+        className={rootClassName}
+        inert={isSkeleton || undefined}
+      >
+        <SkeletonTextContent defaultWidth="6em">{children}</SkeletonTextContent>
+      </code>
+    </span>
   );
 });
 

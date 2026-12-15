@@ -1,4 +1,5 @@
 declare const classNames: {
+  readonly wrapper: "wrapper";
   readonly inlineCode: "inlineCode";
   readonly dark: "dark";
   readonly light: "light";

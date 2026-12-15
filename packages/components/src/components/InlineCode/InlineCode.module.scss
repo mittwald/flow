@@ -1,3 +1,10 @@
+/* Keeps the code inline even where a flex or grid parent turns its child
+   into a block, so it looks the same as inside a text. */
+.wrapper {
+  max-width: 100%;
+  min-width: 0;
+}
+
 .inlineCode {
   font-family: var(--font-family--code);
   font-size: var(--inline-code--font-size);
@@ -6,9 +13,6 @@
   padding-block: var(--inline-code--padding-y);
   border-radius: var(--inline-code--corner-radius);
   display: inline;
-  width: fit-content;
-  max-width: 100%;
-  min-width: 0;
   color: var(--inline-code--content-color);
   background-color: var(--inline-code--background-color);
 
