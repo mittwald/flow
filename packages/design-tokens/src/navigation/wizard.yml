@@ -36,7 +36,7 @@ wizard:
     font-size:
       value: "{font-size-text.m}"
     corner-radius:
-      value: 50%
+      value: "{corner-radius.round}"
     background-color:
       completed:
         value: "{primary-soft-background-color.default}"
