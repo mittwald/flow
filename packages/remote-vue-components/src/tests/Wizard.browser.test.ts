@@ -3,6 +3,8 @@ import {
   Button,
   Heading,
   Label,
+  Modal,
+  ModalTrigger,
   TextField,
   Wizard,
   WizardStep,
@@ -183,4 +185,37 @@ test("a step with preventReturn cannot be returned to", async () => {
   await expect
     .element(page.getByRole("button", { name: "Back" }))
     .not.toBeInTheDocument();
+});
+
+test("in a modal without a heading of its own, the step title is the modal's title", async () => {
+  renderRemote(
+    defineComponent(
+      () => () =>
+        h(ModalTrigger, { isDefaultOpen: true }, () => [
+          h(Button, null, () => "Open"),
+          h(Modal, null, () =>
+            h(Wizard, null, () => [
+              h(WizardStep, { id: "crew" }, () => [
+                h(WizardStepTitle, null, () => "Crew"),
+                next(),
+              ]),
+              h(WizardStep, { id: "cargo" }, () => [
+                h(WizardStepTitle, null, () => "Cargo"),
+              ]),
+            ]),
+          ),
+        ]),
+    ),
+  );
+
+  await expect
+    .element(page.getByRole("dialog", { name: "Crew" }))
+    .toBeVisible();
+  await page.getByRole("button", { name: "Next" }).click();
+  await expect
+    .element(page.getByRole("heading", { name: "Cargo" }))
+    .toHaveFocus();
+  await expect
+    .element(page.getByRole("dialog", { name: "Cargo" }))
+    .toBeVisible();
 });
