@@ -94,13 +94,13 @@
     &::after {
       content: "";
       flex: 1;
-      min-inline-size: var(--wizard--step-connector--min-width);
+      min-inline-size: var(--wizard--step-separator--min-width);
       margin-inline-start: calc(
         var(--wizard--step-list--spacing) - var(--wizard--step--spacing)
       );
-      border-block-start: var(--wizard--step-connector--width)
-        var(--wizard--step-connector--style)
-        var(--wizard--step-connector--color);
+      border-block-start: var(--wizard--step-separator--width)
+        var(--wizard--step-separator--style)
+        var(--wizard--step-separator--color);
     }
   }
 

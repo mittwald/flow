@@ -2,7 +2,7 @@ wizard:
   step-list:
     spacing:
       value: "{size-px.m}"
-  step-connector:
+  step-separator:
     min-width:
       value: "{size-px.l}"
     width:
