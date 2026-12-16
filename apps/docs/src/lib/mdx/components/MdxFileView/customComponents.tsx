@@ -19,6 +19,7 @@ import { DesignTokenTable } from "@/lib/mdx/components/DesignTokenTable/DesignTo
 import { IconLibrary } from "@/lib/mdx/components/IconLibrary/IconLibrary";
 import { onlyText } from "react-children-utilities";
 import { AnchorLinkHeading } from "@/lib/mdx/components/MdxFileView/AnchorLinkHeading";
+import { anchorSlug } from "@/lib/mdx/anchors";
 
 export const createCustomComponents = () => {
   let currentH1: string | null = null;
@@ -87,7 +88,7 @@ export const createCustomComponents = () => {
       currentH1 = text;
 
       return (
-        <AnchorLinkHeading level={2} slugText={text}>
+        <AnchorLinkHeading level={2} slug={anchorSlug(text)}>
           {children}
         </AnchorLinkHeading>
       );
@@ -98,7 +99,7 @@ export const createCustomComponents = () => {
       const slugText = currentH1 ? `${currentH1} ${text}` : text;
 
       return (
-        <AnchorLinkHeading level={3} slugText={slugText}>
+        <AnchorLinkHeading level={3} slug={anchorSlug(slugText)}>
           {children}
         </AnchorLinkHeading>
       );

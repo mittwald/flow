@@ -10,6 +10,7 @@ import {
 import type { Release } from "@/lib/releases/types";
 import { releaseSlug } from "../_lib/releaseSlug";
 import { formatReleaseDate } from "../_lib/formatReleaseDate";
+import { AnchorLinkHeading } from "@/lib/mdx/components/MdxFileView/AnchorLinkHeading";
 import styles from "./ReleaseEntry.module.scss";
 
 /**
@@ -31,17 +32,13 @@ export const ReleaseEntry: FC<{ release: Release }> = ({ release }) => {
 
   return (
     <Section className={styles.entry}>
-      <Heading
-        level={2}
-        id={releaseSlug(release.version)}
-        className={styles.heading}
-      >
+      <AnchorLinkHeading level={2} slug={releaseSlug(release.version)}>
         {release.version}{" "}
         <Badge color={release.kind === "major" ? "lilac" : "blue"}>
           {release.kind === "major" ? "Major" : "Minor"}
         </Badge>
         {release.title && <> – {release.title}</>}
-      </Heading>
+      </AnchorLinkHeading>
 
       <Text elementType="p" className={styles.meta}>
         {formatReleaseDate(release.date)} -{" "}
