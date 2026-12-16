@@ -15,7 +15,7 @@ const reactHookFormOf = async (environment: TestEnvironment) =>
     ? LocalReactHookForm
     : await import("@/integrations/react-hook-form");
 
-const wizardSince = "1.9.0";
+const wizardSince = "1.10.0-next.2";
 
 test.skipIf(crossVersion({ below: wizardSince })).each(testEnvironments)(
   "Wizard (%s)",
