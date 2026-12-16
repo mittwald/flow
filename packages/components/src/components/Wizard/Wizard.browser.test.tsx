@@ -2,7 +2,9 @@ import Action from "@/components/Action";
 import Button from "@/components/Button";
 import buttonStyles from "@/components/Button/Button.module.scss";
 import styles from "@/components/Wizard/Wizard.module.scss";
+import Heading from "@/components/Heading";
 import Label from "@/components/Label";
+import { Modal } from "@/components/Modal";
 import TextField from "@/components/TextField";
 import {
   Wizard,
@@ -302,4 +304,49 @@ test("with allowsSelectingIncompleteSteps, a step not reached yet can be selecte
 
   await page.getByText("Launch", { exact: true }).click();
   await expect.element(heading("Launch")).toHaveFocus();
+});
+
+test("in a modal without a heading of its own, the step title is the modal's title", async () => {
+  await render(
+    <Modal isDefaultOpen>
+      <Wizard>
+        <WizardStep id="crew">
+          <WizardStepTitle>Crew</WizardStepTitle>
+          {next}
+        </WizardStep>
+        <WizardStep id="cargo">
+          <WizardStepTitle>Cargo</WizardStepTitle>
+        </WizardStep>
+      </Wizard>
+    </Modal>,
+  );
+
+  await expect
+    .element(page.getByRole("dialog", { name: "Crew" }))
+    .toBeVisible();
+  await page.getByRole("button", { name: "Next" }).click();
+  await expect
+    .element(page.getByRole("heading", { name: "Cargo" }))
+    .toHaveFocus();
+  await expect
+    .element(page.getByRole("dialog", { name: "Cargo" }))
+    .toBeVisible();
+});
+
+test("a modal heading of its own stays the modal's title", async () => {
+  await render(
+    <Modal isDefaultOpen>
+      <Heading>Prepare launch</Heading>
+      <Wizard>
+        <WizardStep id="crew">
+          <WizardStepTitle>Crew</WizardStepTitle>
+        </WizardStep>
+      </Wizard>
+    </Modal>,
+  );
+
+  await expect
+    .element(page.getByRole("dialog", { name: "Prepare launch" }))
+    .toBeVisible();
+  await expect.element(heading("Crew")).toBeInTheDocument();
 });

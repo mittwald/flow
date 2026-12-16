@@ -12,6 +12,10 @@ import {
   type PropsContext,
 } from "@/lib/propsContext";
 import HeadingView from "@/views/HeadingView";
+import {
+  modalStandInTitleContext,
+  modalTitleContext,
+} from "@/components/Modal/lib/titleContext";
 import clsx from "clsx";
 import { useContext, useEffect } from "react";
 import styles from "../../Wizard.module.scss";
@@ -21,9 +25,10 @@ export type WizardStepTitleProps = Omit<HeadingProps, "id" | "tabIndex">;
 /**
  * The title of a wizard step. It names the step, takes the focus when the step
  * appears and is what `WizardStepList` shows. With a step list, the list shows
- * it, and the title itself is only there for screen readers. Place it directly
- * inside `WizardStep` — the wizard reads it there, also for steps it does not
- * render.
+ * it, and the title itself is only there for screen readers. In a `Modal`
+ * without a `Heading` of its own and without a step list, it is the modal's
+ * title. Place it directly inside `WizardStep` — the wizard reads it there,
+ * also for steps it does not render.
  *
  * @flowStatus beta, new
  */
@@ -38,6 +43,12 @@ export const WizardStepTitle = flowComponent(
       () => controller?.hasStepList ?? false,
       [controller],
     );
+    const modalTitle = useContext(modalTitleContext);
+    const isModalTitle =
+      isPlacedInStep &&
+      !isShownInStepList &&
+      modalTitle !== undefined &&
+      !modalTitle.hasOwnTitle;
 
     useEffect(() => {
       if (!isPlacedInStep) {
@@ -62,6 +73,20 @@ export const WizardStepTitle = flowComponent(
         children: dynamic((p) => p.children),
       },
     };
+
+    if (isModalTitle) {
+      return (
+        <modalStandInTitleContext.Provider value>
+          <HeadingView
+            {...rest}
+            {...(className ? { className } : {})}
+            ref={ref}
+            id={step?.titleId}
+            tabIndex={-1}
+          />
+        </modalStandInTitleContext.Provider>
+      );
+    }
 
     return (
       <PropsContextProvider

@@ -220,7 +220,10 @@ export const InModalWithForm: Story = {
 
 const apps = ["WordPress", "Joomla!", "Shopware", "Node.js"];
 
-const InstallAppWizard = (props: WizardProps) => {
+const InstallAppWizard = ({
+  withModalHeading = true,
+  ...props
+}: WizardProps & { withModalHeading?: boolean }) => {
   const wizard = useWizardController();
   const currentStep = wizard.useCurrentStep();
 
@@ -228,7 +231,7 @@ const InstallAppWizard = (props: WizardProps) => {
     <ModalTrigger>
       <Button>Install app</Button>
       <Modal offCanvas size={currentStep === "configure" ? "s" : "m"}>
-        <Heading>Install app</Heading>
+        {withModalHeading && <Heading>Install app</Heading>}
         <Wizard {...props} controller={wizard}>
           <WizardStep id="select">
             <WizardStepTitle>Select app</WizardStepTitle>
@@ -281,4 +284,8 @@ const InstallAppWizard = (props: WizardProps) => {
 
 export const InModalWithoutStepList: Story = {
   render: (props) => <InstallAppWizard {...props} />,
+};
+
+export const InModalWithoutHeading: Story = {
+  render: (props) => <InstallAppWizard {...props} withModalHeading={false} />,
 };

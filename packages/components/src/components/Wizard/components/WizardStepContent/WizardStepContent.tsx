@@ -26,7 +26,10 @@ const moveFocusIntoStep = (container: HTMLElement): void => {
   const invalidField = container.querySelector<HTMLElement>(
     '[aria-invalid="true"]',
   );
-  const title = container.querySelector<HTMLElement>(`.${styles.stepTitle}`);
+  const titleId = container.getAttribute("aria-labelledby");
+  const title = titleId
+    ? container.querySelector<HTMLElement>(`#${CSS.escape(titleId)}`)
+    : null;
   const target = invalidField ?? title ?? container;
   const isInDialog = container.closest('[role="dialog"]') !== null;
 
