@@ -26,6 +26,7 @@ test.skipIf(crossVersion({ below: wizardSince })).each(testEnvironments)(
       Action,
       ActionGroup,
       Button,
+      Flex,
       Text,
       Wizard,
       WizardStep,
@@ -34,34 +35,66 @@ test.skipIf(crossVersion({ below: wizardSince })).each(testEnvironments)(
     },
   }) => {
     await render(
-      <Wizard>
-        <WizardStepList aria-label="Steps" />
-        <WizardStep id="crew">
-          <WizardStepTitle>Crew</WizardStepTitle>
-          <Text>Assemble the crew.</Text>
-          <ActionGroup>
+      <Flex direction="column" gap="xl">
+        <Wizard>
+          <WizardStepList aria-label="Steps" />
+          <WizardStep id="crew">
+            <WizardStepTitle>Crew</WizardStepTitle>
+            <Text>Assemble the crew.</Text>
+            <ActionGroup>
+              <Action wizard="next">
+                <Button>Next</Button>
+              </Action>
+            </ActionGroup>
+          </WizardStep>
+          <WizardStep id="cargo">
+            <WizardStepTitle>Cargo</WizardStepTitle>
+            <Text>Load the cargo.</Text>
+            <ActionGroup>
+              <Action wizard="previous">
+                <Button>Back</Button>
+              </Action>
+              <Action wizard="next">
+                <Button>Next</Button>
+              </Action>
+            </ActionGroup>
+          </WizardStep>
+          <WizardStep id="launch">
+            <WizardStepTitle>Launch</WizardStepTitle>
+          </WizardStep>
+        </Wizard>
+        {/* preventReturn locks Ship and Order, allowsSelectingIncompleteSteps
+            unlocks Launch. */}
+        <Wizard allowsSelectingIncompleteSteps>
+          <WizardStepList aria-label="Order steps" />
+          <WizardStep id="ship">
+            <WizardStepTitle>Ship</WizardStepTitle>
             <Action wizard="next">
-              <Button>Next</Button>
+              <Button>Choose ship</Button>
             </Action>
-          </ActionGroup>
-        </WizardStep>
-        <WizardStep id="cargo">
-          <WizardStepTitle>Cargo</WizardStepTitle>
-          <Text>Load the cargo.</Text>
-          <ActionGroup>
-            <Action wizard="previous">
-              <Button>Back</Button>
-            </Action>
+          </WizardStep>
+          <WizardStep id="order" preventReturn>
+            <WizardStepTitle>Order</WizardStepTitle>
             <Action wizard="next">
-              <Button>Next</Button>
+              <Button>Order ship</Button>
             </Action>
-          </ActionGroup>
-        </WizardStep>
-        <WizardStep id="launch">
-          <WizardStepTitle>Launch</WizardStepTitle>
-        </WizardStep>
-      </Wizard>,
+          </WizardStep>
+          <WizardStep id="pilots">
+            <WizardStepTitle>Pilots</WizardStepTitle>
+            <Text>Assign the pilots.</Text>
+          </WizardStep>
+          <WizardStep id="launch">
+            <WizardStepTitle>Launch</WizardStepTitle>
+          </WizardStep>
+        </Wizard>
+      </Flex>,
     );
+
+    await page.getByRole("button", { name: "Choose ship" }).click();
+    await page.getByRole("button", { name: "Order ship" }).click();
+    await expect
+      .element(page.getByRole("heading", { name: "Pilots" }))
+      .toHaveFocus();
 
     await page.getByRole("button", { name: "Next" }).click();
     await expect
@@ -82,6 +115,7 @@ test.skipIf(crossVersion({ below: wizardSince })).each(testEnvironments)(
       ActionGroup,
       Button,
       Content,
+      Heading,
       Modal,
       ModalTrigger,
       Text,
@@ -95,6 +129,7 @@ test.skipIf(crossVersion({ below: wizardSince })).each(testEnvironments)(
       <ModalTrigger>
         <Button>Open</Button>
         <Modal offCanvas>
+          <Heading>Prepare launch</Heading>
           <Wizard>
             <WizardStepList aria-label="Steps" />
             <WizardStep id="crew">
@@ -136,6 +171,7 @@ test.skipIf(runsInHarness).each(testEnvironments)(
         ActionGroup,
         Button,
         Content,
+        Heading,
         Modal,
         ModalTrigger,
         Text,
@@ -154,6 +190,7 @@ test.skipIf(runsInHarness).each(testEnvironments)(
         <ModalTrigger>
           <Button>Open</Button>
           <Modal offCanvas>
+            <Heading>Prepare launch</Heading>
             <Form form={form} onSubmit={() => undefined}>
               <Wizard>
                 <WizardStepList aria-label="Steps" />
