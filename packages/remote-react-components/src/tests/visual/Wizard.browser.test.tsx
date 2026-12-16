@@ -160,6 +160,57 @@ test.skipIf(crossVersion({ below: wizardSince })).each(testEnvironments)(
   },
 );
 
+test.skipIf(crossVersion({ below: wizardSince })).each(testEnvironments)(
+  "Wizard in Modal without Heading (%s)",
+  async ({
+    testScreenshot,
+    render,
+    components: {
+      Action,
+      ActionGroup,
+      Button,
+      Content,
+      Modal,
+      ModalTrigger,
+      Text,
+      Wizard,
+      WizardStep,
+      WizardStepTitle,
+    },
+  }) => {
+    await render(
+      <ModalTrigger>
+        <Button>Open</Button>
+        <Modal offCanvas>
+          <Wizard>
+            <WizardStep id="crew">
+              <WizardStepTitle>Assemble the crew</WizardStepTitle>
+              <Content>
+                <Text>Pick the pilots for the launch.</Text>
+              </Content>
+              <ActionGroup>
+                <Action wizard="next">
+                  <Button>Next</Button>
+                </Action>
+              </ActionGroup>
+            </WizardStep>
+            <WizardStep id="cargo">
+              <WizardStepTitle>Load the cargo</WizardStepTitle>
+            </WizardStep>
+          </Wizard>
+        </Modal>
+      </ModalTrigger>,
+    );
+
+    await page.getByRole("button", { name: "Open" }).click();
+    await expect
+      .element(page.getByRole("dialog", { name: "Assemble the crew" }))
+      .toBeVisible();
+
+    await testScreenshot("Wizard in Modal without Heading");
+  },
+);
+
 test.skipIf(runsInHarness).each(testEnvironments)(
   "Wizard in Modal with Form (%s)",
   async (environment) => {
