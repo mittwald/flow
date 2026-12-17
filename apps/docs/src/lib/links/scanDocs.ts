@@ -4,20 +4,11 @@ import { extractAnchors } from "@/lib/mdx/anchors";
 import type { PageInventory } from "@/lib/links/checkLinks";
 import type { FoundLink } from "@/lib/links/extractLinks";
 import { extractMdxLinks, extractSourceLinks } from "@/lib/links/extractLinks";
+import { pagePathsOf, pathnameOf } from "@/lib/content/pagePaths";
 
 const contentDir = "src/content";
 /** Directories holding the app's own code — scanned for hardcoded links. */
 const sourceDirs = ["src/app", "src/lib"];
-
-const componentsSection = "components";
-
-/**
- * Routes kept as `redirect()` pages so links written before the component tabs
- * were merged into one page keep working, fragments included.
- */
-const legacyComponentTabs = ["overview", "guidelines", "develop"];
-
-const pathnameOf = (dir: string): string => (dir === "." ? "/" : `/${dir}`);
 
 const isDynamicRoute = (dir: string): boolean =>
   dir.split("/").some((segment) => segment.startsWith("["));
@@ -46,17 +37,12 @@ export const buildPageInventory = (): PageInventory => {
   const inventory: PageInventory = new Map();
 
   for (const file of jetpack.find(contentDir, { matching: "**/index.mdx" })) {
-    const dir = path.dirname(path.relative(contentDir, file));
     const anchors = new Set(
       extractAnchors(jetpack.read(file) ?? "").map((anchor) => anchor.slug),
     );
 
-    inventory.set(pathnameOf(dir), anchors);
-
-    if (dir.startsWith(`${componentsSection}/`)) {
-      for (const tab of legacyComponentTabs) {
-        inventory.set(`${pathnameOf(dir)}/${tab}`, anchors);
-      }
+    for (const pathname of pagePathsOf(path.relative(contentDir, file))) {
+      inventory.set(pathname, anchors);
     }
   }
 
