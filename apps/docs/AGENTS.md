@@ -60,6 +60,14 @@ Next.js documentation site for the flow Styleguide, deployed to
   against the pages that exist — it runs as part of `pnpm affected:test`, so a
   link to a moved or renamed page fails the PR. Move a page and the failure
   names the candidates it could mean. External URLs are out of scope.
+- **A moved or removed page needs a redirect in the same PR.**
+  `pnpm nx test:redirects docs` (in `pnpm affected:test`) compares the pages
+  under `src/content` with the base (`NX_BASE`, else the merge base with
+  `origin/main`). Every path that disappeared, component tabs included, must
+  match the `$flow_docs_moved` map in `nginx.conf`: a successor page that
+  exists, or `gone` for a 410. An entry that matches a page which still exists
+  fails too. The map's regexes run in Node, not nginx; only exact keys, `~`/`~*`
+  and capture references are understood.
 - **CSS-module class names are typed, and the types are generated.**
   `pnpm nx build:scss-types docs` writes a committed `*.module.d.scss.ts` /
   `*.module.d.css.ts` next to every CSS module (shared generator, see the root
