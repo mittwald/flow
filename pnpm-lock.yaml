@@ -11,7 +11,6 @@ overrides:
 
 patchedDependencies:
   '@mfalkenberg/react-live-ssr@4.1.7': 4688fd61ef0f26b38ba8e29f0e067d751d3b319d277479cc82e859d9bd734e6d
-  '@mittwald/remote-dom-react@1.2.2-mittwald.10': 62bb2b92626b650b153b1449552015402f58b6a1956688c2ab90b415c4f6e94c
   '@quilted/threads@3.3.1': fa797cdfb8346ba050fd5d6367ccd451df47806c6ea34421e45e8cc760faf812
   '@sigstore/sign@4.1.1': 6ae6ce79a0d5087118f5c3569ba3256c50c873f0e5f829338045aa4983088864
   acorn: 58efcb9f21acd585fce3c5eb984c015e7a1e052b0e1841ed2ac082540f7df40f
@@ -629,8 +628,8 @@ importers:
         specifier: workspace:*
         version: link:../icons-base
       '@mittwald/remote-dom-react':
-        specifier: 1.2.2-mittwald.10
-        version: 1.2.2-mittwald.10(patch_hash=62bb2b92626b650b153b1449552015402f58b6a1956688c2ab90b415c4f6e94c)(@preact/signals-core@1.14.2)(react@19.3.1)
+        specifier: workspace:*
+        version: link:../remote-dom-react
       '@mittwald/typescript-config':
         specifier: workspace:*
         version: link:../typescript-config
@@ -1122,8 +1121,8 @@ importers:
         specifier: ^1.6.0
         version: 1.6.0
       '@mittwald/remote-dom-core':
-        specifier: 1.7.0-mittwald.10
-        version: 1.7.0-mittwald.10(@preact/signals-core@1.14.2)
+        specifier: workspace:*
+        version: link:../remote-dom-core
       '@quilted/threads':
         specifier: ^3.3.1
         version: 3.3.1(patch_hash=fa797cdfb8346ba050fd5d6367ccd451df47806c6ea34421e45e8cc760faf812)(@preact/signals-core@1.14.2)
@@ -1164,6 +1163,104 @@ importers:
       rollup-preserve-directives:
         specifier: ^1.1.3
         version: 1.1.3(rollup@4.65.0)
+      typescript:
+        specifier: npm:@typescript/typescript6@^6.0.2
+        version: '@typescript/typescript6@6.0.2'
+      unplugin-dts:
+        specifier: ^1.0.3
+        version: 1.1.2(@microsoft/api-extractor@7.58.9(@types/node@25.9.12))(@typescript/typescript6@6.0.2)(esbuild@0.28.2)(rolldown@1.4.0)(rollup@4.65.0)(supports-color@10.2.2)(vite@8.3.5(@types/node@25.9.12)(esbuild@0.28.2)(less@4.6.6)(sass-embedded@1.100.0)(sass@1.108.2)(stylus@0.62.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.113.0(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@25.9.12))(uglify-js@3.19.3))
+      vite:
+        specifier: ^8.2.2
+        version: 8.3.5(@types/node@25.9.12)(esbuild@0.28.2)(less@4.6.6)(sass-embedded@1.100.0)(sass@1.108.2)(stylus@0.62.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
+      vite-plugin-externalize-deps:
+        specifier: ^0.10.0
+        version: 0.10.0(vite@8.3.5(@types/node@25.9.12)(esbuild@0.28.2)(less@4.6.6)(sass-embedded@1.100.0)(sass@1.108.2)(stylus@0.62.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))
+      vitest:
+        specifier: ^4.1.11
+        version: 4.1.12(@types/node@25.9.12)(@vitest/browser-playwright@4.1.12)(@vitest/coverage-v8@4.1.12)(happy-dom@21.0.4)(msw@2.7.3(@types/node@25.9.12)(@typescript/typescript6@6.0.2))(vite@8.3.5(@types/node@25.9.12)(esbuild@0.28.2)(less@4.6.6)(sass-embedded@1.100.0)(sass@1.108.2)(stylus@0.62.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))
+
+  packages/remote-dom-core:
+    dependencies:
+      '@remote-dom/polyfill':
+        specifier: 1.4.3
+        version: 1.4.3
+      htm:
+        specifier: ^3.1.1
+        version: 3.1.1
+    devDependencies:
+      '@mittwald/flow-core':
+        specifier: workspace:*
+        version: link:../core
+      '@mittwald/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
+      '@types/node':
+        specifier: ^25.9.12
+        version: 25.9.12
+      nx:
+        specifier: ^22.7.5
+        version: 22.7.12
+      rimraf:
+        specifier: ^6.1.4
+        version: 6.1.4
+      typescript:
+        specifier: npm:@typescript/typescript6@^6.0.2
+        version: '@typescript/typescript6@6.0.2'
+      unplugin-dts:
+        specifier: ^1.0.3
+        version: 1.1.2(@microsoft/api-extractor@7.58.9(@types/node@25.9.12))(@typescript/typescript6@6.0.2)(esbuild@0.28.2)(rolldown@1.4.0)(rollup@4.65.0)(supports-color@10.2.2)(vite@8.3.5(@types/node@25.9.12)(esbuild@0.28.2)(less@4.6.6)(sass-embedded@1.100.0)(sass@1.108.2)(stylus@0.62.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.113.0(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@25.9.12))(uglify-js@3.19.3))
+      vite:
+        specifier: ^8.2.2
+        version: 8.3.5(@types/node@25.9.12)(esbuild@0.28.2)(less@4.6.6)(sass-embedded@1.100.0)(sass@1.108.2)(stylus@0.62.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
+      vite-plugin-externalize-deps:
+        specifier: ^0.10.0
+        version: 0.10.0(vite@8.3.5(@types/node@25.9.12)(esbuild@0.28.2)(less@4.6.6)(sass-embedded@1.100.0)(sass@1.108.2)(stylus@0.62.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))
+      vitest:
+        specifier: ^4.1.11
+        version: 4.1.12(@types/node@25.9.12)(@vitest/browser-playwright@4.1.12)(@vitest/coverage-v8@4.1.12)(happy-dom@21.0.4)(msw@2.7.3(@types/node@25.9.12)(@typescript/typescript6@6.0.2))(vite@8.3.5(@types/node@25.9.12)(esbuild@0.28.2)(less@4.6.6)(sass-embedded@1.100.0)(sass@1.108.2)(stylus@0.62.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))
+
+  packages/remote-dom-react:
+    dependencies:
+      '@mittwald/remote-dom-core':
+        specifier: workspace:*
+        version: link:../remote-dom-core
+      '@types/react':
+        specifier: '>= 18.3.0'
+        version: 19.3.3
+      htm:
+        specifier: ^3.1.1
+        version: 3.1.1
+    devDependencies:
+      '@mittwald/flow-core':
+        specifier: workspace:*
+        version: link:../core
+      '@mittwald/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
+      '@quilted/react-testing':
+        specifier: ^0.6.14
+        version: 0.6.14(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@types/node':
+        specifier: ^25.9.12
+        version: 25.9.12
+      '@types/react-dom':
+        specifier: ^19.2
+        version: 19.3.0(@types/react@19.3.3)
+      happy-dom:
+        specifier: ^21.0.4
+        version: 21.0.4
+      nx:
+        specifier: ^22.7.5
+        version: 22.7.12
+      react:
+        specifier: ^19.2.8
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.2.8
+        version: 19.3.1(react@19.3.1)
+      rimraf:
+        specifier: ^6.1.4
+        version: 6.1.4
       typescript:
         specifier: npm:@typescript/typescript6@^6.0.2
         version: '@typescript/typescript6@6.0.2'
@@ -1238,8 +1335,8 @@ importers:
         specifier: workspace:*
         version: link:../remote-elements
       '@mittwald/remote-dom-react':
-        specifier: 1.2.2-mittwald.10
-        version: 1.2.2-mittwald.10(patch_hash=62bb2b92626b650b153b1449552015402f58b6a1956688c2ab90b415c4f6e94c)(@preact/signals-core@1.14.2)(react@19.3.1)
+        specifier: workspace:*
+        version: link:../remote-dom-react
       '@types/react':
         specifier: ^19.2
         version: 19.3.3
@@ -1344,8 +1441,8 @@ importers:
         specifier: ^4.2.2
         version: 4.3.0(axios@1.22.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2))(react@19.3.1)
       '@mittwald/remote-dom-react':
-        specifier: 1.2.2-mittwald.10
-        version: 1.2.2-mittwald.10(patch_hash=62bb2b92626b650b153b1449552015402f58b6a1956688c2ab90b415c4f6e94c)(@preact/signals-core@1.14.2)(react@19.3.1)
+        specifier: workspace:*
+        version: link:../remote-dom-react
       '@types/react':
         specifier: ^19.2
         version: 19.3.3
@@ -3402,27 +3499,6 @@ packages:
       axios:
         optional: true
 
-  '@mittwald/remote-dom-core@1.7.0-mittwald.10':
-    resolution: {integrity: sha512-Yjaqh4QXVk3ZUBbzxCW5WJ83+wvxti6JvUaplSWfGs5jFGsMLOAblslOIYkgrTCMo4YOZjcmpKjCEGuLGXWKFQ==}
-    engines: {node: '>=14.0.0'}
-    peerDependencies:
-      '@preact/signals-core': ^1.3.0
-      preact: '*'
-    peerDependenciesMeta:
-      '@preact/signals-core':
-        optional: true
-      preact:
-        optional: true
-
-  '@mittwald/remote-dom-react@1.2.2-mittwald.10':
-    resolution: {integrity: sha512-EdwC6AS/4bW5MSkpIR19zVyVgqI8Te6UcB9/2gtKxbIJJmIBTdxKEesCa6Elfven75K4ttVpNn3OY3OMCYX5Ag==}
-    engines: {node: '>=18.0.0'}
-    peerDependencies:
-      react: ^17.0.0 || >= 18.3.0
-    peerDependenciesMeta:
-      react:
-        optional: true
-
   '@mswjs/interceptors@0.37.6':
     resolution: {integrity: sha512-wK+5pLK5XFmgtH3aQ2YVvA3HohS3xqV/OxuVOdNx9Wpnz7VE/fnC+e1A7ln6LFYeck7gOJ/dsZV6OLplOtAJ2w==}
     engines: {node: '>=18'}
@@ -4256,6 +4332,31 @@ packages:
   '@quilted/events@2.1.5':
     resolution: {integrity: sha512-WUsJtSI2npAVo1WZNl60dagmC7JxBbMqTikvGuAMzGP9ZKPBpLw0AnhaBoX6mmCfvUTylMLDYbMW8zHqSinUfw==}
     engines: {node: '>=14.0.0'}
+
+  '@quilted/preact-testing@0.1.10':
+    resolution: {integrity: sha512-krADh1WHmkMzV9ys+4koKU/vc+Z3dIqwQq4t0s+NujaUjHl/HnPAMhWo/88TCd5A+G8Jj4316PDp59Gw+5XngA==}
+    peerDependencies:
+      preact: ^10.29.2
+    peerDependenciesMeta:
+      preact:
+        optional: true
+
+  '@quilted/react-testing@0.6.14':
+    resolution: {integrity: sha512-Hwmw588iYynBqNe+yBmk69MkfmGvWl6J6mP/jyUAuTRmCaY5ptjyRY2Sau0DmjflJItq4B/hpiIrm4GL5PsdkA==}
+    peerDependencies:
+      preact: ^10.29.2
+      react: ^19.0.0
+      react-dom: ^19.0.0
+      react-test-renderer: ^19.0.0
+    peerDependenciesMeta:
+      preact:
+        optional: true
+      react:
+        optional: true
+      react-dom:
+        optional: true
+      react-test-renderer:
+        optional: true
 
   '@quilted/threads@3.3.1':
     resolution: {integrity: sha512-0ASnjTH+hOu1Qwzi9NnsVcsbMhWVx8pEE8SXIHknqcc/1rXAU0QlKw9ARq0W43FAdzyVeuXeXtZN27ZC0iALKg==}
@@ -6481,6 +6582,10 @@ packages:
   devlop@1.1.0:
     resolution: {integrity: sha512-RWmIqhcFf1lRYBvNmr7qTNuyCt/7/ns2jbpp1+PalgE/rDQcBT0fioSMUpJ93irlUhC5hrg4cYqe6U+0ImW0rA==}
 
+  diff-sequences@27.5.1:
+    resolution: {integrity: sha512-k1gCAXAsNgLwEL+Y8Wvl+M6oEFj5bgazfZULpS5CneoPPXRaCCW7dm+q21Ky2VEE5X+VeRDBVg1Pcvvsr4TtNQ==}
+    engines: {node: ^10.13.0 || ^12.13.0 || ^14.15.0 || >=15.0.0}
+
   diff@8.0.4:
     resolution: {integrity: sha512-DPi0FmjiSU5EvQV0++GFDOJ9ASQUVFh5kD+OzOnYdi7n3Wpm9hWWGfB/O2blfHcMVTL5WkQXSnRiK9makhrcnw==}
     engines: {node: '>=0.3.1'}
@@ -7612,6 +7717,18 @@ packages:
   istanbul-reports@3.2.0:
     resolution: {integrity: sha512-HGYWWS/ehqTV3xN10i23tkPkpH46MLCIMFNCaaKNavAXTF1RkqxawEPtnjnGZ6XKSInBKkiOA5BKS+aZiY3AvA==}
     engines: {node: '>=8'}
+
+  jest-diff@27.5.1:
+    resolution: {integrity: sha512-m0NvkX55LDt9T4mctTEgnZk3fmEg3NRYutvMPWM/0iPnkFj2wIeF45O1718cMSOFO1vINkqmxqD8vE37uTEbqw==}
+    engines: {node: ^10.13.0 || ^12.13.0 || ^14.15.0 || >=15.0.0}
+
+  jest-get-type@27.5.1:
+    resolution: {integrity: sha512-2KY95ksYSaK7DMBWQn6dQz3kqAf3BB64y2udeG+hv4KfSOb9qwcYQstTJc1KCbsix+wLZWZYN8t7nwX3GOBLRw==}
+    engines: {node: ^10.13.0 || ^12.13.0 || ^14.15.0 || >=15.0.0}
+
+  jest-matcher-utils@27.5.1:
+    resolution: {integrity: sha512-z2uTx/T6LBaCoNWNFWwChLBKYxTMcGBRjAt+2SbP929/Fflb9aa5LGma654Rz8z9HLxsrUaYzxE9T/EFIL/PAw==}
+    engines: {node: ^10.13.0 || ^12.13.0 || ^14.15.0 || >=15.0.0}
 
   jest-worker@27.5.1:
     resolution: {integrity: sha512-7vuh85V5cdDofPyxn58nrPjBktZo0u9x1g8WtjQol+jZDaE+fhN+cIvTj11GndBnMnyfrUOG1sZQxCdjKh+DKg==}
@@ -12907,24 +13024,6 @@ snapshots:
     optionalDependencies:
       axios: 1.22.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
 
-  '@mittwald/remote-dom-core@1.7.0-mittwald.10(@preact/signals-core@1.14.2)':
-    dependencies:
-      '@remote-dom/polyfill': 1.4.3
-      htm: 3.1.1
-    optionalDependencies:
-      '@preact/signals-core': 1.14.2
-
-  '@mittwald/remote-dom-react@1.2.2-mittwald.10(patch_hash=62bb2b92626b650b153b1449552015402f58b6a1956688c2ab90b415c4f6e94c)(@preact/signals-core@1.14.2)(react@19.3.1)':
-    dependencies:
-      '@mittwald/remote-dom-core': 1.7.0-mittwald.10(@preact/signals-core@1.14.2)
-      '@types/react': 19.3.3
-      htm: 3.1.1
-    optionalDependencies:
-      react: 19.3.1
-    transitivePeerDependencies:
-      - '@preact/signals-core'
-      - preact
-
   '@mswjs/interceptors@0.37.6':
     dependencies:
       '@open-draft/deferred-promise': 2.2.0
@@ -13650,6 +13749,18 @@ snapshots:
   '@quilted/events@2.1.5':
     dependencies:
       '@preact/signals-core': 1.14.2
+
+  '@quilted/preact-testing@0.1.10':
+    dependencies:
+      jest-matcher-utils: 27.5.1
+
+  '@quilted/react-testing@0.6.14(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@quilted/preact-testing': 0.1.10
+      jest-matcher-utils: 27.5.1
+    optionalDependencies:
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
   '@quilted/threads@3.3.1(patch_hash=fa797cdfb8346ba050fd5d6367ccd451df47806c6ea34421e45e8cc760faf812)(@preact/signals-core@1.14.2)':
     dependencies:
@@ -15944,6 +16055,8 @@ snapshots:
     dependencies:
       dequal: 2.0.3
 
+  diff-sequences@27.5.1: {}
+
   diff@8.0.4:
     optional: true
 
@@ -17099,6 +17212,22 @@ snapshots:
       html-escaper: 2.0.2
       istanbul-lib-report: 3.0.1
 
+  jest-diff@27.5.1:
+    dependencies:
+      chalk: 4.1.2
+      diff-sequences: 27.5.1
+      jest-get-type: 27.5.1
+      pretty-format: 27.5.1
+
+  jest-get-type@27.5.1: {}
+
+  jest-matcher-utils@27.5.1:
+    dependencies:
+      chalk: 4.1.2
+      jest-diff: 27.5.1
+      jest-get-type: 27.5.1
+      pretty-format: 27.5.1
+
   jest-worker@27.5.1:
     dependencies:
       '@types/node': 25.9.12
@@ -17183,7 +17312,7 @@ snapshots:
     dependencies:
       universalify: 2.0.1
     optionalDependencies:
-      graceful-fs: 4.2.11
+      graceful-fs: 4.2.12
 
   jsonparse@1.3.1: {}
 
@@ -19602,7 +19731,7 @@ snapshots:
 
   rxjs@7.8.2:
     dependencies:
-      tslib: 2.8.1
+      tslib: 2.9.1
 
   safe-buffer@5.1.2: {}
 

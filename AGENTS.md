@@ -99,6 +99,8 @@ nearest `AGENTS.md` before working in a package.**
 | `packages/core`                         | private                                  | Shared build and test tooling: Vitest browser config, release-build declaration checks.    |
 | `packages/components-base`              | private                                  | Framework-agnostic component logic (MobX) shared by the React and Vue bindings.            |
 | `packages/remote-core`                  | `@mittwald/flow-remote-core`             | Connection + serialization layer (versioned protocol).                                     |
+| `packages/remote-dom-core`              | `@mittwald/remote-dom-core`              | Fork of Shopify's `@remote-dom/core`: custom elements, receivers, mutation protocol.       |
+| `packages/remote-dom-react`             | `@mittwald/remote-dom-react`             | Fork of Shopify's `@remote-dom/react`: React bindings for the remote and the host side.    |
 | `packages/remote-elements`              | `@mittwald/flow-remote-elements`         | Custom elements (`flr-*`) for the remote side; largely auto-generated.                     |
 | `packages/remote-react-components`      | `@mittwald/flow-remote-react-components` | React API used _inside_ remote apps (extensions); largely auto-generated.                  |
 | `packages/remote-react-renderer`        | `@mittwald/flow-remote-react-renderer`   | Host-side renderer mapping `flr-*` elements to Flow components; map auto-generated.        |

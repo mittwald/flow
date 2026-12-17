@@ -125,6 +125,8 @@ nx + pnpm workspace monorepo. The published packages:
 | `@mittwald/flow-icons-pro`               | Icon set generated from [FontAwesome](https://fontawesome.com).             |
 | `@mittwald/flow-stylesheet`              | The components' stylesheet as a standalone, framework-agnostic CSS package. |
 | `@mittwald/flow-remote-core`             | Remote connection + serialization layer (versioned protocol).               |
+| `@mittwald/remote-dom-core`              | Fork of Shopify's `@remote-dom/core` that the remote stack builds on.       |
+| `@mittwald/remote-dom-react`             | Fork of Shopify's `@remote-dom/react`, the React bindings of that fork.     |
 | `@mittwald/flow-remote-elements`         | Custom `flr-*` elements for the remote side.                                |
 | `@mittwald/flow-remote-react-components` | React API used _inside_ remote apps (extensions).                           |
 | `@mittwald/flow-remote-react-renderer`   | Host-side renderer mapping `flr-*` elements to Flow components.             |

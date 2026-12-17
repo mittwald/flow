@@ -144,7 +144,7 @@
     "@mittwald/flow-design-tokens": "workspace:*",
     "@mittwald/flow-icons-base": "workspace:*",
     "@mittwald/react-use-promise": "^4.2.2",
-    "@mittwald/remote-dom-react": "1.2.2-mittwald.10",
+    "@mittwald/remote-dom-react": "workspace:*",
     "@mittwald/typescript-config": "workspace:*",
     "@nx/storybook": "^22.7.6",
     "@storybook/addon-a11y": "^10.6.10",

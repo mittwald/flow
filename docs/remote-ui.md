@@ -68,9 +68,10 @@ flowchart LR
 ```
 
 The connection layer itself is not bespoke: it is built on a fork of
-[Shopify's remote-dom](https://github.com/Shopify/remote-dom), published under
-the `@mittwald/remote-dom-*` scope, which supplies the generic custom-element
-and serialization machinery that Flow's own packages specialize.
+[Shopify's remote-dom](https://github.com/Shopify/remote-dom). The fork lives in
+`packages/remote-dom-core` and `packages/remote-dom-react`, is published under
+the `@mittwald/remote-dom-*` scope, and supplies the generic custom-element and
+serialization machinery that Flow's own packages specialize.
 
 Five packages divide the responsibilities along this flow:
 
@@ -274,7 +275,7 @@ territory:
   connection. An unset slot prop arrives as `undefined`.
 - **`children` cannot tell "nothing" apart.** The host receives the rendered
   child nodes, so `undefined`, `null` and `false` all arrive as no children. Our
-  `remote-dom-react` patch passes `undefined` then, not `[]`. Locally, a
+  `remote-dom-react` fork passes `undefined` then, not `[]`. Locally, a
   component still sees the `false` of `{cond && …}`, or `[[], false]` next to an
   empty list, and `Children.count(false)` is `1`. Check for content and count
   with `Children.toArray(children).length`, which drops all of them.

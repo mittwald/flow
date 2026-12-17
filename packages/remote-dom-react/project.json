@@ -1,0 +1,5 @@
+{
+  "name": "remote-dom-react",
+  "projectType": "library",
+  "sourceRoot": "packages/remote-dom-react/src"
+}

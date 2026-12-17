@@ -316,6 +316,28 @@ export default defineConfig({
       },
     },
     {
+      /*
+       * The remote-dom fork is Shopify's source with mittwald's protocol
+       * changes. It keeps upstream's style, so a diff against upstream shows
+       * only real changes: these style rules are off instead of rewriting
+       * its types.
+       */
+      files: ["packages/remote-dom-*/src/**"],
+      rules: {
+        "no-empty-function": "off",
+        "no-unused-vars": "off",
+        "react/exhaustive-deps": "off",
+        "typescript/ban-ts-comment": "off",
+        "typescript/consistent-type-definitions": "off",
+        "typescript/no-empty-object-type": "off",
+        "typescript/no-explicit-any": "off",
+        "typescript/no-inferrable-types": "off",
+        "typescript/no-non-null-assertion": "off",
+        "typescript/prefer-for-of": "off",
+        "typescript/prefer-function-type": "off",
+      },
+    },
+    {
       // Node ES-module CLI scripts (not bundled).
       files: [".github/scripts/**/*.mjs", "packages/design-tokens/dev/**/*.js"],
       env: { node: true },
