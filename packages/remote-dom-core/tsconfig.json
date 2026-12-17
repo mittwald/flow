@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    // RemoteElement carries its generics in `@internal` phantom fields
+    // (`__properties`, `__slots`, …). The type helpers infer from them, so
+    // they have to stay in the published declarations.
+    "stripInternal": false
+  },
+  "extends": "../typescript-config/web-library.json"
+}

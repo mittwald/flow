@@ -1,0 +1,5 @@
+{
+  "name": "remote-dom-core",
+  "projectType": "library",
+  "sourceRoot": "packages/remote-dom-core/src"
+}

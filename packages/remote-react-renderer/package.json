@@ -33,7 +33,7 @@
     "@mittwald/flow-remote-core": "workspace:*",
     "@mittwald/flow-remote-elements": "workspace:*",
     "@mittwald/react-use-promise": "^4.2.2",
-    "@mittwald/remote-dom-react": "1.2.2-mittwald.10",
+    "@mittwald/remote-dom-react": "workspace:*",
     "@types/react": "^19.2",
     "clsx": "^2.1.1",
     "react-children-utilities": "^2.10.0",
