@@ -3,6 +3,25 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.9.2](https://github.com/mittwald/flow/compare/1.9.1...1.9.2) (2026-12-17)
+
+### Bug Fixes
+
+* **docs:** redirect component paths without prefix and moved Markdown copies ([a27b0fa](https://github.com/mittwald/flow/commit/a27b0fa1058f8c9e76e2a02f4917bd1c98b083b9))
+* **docs:** redirect moved pages and URLs with a trailing slash ([fd3c778](https://github.com/mittwald/flow/commit/fd3c778384dd42e72b3fa2d29b83742c7d2d2847))
+
+### Documentation
+
+* align anchor navigation links with their heading ([#3819](https://github.com/mittwald/flow/issues/3819)) ([725343e](https://github.com/mittwald/flow/commit/725343efdc660814da182d8ef2bd8fbd9b185be5))
+
+### Miscellaneous Chores
+
+* **deps-dev:** bump js-yaml from 4.3.2 to 5.4.1 ([26d12dc](https://github.com/mittwald/flow/commit/26d12dc638a8bd71dd27760f53e3f45f46dc508a))
+
+### Build System
+
+* **design-tokens:** use the named js-yaml load export ([0fd1bf4](https://github.com/mittwald/flow/commit/0fd1bf43ee7bbca601b84af419d629168448cf76))
+
 ## [1.9.1](https://github.com/mittwald/flow/compare/1.9.0...1.9.1) (2026-12-14)
 
 ### Bug Fixes
