@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import yaml from "js-yaml";
+import { load as loadYaml } from "js-yaml";
 import StyleDictionary from "style-dictionary";
 import {
   fileHeader,
@@ -99,7 +99,7 @@ const checkColorTiers = () => {
   const tokens = fs
     .globSync("src/**/*.yml")
     .flatMap((file) =>
-      collectTokens(yaml.load(fs.readFileSync(file, "utf8")), file),
+      collectTokens(loadYaml(fs.readFileSync(file, "utf8")), file),
     );
   const tierByPath = new Map(
     tokens.map((token) => [token.path.join("."), colorTier(token.file)]),
@@ -184,7 +184,7 @@ checkColorTiers();
 StyleDictionary.registerParser({
   pattern: /\.yml$/,
   name: "yml-parser",
-  parser: ({ contents }) => yaml.load(contents),
+  parser: ({ contents }) => loadYaml(contents),
 });
 
 StyleDictionary.registerTransform({
