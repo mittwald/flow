@@ -3,7 +3,7 @@ import {
   LiveEditor,
   LivePreview,
   LiveProvider,
-} from "@mfalkenberg/react-live-ssr";
+} from "@/lib/liveCode/reactLive";
 import clsx from "clsx";
 import type { FC } from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
