@@ -1,6 +1,6 @@
 {
   "name": "@mittwald/flow-design-tokens",
-  "version": "1.9.1",
+  "version": "1.9.2",
   "type": "module",
   "description": "The design tokens used in Flow, mittwald’s design system",
   "homepage": "https://github.com/mittwald/flow/tree/main/packages/design-tokens",
@@ -28,7 +28,7 @@
   "devDependencies": {
     "@types/js-yaml": "^4.0.9",
     "fs-jetpack": "^5.1.0",
-    "js-yaml": "^4.2.0",
+    "js-yaml": "^5.4.1",
     "nx": "^22.7.5",
     "rimraf": "^6.1.4",
     "style-dictionary": "^5.5.2"

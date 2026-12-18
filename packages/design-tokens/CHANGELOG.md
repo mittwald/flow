@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.9.2](https://github.com/mittwald/flow/compare/1.9.1...1.9.2) (2026-12-17)
+
+### Miscellaneous Chores
+
+* **deps-dev:** bump js-yaml from 4.3.2 to 5.4.1 ([26d12dc](https://github.com/mittwald/flow/commit/26d12dc638a8bd71dd27760f53e3f45f46dc508a))
+
+### Build System
+
+* **design-tokens:** use the named js-yaml load export ([0fd1bf4](https://github.com/mittwald/flow/commit/0fd1bf43ee7bbca601b84af419d629168448cf76))
+
 ## [1.9.1](https://github.com/mittwald/flow/compare/1.9.0...1.9.1) (2026-12-14)
 
 ### Build System
