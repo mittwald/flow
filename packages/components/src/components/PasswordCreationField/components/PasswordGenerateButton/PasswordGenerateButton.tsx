@@ -23,7 +23,7 @@ export const PasswordGenerateButton: FC<Props> = (props) => {
         data-component="generatePassword"
         isDisabled={isDisabled}
         variant="plain"
-        color="secondary"
+        color="dark"
         // The button sits in the label, where "Generate" alone does not say
         // what is generated.
         aria-label={translate.format("button.generate.label")}

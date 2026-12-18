@@ -16,7 +16,7 @@ export const DateInput: FC<DateInputProps> = (props) => {
   return (
     <Aria.Group className={styles.dateInput}>
       <Input ref={ref} />
-      <Button variant="plain" color="secondary" isDisabled={isDisabled}>
+      <Button variant="plain" color="dark" isDisabled={isDisabled}>
         <IconDate />
       </Button>
     </Aria.Group>

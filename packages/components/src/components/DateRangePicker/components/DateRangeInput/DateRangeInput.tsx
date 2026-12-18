@@ -35,7 +35,7 @@ export const DateRangeInput: FC<DateInputProps> = (props) => {
         <span aria-hidden="true">–</span>
         <DateInput slot="end" />
       </div>
-      <Button variant="plain" color="secondary" isDisabled={isDisabled}>
+      <Button variant="plain" color="dark" isDisabled={isDisabled}>
         <IconDate />
       </Button>
     </Aria.Group>
