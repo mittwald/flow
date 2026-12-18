@@ -18,7 +18,10 @@ import {
   type PropsContext,
   PropsContextProvider,
 } from "@/lib/propsContext";
-import { contentColored } from "@/lib/propsContext/contentColor";
+import {
+  contentColored,
+  contentColorScope,
+} from "@/lib/propsContext/contentColor";
 import { SectionHeadingReset } from "@/components/Section/context";
 import { useDeprecatedColor } from "@/lib/hooks/useDeprecatedColor";
 import { styleClassname } from "@/lib/scss/selectors";
@@ -57,6 +60,21 @@ const decorativeBackgroundColors: readonly string[] = [
   ...decorativeColors,
   ...accentBoxGradients,
 ];
+
+/**
+ * Flow surfaces tint their soft content even with the default content color, so
+ * it stands out in dark mode. Text and headings keep their own color.
+ */
+const neutralSurfaceContent: PropsContext = (() => {
+  const colored = contentColored("dark");
+  const link = { color: "dark" } as const;
+  return {
+    ...colored,
+    Link: link,
+    Text: { ...colored.Text, Link: link },
+    Heading: colored,
+  };
+})();
 
 type AccentBoxBackgroundColor = (typeof accentBoxBackgroundColors)[number];
 type AccentBoxWithCustomBackgroundColor =
@@ -179,17 +197,12 @@ export const AccentBox = flowComponent("AccentBox", (props) => {
 
   const Element = elementType;
 
-  const contentColor = color === "default" ? undefined : color;
+  const defaultContentColorProps = isAFlowColor ? neutralSurfaceContent : {};
 
-  // Neutral surfaces tint their soft content too, so it stands out in dark
-  // mode. A custom background is unknown, so its content keeps its own colors.
-  const surfaceContentColor =
-    contentColor ?? (isAFlowColor ? "dark" : undefined);
-  const contentColorProps: PropsContext = surfaceContentColor
-    ? contentColored(surfaceContentColor)
-    : {};
-
-  const linkProps = { color: surfaceContentColor } as const;
+  // Spread instead of a nested ContentColorScope: merging two props contexts
+  // replaces nested entries, so `Content.Link` would lose its color.
+  const { Content: ignoredContent, ...contentColorProps }: PropsContext =
+    color === "default" ? defaultContentColorProps : contentColorScope(color);
 
   /* A Link or Button in the "action" slot covers the whole box. */
   const actionClassName = (slot: string | undefined) =>
@@ -198,21 +211,12 @@ export const AccentBox = flowComponent("AccentBox", (props) => {
   const contentPropsContext: PropsContext = {
     ...contentColorProps,
     Link: {
-      ...linkProps,
+      ...contentColorProps.Link,
       className: dynamic((props) => actionClassName(props.slot)),
     },
     Button: {
       ...contentColorProps.Button,
       className: dynamic((props) => actionClassName(props.slot)),
-    },
-    Text: {
-      ...contentColorProps.Text,
-      Link: linkProps,
-      color: contentColor,
-    },
-    Heading: {
-      ...contentColorProps,
-      color: contentColor,
     },
   };
 
