@@ -10,21 +10,53 @@ kbd:
       value: "{neutral-soft-background-color.default}"
     disabled:
       value: "{disabled-soft-background-color}"
+  background-color-dark:
+    value: "{dark-soft-background-color.default}"
+  background-color-light:
+    value: "{light-soft-background-color.default}"
+  background-color-dark-static:
+    value: "{dark-static-soft-background-color.default}"
+  background-color-light-static:
+    value: "{light-static-soft-background-color.default}"
   content-color:
     default:
       value: "{neutral-soft-content-color}"
     disabled:
       value: "{disabled-soft-content-color}"
+  content-color-dark:
+    value: "{dark-soft-content-color}"
+  content-color-light:
+    value: "{light-soft-content-color}"
+  content-color-dark-static:
+    value: "{dark-static-soft-content-color}"
+  content-color-light-static:
+    value: "{light-static-soft-content-color}"
   content-color-plain:
     default:
       value: "{form-control.placeholder-color.default}"
     disabled:
       value: "{form-control.placeholder-color.disabled}"
+  content-color-plain-dark:
+    value: "{dark.color.strong.300}"
+  content-color-plain-light:
+    value: "{light.color.strong.300}"
+  content-color-plain-dark-static:
+    value: "{dark-static.color.strong.300}"
+  content-color-plain-light-static:
+    value: "{light-static.color.strong.300}"
   inner-shadow-color:
     default:
       value: "{dark.color.quiet.200}"
     disabled:
       value: "{disabled-soft-dark-background-color}"
+  inner-shadow-color-dark:
+    value: "{dark.color.quiet.200}"
+  inner-shadow-color-light:
+    value: "{light.color.quiet.200}"
+  inner-shadow-color-dark-static:
+    value: "{dark-static.color.quiet.200}"
+  inner-shadow-color-light-static:
+    value: "{light-static.color.quiet.200}"
   inner-shadow-size-x:
     value: "{size-px.xxs}"
   inner-shadow-size-y-end:

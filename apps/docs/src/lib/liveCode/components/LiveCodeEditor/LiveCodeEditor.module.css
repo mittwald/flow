@@ -277,17 +277,17 @@
    * every plain button, whatever its color.
    */
   .resizeHandle {
-    --button--primary-plain-background-color--default: var(
-      --button--secondary-plain-background-color--pressed
+    --button--plain-background-color-primary--default: var(
+      --button--plain-background-color-secondary--pressed
     );
-    --button--primary-plain-background-color--hover: var(
-      --button--secondary-plain-background-color--pressed
+    --button--plain-background-color-primary--hover: var(
+      --button--plain-background-color-secondary--pressed
     );
-    --button--secondary-plain-background-color--default: var(
-      --button--secondary-plain-background-color--pressed
+    --button--plain-background-color-secondary--default: var(
+      --button--plain-background-color-secondary--pressed
     );
-    --button--secondary-plain-background-color--hover: var(
-      --button--secondary-plain-background-color--pressed
+    --button--plain-background-color-secondary--hover: var(
+      --button--plain-background-color-secondary--pressed
     );
   }
 }

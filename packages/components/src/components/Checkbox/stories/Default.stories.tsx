@@ -2,6 +2,8 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { Checkbox } from "../index";
 import { action } from "storybook/actions";
 import { FieldError } from "@/components/FieldError";
+import { alphaColors } from "@/lib/types/props";
+import { StoryBackground } from "@/lib/dev/StoryBackground";
 
 const meta: Meta<typeof Checkbox> = {
   title: "Form Controls/Checkbox",
@@ -11,10 +13,21 @@ const meta: Meta<typeof Checkbox> = {
     isDisabled: false,
     isReadOnly: false,
     isIndeterminate: false,
+    color: "default",
+  },
+  argTypes: {
+    color: { control: "inline-radio", options: ["default", ...alphaColors] },
   },
   parameters: {
     controls: { exclude: ["onChange"] },
   },
+  decorators: [
+    (Story, context) => (
+      <StoryBackground color={context.args.color} theme={context.globals.theme}>
+        <Story />
+      </StoryBackground>
+    ),
+  ],
   render: (props) => <Checkbox {...props}>Join the Rebel Alliance</Checkbox>,
 };
 

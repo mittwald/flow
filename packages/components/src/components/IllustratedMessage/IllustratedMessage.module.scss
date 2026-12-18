@@ -30,7 +30,7 @@
   @mixin color($color) {
     &.#{$color} {
       :where(.icon) {
-        color: var(--illustrated-message--#{$color}-content-color);
+        color: var(--illustrated-message--content-color-#{$color});
       }
     }
   }

@@ -1,13 +1,21 @@
 alert-text:
   spacing:
     value: "{size-rem.xs}"
-  info-color:
+  color-info:
     value: "{info.color.strong.200}"
-  warning-color:
+  color-warning:
     value: "{warning.color.strong.200}"
-  danger-color:
+  color-danger:
     value: "{danger.color.strong.200}"
-  success-color:
+  color-success:
     value: "{success.color.strong.200}"
-  unavailable-color:
+  color-unavailable:
     value: "{unavailable.color.strong.100}"
+  color-dark:
+    value: "{dark-plain-content-color}"
+  color-light:
+    value: "{light-plain-content-color}"
+  color-dark-static:
+    value: "{dark-static-plain-content-color}"
+  color-light-static:
+    value: "{light-static-plain-content-color}"

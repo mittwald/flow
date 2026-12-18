@@ -21,14 +21,14 @@
   /* Alpha Colors */
   @mixin color($color) {
     &:where(.#{$color}) {
-      color: var(--text--color--#{$color});
+      color: var(--text--color-#{$color});
 
       // stylelint-disable selector-max-type -- children's raw HTML
       > :where(strong, b),
       :where(li) > :where(strong, b) {
         color: var(
           --emphasis-color,
-          var(--text--highlight-color--#{$color})
+          var(--text--highlight-color-#{$color})
         );
       }
       // stylelint-enable selector-max-type

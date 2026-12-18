@@ -95,6 +95,22 @@
     }
   }
 
+  @each $color in (dark, light, dark-static, light-static) {
+    &.#{$color} {
+      --menu-item--color--current: var(--navigation--color-#{$color});
+      --menu-item--icon-color--default: var(--navigation--icon-color-#{$color});
+      --menu-item--icon-color--current: var(--navigation--icon-color-#{$color});
+      --menu-item--background-color--hover: var(
+        --navigation--background-color-#{$color}--hover
+      );
+      --menu-item--background-color--current: var(
+        --navigation--background-color-#{$color}--current
+      );
+
+      color: var(--navigation--color-#{$color});
+    }
+  }
+
   // A consumer-placed `Separator`, which is a plain FC — Navigation's props
   // context cannot inject a class into it.
   // stylelint-disable-next-line selector-max-type -- consumer separator

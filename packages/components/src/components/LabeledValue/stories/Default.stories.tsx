@@ -12,13 +12,23 @@ import {
 } from "@/components/ContextualHelp";
 import { Heading } from "@/components/Heading";
 import { Text } from "@/components/Text";
+import { alphaColors } from "@/lib/types/props";
+import { StoryBackground } from "@/lib/dev/StoryBackground";
 
 const meta: Meta<typeof LabeledValue> = {
   title: "Content/LabeledValue",
   component: LabeledValue,
-  parameters: {
-    controls: { disable: true },
+  argTypes: {
+    color: { control: "inline-radio", options: ["default", ...alphaColors] },
   },
+  args: { color: "default" },
+  decorators: [
+    (Story, context) => (
+      <StoryBackground color={context.args.color} theme={context.globals.theme}>
+        <Story />
+      </StoryBackground>
+    ),
+  ],
   render: (props) => (
     <LabeledValue {...props}>
       <Label>Starship</Label>
@@ -65,12 +75,12 @@ export const WithButton: Story = {
 
 export const WithContextualHelp: Story = {
   render: (props) => (
-    <LabeledValue>
+    <LabeledValue {...props}>
       <Label>
         Role
         <ContextualHelpTrigger>
           <Button />
-          <ContextualHelp {...props}>
+          <ContextualHelp>
             <Heading>Ranks & roles</Heading>
             <Text>
               Each crew member is assigned a rank in your fleet for each mission

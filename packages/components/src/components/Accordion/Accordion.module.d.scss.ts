@@ -7,6 +7,10 @@ declare const classNames: {
   readonly content: "content";
   readonly contentInner: "contentInner";
   readonly chevron: "chevron";
+  readonly dark: "dark";
+  readonly light: "light";
+  readonly "dark-static": "dark-static";
+  readonly "light-static": "light-static";
   readonly grouped: "grouped";
   readonly expanded: "expanded";
 };

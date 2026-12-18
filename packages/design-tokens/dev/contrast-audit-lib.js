@@ -5,8 +5,8 @@
  *
  * Pairs are derived from token names, never from file paths: a content token
  * pairs with the background token whose name swaps the content part for
- * `background-color` (`primary-solid-content-color` →
- * `primary-solid-background-color`, `neutral-soft-content-highlight-color` →
+ * `background-color` (`solid-content-color-primary` →
+ * `solid-background-color-primary`, `neutral-soft-content-highlight-color` →
  * `neutral-soft-background-color`, `tooltip.color` →
  * `tooltip.background-color`). A name without such a sibling yields no pair.
  *
@@ -386,11 +386,15 @@ export const SURFACE_CONTENT = [
     kind: "text",
     tokens: [
       "text.color.*",
+      "text.color-*",
       "text.highlight-color.*",
+      "text.highlight-color-*",
       "labeled-value.value-color.*",
+      "labeled-value.value-color-*",
       "heading.color*",
-      "link.color*.*",
-      "alert-text.*-color",
+      "link.color.*",
+      "link.color-*.*",
+      "alert-text.color-*",
       "kbd.content-color-plain.*",
     ],
     on: [...CONTENT_SURFACES, ...STATE_SURFACES],
@@ -399,17 +403,17 @@ export const SURFACE_CONTENT = [
     // AccentBox content: body text, highlight and headings in its `dark` color
     kind: "text",
     tokens: [
-      "text.color.dark",
-      "text.highlight-color.dark",
+      "text.color-dark",
+      "text.highlight-color-dark",
       "heading.color-dark",
-      "labeled-value.value-color.dark",
+      "labeled-value.value-color-dark",
     ],
     on: ["accent-box.background-color-*"],
     onColoredSurfaces: true,
   },
   {
     kind: "ui",
-    tokens: ["icon.*color", "loading-spinner.color*"],
+    tokens: ["icon.color*", "loading-spinner.color*"],
     on: [...CONTENT_SURFACES, ...STATE_SURFACES],
   },
   {
@@ -417,8 +421,9 @@ export const SURFACE_CONTENT = [
     kind: "text",
     tokens: [
       "label.color.*",
-      "breadcrumb.color*.*",
-      "illustrated-message.*content-color",
+      "breadcrumb.color.*",
+      "breadcrumb.color-*.*",
+      "illustrated-message.content-color*",
     ],
     on: CONTENT_SURFACES,
   },

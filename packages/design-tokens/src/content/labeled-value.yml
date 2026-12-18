@@ -8,11 +8,11 @@ labeled-value:
   value-color:
     default:
       value: "{text.highlight-color.default}"
-    light:
-      value: "{text.highlight-color.light}"
-    dark:
-      value: "{text.highlight-color.dark}"
-    light-static:
-      value: "{text.highlight-color.light-static}"
-    dark-static:
-      value: "{text.highlight-color.dark-static}"
+  value-color-dark:
+    value: "{text.highlight-color-dark}"
+  value-color-light:
+    value: "{text.highlight-color-light}"
+  value-color-dark-static:
+    value: "{text.highlight-color-dark-static}"
+  value-color-light-static:
+    value: "{text.highlight-color-light-static}"

@@ -12,18 +12,30 @@ import { useLocalizedStringFormatter } from "@/components/TranslationProvider/us
 import { useFieldComponent } from "@/lib/hooks/useFieldComponent";
 import { useControlledHostValueProps } from "@/lib/remote/useControlledHostValueProps";
 import { UiComponentTunnelExit } from "@/components/UiComponentTunnel/UiComponentTunnelExit";
+import type { AlphaColor } from "@/lib/types/props";
 
 export interface SearchFieldProps
   extends
     PropsWithChildren<Omit<Aria.SearchFieldProps, "children">>,
-    FlowComponentProps<HTMLInputElement> {}
+    FlowComponentProps<HTMLInputElement> {
+  /**
+   * The color of the surface the field sits on. Colors the label and the
+   * description; the field keeps its own surface.
+   *
+   * @default "default"
+   */
+  color?: "default" | AlphaColor;
+}
 
 /** @flr-generate all */
 export const SearchField = flowComponent("SearchField", (props) => {
-  const { children, className, ref, ...rest } = useControlledHostValueProps(
-    props,
-    "",
-  );
+  const {
+    children,
+    className,
+    ref,
+    color: ignoredColor,
+    ...rest
+  } = useControlledHostValueProps(props, "");
 
   const {
     FieldErrorView,

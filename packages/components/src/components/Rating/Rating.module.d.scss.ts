@@ -7,6 +7,10 @@ declare const classNames: {
   readonly "fill-cumulative": "fill-cumulative";
   readonly current: "current";
   readonly "fill-single": "fill-single";
+  readonly dark: "dark";
+  readonly light: "light";
+  readonly "dark-static": "dark-static";
+  readonly "light-static": "light-static";
   readonly "size-s": "size-s";
   readonly "size-m": "size-m";
   readonly skeleton: "skeleton";

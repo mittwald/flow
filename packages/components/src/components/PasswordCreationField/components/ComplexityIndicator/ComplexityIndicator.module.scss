@@ -37,15 +37,15 @@
     }
 
     &.bar-background-status-danger {
-      background-color: var(--progress-bar--danger-fill-background-color);
+      background-color: var(--progress-bar--fill-background-color-danger);
     }
 
     &.bar-background-status-success {
-      background-color: var(--progress-bar--success-fill-background-color);
+      background-color: var(--progress-bar--fill-background-color-success);
     }
 
     &.bar-background-status-warning {
-      background-color: var(--progress-bar--warning-fill-background-color);
+      background-color: var(--progress-bar--fill-background-color-warning);
     }
 
     &.bar-background-status-indeterminate {

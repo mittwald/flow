@@ -20,3 +20,39 @@ accordion:
       value: "{neutral-outline-background-color.hover}"
     pressed:
       value: "{neutral-outline-background-color.pressed}"
+
+  # dark
+  color-dark:
+    value: "{text.color-dark}"
+  background-color-dark:
+    hover:
+      value: "{dark-plain-background-color.hover}"
+    pressed:
+      value: "{dark-plain-background-color.pressed}"
+
+  # light
+  color-light:
+    value: "{text.color-light}"
+  background-color-light:
+    hover:
+      value: "{light-plain-background-color.hover}"
+    pressed:
+      value: "{light-plain-background-color.pressed}"
+
+  # dark-static
+  color-dark-static:
+    value: "{text.color-dark-static}"
+  background-color-dark-static:
+    hover:
+      value: "{dark-static-plain-background-color.hover}"
+    pressed:
+      value: "{dark-static-plain-background-color.pressed}"
+
+  # light-static
+  color-light-static:
+    value: "{text.color-light-static}"
+  background-color-light-static:
+    hover:
+      value: "{light-static-plain-background-color.hover}"
+    pressed:
+      value: "{light-static-plain-background-color.pressed}"

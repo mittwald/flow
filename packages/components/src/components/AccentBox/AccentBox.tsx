@@ -18,7 +18,10 @@ import {
   type PropsContext,
   PropsContextProvider,
 } from "@/lib/propsContext";
-import { contentColored } from "@/lib/propsContext/contentColor";
+import {
+  contentColorPassed,
+  neutralSurfaceColored,
+} from "@/lib/propsContext/contentColor";
 import { SectionHeadingReset } from "@/components/Section/context";
 import { useDeprecatedColor } from "@/lib/hooks/useDeprecatedColor";
 import { styleClassname } from "@/lib/scss/selectors";
@@ -181,15 +184,14 @@ export const AccentBox = flowComponent("AccentBox", (props) => {
 
   const contentColor = color === "default" ? undefined : color;
 
-  // Neutral surfaces tint their soft content too, so it stands out in dark
-  // mode. A custom background is unknown, so its content keeps its own colors.
-  const surfaceContentColor =
-    contentColor ?? (isAFlowColor ? "dark" : undefined);
-  const contentColorProps: PropsContext = surfaceContentColor
-    ? contentColored(surfaceContentColor)
-    : {};
+  // A custom background is unknown, so its content keeps its own colors.
+  const contentColorProps: PropsContext = contentColor
+    ? contentColorPassed(contentColor)
+    : isAFlowColor
+      ? neutralSurfaceColored
+      : {};
 
-  const linkProps = { color: surfaceContentColor } as const;
+  const linkProps = { color: contentColor } as const;
 
   /* A Link or Button in the "action" slot covers the whole box. */
   const actionClassName = (slot: string | undefined) =>

@@ -125,25 +125,25 @@
     &:where(.#{$color}) {
       .content,
       .button {
-        background-color: var(--badge--#{$color}-background-color--default);
-        color: var(--badge--#{$color}-content-color);
+        background-color: var(--badge--background-color-#{$color}--default);
+        color: var(--badge--content-color-#{$color});
       }
 
       &:not(.disabled) {
         .button {
           &:hover {
-            background-color: var(--badge--#{$color}-background-color--hover);
+            background-color: var(--badge--background-color-#{$color}--hover);
           }
 
           &[data-pressed] {
-            background-color: var(--badge--#{$color}-background-color--pressed);
+            background-color: var(--badge--background-color-#{$color}--pressed);
           }
         }
       }
 
       .scope {
-        background-color: var(--badge--#{$color}-scope-background-color);
-        color: var(--badge--#{$color}-scope-content-color);
+        background-color: var(--badge--scope-background-color-#{$color});
+        color: var(--badge--scope-content-color-#{$color});
       }
     }
   }
@@ -166,13 +166,13 @@
     &:where(.gradient-#{$name}) {
       .content,
       .button {
-        background-image: var(--badge--gradient-#{$name}-background-color);
-        color: var(--badge--gradient-#{$name}-content-color);
+        background-image: var(--badge--background-color-gradient-#{$name});
+        color: var(--badge--content-color-gradient-#{$name});
       }
 
       .scope {
-        background-color: var(--badge--gradient-#{$name}-scope-background-color);
-        color: var(--badge--gradient-#{$name}-scope-content-color);
+        background-color: var(--badge--scope-background-color-gradient-#{$name});
+        color: var(--badge--scope-content-color-gradient-#{$name});
       }
 
       /* Always darkens: a lighter layer drops white text in the dark theme
@@ -202,18 +202,18 @@
     .content,
     .button {
       background-image: none;
-      background-color: var(--badge--disabled-background-color);
-      color: var(--badge--disabled-content-color);
+      background-color: var(--badge--background-color-disabled);
+      color: var(--badge--content-color-disabled);
     }
 
     .action,
     .close {
-      color: var(--badge--disabled-content-color);
+      color: var(--badge--content-color-disabled);
     }
 
     .scope {
-      background-color: var(--badge--disabled-scope-background-color);
-      color: var(--badge--disabled-scope-content-color);
+      background-color: var(--badge--scope-background-color-disabled);
+      color: var(--badge--scope-content-color-disabled);
     }
   }
 
@@ -223,20 +223,20 @@
     &.#{$color}.disabled {
       .content,
       .button {
-        background-color: var(--badge--disabled-#{$color}-background-color);
-        color: var(--badge--disabled-#{$color}-content-color);
+        background-color: var(--badge--background-color-disabled-#{$color});
+        color: var(--badge--content-color-disabled-#{$color});
       }
 
       .action,
       .close {
-        color: var(--badge--disabled-#{$color}-content-color);
+        color: var(--badge--content-color-disabled-#{$color});
       }
 
       .scope {
         background-color: var(
-          --badge--disabled-#{$color}-scope-background-color
+          --badge--scope-background-color-disabled-#{$color}
         );
-        color: var(--badge--disabled-#{$color}-scope-content-color);
+        color: var(--badge--scope-content-color-disabled-#{$color});
       }
     }
   }

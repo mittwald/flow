@@ -15,6 +15,7 @@ import { flowComponent } from "@/lib/componentFactory/flowComponent";
 import { useFieldComponent } from "@/lib/hooks/useFieldComponent";
 import { useControlledHostValueProps } from "@/lib/remote/useControlledHostValueProps";
 import { NumberFieldUnit } from "./components/NumberFieldUnit";
+import type { AlphaColor } from "@/lib/types/props";
 
 export interface NumberFieldProps
   extends
@@ -25,6 +26,13 @@ export interface NumberFieldProps
    * support (e.g. "MiB"). For supported units, use `formatOptions` instead.
    */
   unit?: string;
+  /**
+   * The color of the surface the field sits on. Colors the label and the
+   * description; the field keeps its own surface.
+   *
+   * @default "default"
+   */
+  color?: "default" | AlphaColor;
 }
 
 /** @flr-generate all */
@@ -37,6 +45,7 @@ export const NumberField = flowComponent("NumberField", (props) => {
     ref,
     unit,
     "aria-labelledby": ariaLabelledBy,
+    color: ignoredColor,
     ...rest
   } = useControlledHostValueProps(props, NaN);
 

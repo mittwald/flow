@@ -12,6 +12,7 @@ export class RemoteLabeledValueElement extends FlowRemoteElement<RemoteLabeledVa
   static override get remoteProperties() {
     return {
       className: {},
+      color: {},
     };
   }
 

@@ -87,6 +87,16 @@
 
   /* States */
 
+  @each $color in (dark, light, dark-static, light-static) {
+    &.#{$color} {
+      color: var(--accordion--color-#{$color});
+
+      .headerButton:hover {
+        background-color: var(--accordion--background-color-#{$color}--hover);
+      }
+    }
+  }
+
   /* In a group, the toggles keep a small gap to each other and to the
      separators, the way menu items do. None above the first one, so a group
      starts where a single accordion would. The gap below a toggle counts

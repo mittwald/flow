@@ -13,6 +13,12 @@
     display: none;
   }
 
+  @each $color in (dark, light, dark-static, light-static) {
+    &.#{$color} {
+      color: var(--tabs--content-color-#{$color});
+    }
+  }
+
   &:not(:has(.tabPanel[id])) {
     .fallbackTab {
       display: flex;

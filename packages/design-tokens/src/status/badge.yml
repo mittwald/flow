@@ -16,286 +16,286 @@ badge:
     value: "{size-rem.xs}"
 
   # Neutral
-  neutral-background-color:
+  background-color-neutral:
     default:
       value: "{neutral.color.quiet.100}"
     hover:
       value: "{neutral.color.quiet.200}"
     pressed:
       value: "{neutral.color.quiet.300}"
-  neutral-content-color:
+  content-color-neutral:
     value: "{content.color.200}"
-  neutral-scope-background-color:
+  scope-background-color-neutral:
     value: "{neutral.color.strong.100}"
-  neutral-scope-content-color:
+  scope-content-color-neutral:
     value: "{light-plain-content-color}"
 
   # Blue
-  blue-background-color:
+  background-color-blue:
     default:
       value: "{decorative-blue.color.quiet.100}"
     hover:
       value: "{decorative-blue.color.quiet.200}"
     pressed:
       value: "{decorative-blue.color.quiet.300}"
-  blue-content-color:
+  content-color-blue:
     value: "{content.color.200}"
-  blue-scope-background-color:
+  scope-background-color-blue:
     value: "{decorative-blue.color.strong.100}"
-  blue-scope-content-color:
+  scope-content-color-blue:
     value: "{light-plain-content-color}"
 
   # Navy
-  navy-background-color:
+  background-color-navy:
     default:
       value: "{decorative-navy.color.quiet.100}"
     hover:
       value: "{decorative-navy.color.quiet.200}"
     pressed:
       value: "{decorative-navy.color.quiet.300}"
-  navy-content-color:
+  content-color-navy:
     value: "{content.color.200}"
-  navy-scope-background-color:
+  scope-background-color-navy:
     value: "{decorative-navy.color.strong.100}"
-  navy-scope-content-color:
+  scope-content-color-navy:
     value: "{light-plain-content-color}"
 
   # Lilac
-  lilac-background-color:
+  background-color-lilac:
     default:
       value: "{decorative-lilac.color.quiet.100}"
     hover:
       value: "{decorative-lilac.color.quiet.200}"
     pressed:
       value: "{decorative-lilac.color.quiet.300}"
-  lilac-content-color:
+  content-color-lilac:
     value: "{content.color.200}"
-  lilac-scope-background-color:
+  scope-background-color-lilac:
     value: "{decorative-lilac.color.strong.100}"
-  lilac-scope-content-color:
+  scope-content-color-lilac:
     value: "{light-plain-content-color}"
 
   # Sage
-  sage-background-color:
+  background-color-sage:
     default:
       value: "{decorative-sage.color.quiet.100}"
     hover:
       value: "{decorative-sage.color.quiet.200}"
     pressed:
       value: "{decorative-sage.color.quiet.300}"
-  sage-content-color:
+  content-color-sage:
     value: "{content.color.200}"
-  sage-scope-background-color:
+  scope-background-color-sage:
     value: "{decorative-sage.color.strong.100}"
-  sage-scope-content-color:
+  scope-content-color-sage:
     value: "{light-plain-content-color}"
 
   # Salmon
-  salmon-background-color:
+  background-color-salmon:
     default:
       value: "{decorative-salmon.color.quiet.100}"
     hover:
       value: "{decorative-salmon.color.quiet.200}"
     pressed:
       value: "{decorative-salmon.color.quiet.300}"
-  salmon-content-color:
+  content-color-salmon:
     value: "{content.color.200}"
-  salmon-scope-background-color:
+  scope-background-color-salmon:
     value: "{decorative-salmon.color.strong.100}"
-  salmon-scope-content-color:
+  scope-content-color-salmon:
     value: "{light-plain-content-color}"
 
   # Gradient Navy
-  gradient-navy-background-color:
+  background-color-gradient-navy:
     value: "{gradient-navy.color}"
-  gradient-navy-content-color:
+  content-color-gradient-navy:
     value: "{dark.color.strong.300}"
-  gradient-navy-scope-background-color:
+  scope-background-color-gradient-navy:
     value: "{decorative-navy.color.strong.100}"
-  gradient-navy-scope-content-color:
+  scope-content-color-gradient-navy:
     value: "{light-plain-content-color}"
 
   # Gradient Sage
-  gradient-sage-background-color:
+  background-color-gradient-sage:
     value: "{gradient-sage.color}"
-  gradient-sage-content-color:
+  content-color-gradient-sage:
     value: "{dark.color.strong.300}"
-  gradient-sage-scope-background-color:
+  scope-background-color-gradient-sage:
     value: "{decorative-sage.color.strong.100}"
-  gradient-sage-scope-content-color:
+  scope-content-color-gradient-sage:
     value: "{light-plain-content-color}"
 
   # Gradient Lilac
-  gradient-lilac-background-color:
+  background-color-gradient-lilac:
     value: "{gradient-lilac.color}"
-  gradient-lilac-content-color:
+  content-color-gradient-lilac:
     value: "{dark.color.strong.300}"
-  gradient-lilac-scope-background-color:
+  scope-background-color-gradient-lilac:
     value: "{decorative-lilac.color.strong.100}"
-  gradient-lilac-scope-content-color:
+  scope-content-color-gradient-lilac:
     value: "{light-plain-content-color}"
 
   # Gradient Salmon
-  gradient-salmon-background-color:
+  background-color-gradient-salmon:
     value: "{gradient-salmon.color}"
-  gradient-salmon-content-color:
+  content-color-gradient-salmon:
     value: "{dark.color.strong.300}"
-  gradient-salmon-scope-background-color:
+  scope-background-color-gradient-salmon:
     value: "{decorative-salmon.color.strong.100}"
-  gradient-salmon-scope-content-color:
+  scope-content-color-gradient-salmon:
     value: "{light-plain-content-color}"
 
   # Danger
-  danger-background-color:
+  background-color-danger:
     default:
       value: "{danger.color.quiet.100}"
     hover:
       value: "{danger.color.quiet.200}"
     pressed:
       value: "{danger.color.quiet.300}"
-  danger-content-color:
+  content-color-danger:
     value: "{content.color.200}"
-  danger-scope-background-color:
+  scope-background-color-danger:
     value: "{danger.color.strong.100}"
-  danger-scope-content-color:
+  scope-content-color-danger:
     value: "{light-plain-content-color}"
 
   # Success
-  success-background-color:
+  background-color-success:
     default:
       value: "{success.color.quiet.100}"
     hover:
       value: "{success.color.quiet.200}"
     pressed:
       value: "{success.color.quiet.300}"
-  success-content-color:
+  content-color-success:
     value: "{content.color.200}"
-  success-scope-background-color:
+  scope-background-color-success:
     value: "{success.color.strong.100}"
-  success-scope-content-color:
+  scope-content-color-success:
     value: "{light-plain-content-color}"
 
   # Warning
-  warning-background-color:
+  background-color-warning:
     default:
       value: "{warning.color.quiet.100}"
     hover:
       value: "{warning.color.quiet.200}"
     pressed:
       value: "{warning.color.quiet.300}"
-  warning-content-color:
+  content-color-warning:
     value: "{content.color.200}"
-  warning-scope-background-color:
+  scope-background-color-warning:
     value: "{warning.color.strong.200}"
-  warning-scope-content-color:
+  scope-content-color-warning:
     value: "{light-plain-content-color}"
 
   # Dark
-  dark-background-color:
+  background-color-dark:
     default:
       value: "{dark.color.quiet.100}"
     hover:
       value: "{dark.color.quiet.200}"
     pressed:
       value: "{dark.color.quiet.300}"
-  dark-content-color:
+  content-color-dark:
     value: "{dark.color.strong.100}"
-  dark-scope-background-color:
+  scope-background-color-dark:
     value: "{dark.color.strong.100}"
-  dark-scope-content-color:
+  scope-content-color-dark:
     value: "{light-plain-content-color}"
 
   # Light
-  light-background-color:
+  background-color-light:
     default:
       value: "{light.color.quiet.100}"
     hover:
       value: "{light.color.quiet.200}"
     pressed:
       value: "{light.color.quiet.300}"
-  light-content-color:
+  content-color-light:
     value: "{light.color.strong.100}"
-  light-scope-background-color:
+  scope-background-color-light:
     value: "{light.color.strong.100}"
-  light-scope-content-color:
+  scope-content-color-light:
     value: "{dark-plain-content-color}"
 
   # Dark Static
-  dark-static-background-color:
+  background-color-dark-static:
     default:
       value: "{dark-static.color.quiet.100}"
     hover:
       value: "{dark-static.color.quiet.200}"
     pressed:
       value: "{dark-static.color.quiet.300}"
-  dark-static-content-color:
+  content-color-dark-static:
     value: "{dark-static.color.strong.100}"
-  dark-static-scope-background-color:
+  scope-background-color-dark-static:
     value: "{dark-static.color.strong.100}"
-  dark-static-scope-content-color:
+  scope-content-color-dark-static:
     value: "{light-static-plain-content-color}"
 
   # Light Static
-  light-static-background-color:
+  background-color-light-static:
     default:
       value: "{light-static.color.quiet.100}"
     hover:
       value: "{light-static.color.quiet.200}"
     pressed:
       value: "{light-static.color.quiet.300}"
-  light-static-content-color:
+  content-color-light-static:
     value: "{light-static.color.strong.100}"
-  light-static-scope-background-color:
+  scope-background-color-light-static:
     value: "{light-static.color.strong.100}"
-  light-static-scope-content-color:
+  scope-content-color-light-static:
     value: "{dark-static-plain-content-color}"
 
   # Disabled
-  disabled-background-color:
+  background-color-disabled:
     value: "{disabled-soft-background-color}"
-  disabled-content-color:
+  content-color-disabled:
     value: "{disabled-soft-content-color}"
-  disabled-scope-background-color:
+  scope-background-color-disabled:
     value: "{disabled-solid-background-color}"
-  disabled-scope-content-color:
+  scope-content-color-disabled:
     value: "{disabled-solid-content-color}"
 
   # Disabled Dark
-  disabled-dark-background-color:
+  background-color-disabled-dark:
     value: "{disabled-soft-dark-background-color}"
-  disabled-dark-content-color:
+  content-color-disabled-dark:
     value: "{disabled-soft-dark-content-color}"
-  disabled-dark-scope-background-color:
+  scope-background-color-disabled-dark:
     value: "{disabled-solid-dark-background-color}"
-  disabled-dark-scope-content-color:
+  scope-content-color-disabled-dark:
     value: "{disabled-solid-dark-content-color}"
 
   # Disabled Light
-  disabled-light-background-color:
+  background-color-disabled-light:
     value: "{disabled-soft-light-background-color}"
-  disabled-light-content-color:
+  content-color-disabled-light:
     value: "{disabled-soft-light-content-color}"
-  disabled-light-scope-background-color:
+  scope-background-color-disabled-light:
     value: "{disabled-solid-light-background-color}"
-  disabled-light-scope-content-color:
+  scope-content-color-disabled-light:
     value: "{disabled-solid-light-content-color}"
 
   # Disabled Dark Static
-  disabled-dark-static-background-color:
+  background-color-disabled-dark-static:
     value: "{disabled-soft-dark-static-background-color}"
-  disabled-dark-static-content-color:
+  content-color-disabled-dark-static:
     value: "{disabled-soft-dark-static-content-color}"
-  disabled-dark-static-scope-background-color:
+  scope-background-color-disabled-dark-static:
     value: "{disabled-solid-dark-static-background-color}"
-  disabled-dark-static-scope-content-color:
+  scope-content-color-disabled-dark-static:
     value: "{disabled-solid-dark-static-content-color}"
 
   # Disabled Light Static
-  disabled-light-static-background-color:
+  background-color-disabled-light-static:
     value: "{disabled-soft-light-static-background-color}"
-  disabled-light-static-content-color:
+  content-color-disabled-light-static:
     value: "{disabled-soft-light-static-content-color}"
-  disabled-light-static-scope-background-color:
+  scope-background-color-disabled-light-static:
     value: "{disabled-solid-light-static-background-color}"
-  disabled-light-static-scope-content-color:
+  scope-content-color-disabled-light-static:
     value: "{disabled-solid-light-static-content-color}"

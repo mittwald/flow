@@ -8,15 +8,15 @@ illustrated-message:
 
   content-color:
     value: "{heading.color}"
-  danger-content-color:
+  content-color-danger:
     value: "{danger.color.strong.200}"
-  unavailable-content-color:
+  content-color-unavailable:
     value: "{unavailable.color.strong.100}"
-  dark-content-color:
+  content-color-dark:
     value: "{dark-plain-content-color}"
-  light-content-color:
+  content-color-light:
     value: "{light-plain-content-color}"
-  dark-static-content-color:
+  content-color-dark-static:
     value: "{dark-static-plain-content-color}"
-  light-static-content-color:
+  content-color-light-static:
     value: "{light-static-plain-content-color}"

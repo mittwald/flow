@@ -12,6 +12,7 @@ export class RemoteFieldErrorElement extends FlowRemoteElement<RemoteFieldErrorE
   static override get remoteProperties() {
     return {
       className: {},
+      color: {},
       dir: {},
       elementType: {},
       hidden: {},

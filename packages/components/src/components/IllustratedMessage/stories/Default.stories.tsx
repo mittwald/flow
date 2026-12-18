@@ -72,7 +72,6 @@ export const WithProgressBar: Story = {
         maxValue={1000}
         minValue={0}
         formatOptions={{ style: "unit", unit: "gigabyte" }}
-        {...props}
       >
         <Label>Storage</Label>
       </ProgressBar>

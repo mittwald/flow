@@ -6,5 +6,21 @@ rating:
       value: "{size-rem.xs}"
   star-color:
     value: "{content.color.100}"
+  star-color-dark:
+    value: "{dark.color.quiet.300}"
+  star-color-light:
+    value: "{light.color.quiet.300}"
+  star-color-dark-static:
+    value: "{dark-static.color.quiet.300}"
+  star-color-light-static:
+    value: "{light-static.color.quiet.300}"
   star-filled-color:
     value: "{primary.color.strong.100}"
+  star-filled-color-dark:
+    value: "{dark-plain-content-color}"
+  star-filled-color-light:
+    value: "{light-plain-content-color}"
+  star-filled-color-dark-static:
+    value: "{dark-static-plain-content-color}"
+  star-filled-color-light-static:
+    value: "{light-static-plain-content-color}"

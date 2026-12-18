@@ -8,6 +8,14 @@ donut-chart:
   # The value is the highlight (#3739)
   value-color:
     value: "{text.highlight-color.default}"
+  value-color-dark:
+    value: "{dark-plain-content-color}"
+  value-color-light:
+    value: "{light-plain-content-color}"
+  value-color-dark-static:
+    value: "{dark-static-plain-content-color}"
+  value-color-light-static:
+    value: "{light-static-plain-content-color}"
   spacing-y:
     value: "{size-rem.s}"
   spacing-x:
@@ -20,17 +28,17 @@ donut-chart:
       value: "{size-px.xl}"
 
   # Info
-  info-fill-background-color:
+  fill-background-color-info:
     value: "{info-solid-background-color.default}"
 
   # Success
-  success-fill-background-color:
+  fill-background-color-success:
     value: "{success-solid-background-color.default}"
 
   # Warning
-  warning-fill-background-color:
+  fill-background-color-warning:
     value: "{warning-solid-background-color.default}"
 
   # Danger
-  danger-fill-background-color:
+  fill-background-color-danger:
     value: "{danger-solid-background-color.default}"

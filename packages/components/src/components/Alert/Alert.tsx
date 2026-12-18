@@ -3,7 +3,7 @@ import type { FlowComponentProps } from "@/lib/componentFactory/flowComponent";
 import { flowComponent } from "@/lib/componentFactory/flowComponent";
 import type { PropsContext } from "@/lib/propsContext";
 import { dynamic, PropsContextProvider } from "@/lib/propsContext";
-import { contentColored } from "@/lib/propsContext/contentColor";
+import { neutralSurfaceColored } from "@/lib/propsContext/contentColor";
 import type { PropsWithStatus } from "@/lib/types/props";
 import clsx from "clsx";
 import type { ComponentProps, PropsWithChildren } from "react";
@@ -30,17 +30,7 @@ export const Alert = flowComponent("Alert", (props) => {
     className,
   );
 
-  const contentColorProps = contentColored("dark");
-
-  const linkProps = { color: "dark" } as const;
-
-  const contentLinkProps: PropsContext = {
-    Link: linkProps,
-    Text: {
-      ...contentColorProps.Text,
-      Link: linkProps,
-    },
-  };
+  const contentColorProps = neutralSurfaceColored;
 
   const actionsPropsContext = {
     Button: {
@@ -55,7 +45,6 @@ export const Alert = flowComponent("Alert", (props) => {
 
   const propsContext: PropsContext = {
     ...contentColorProps,
-    ...contentLinkProps,
     Heading: {
       ...contentColorProps,
       className: styles.heading,
@@ -70,7 +59,6 @@ export const Alert = flowComponent("Alert", (props) => {
     },
     Content: {
       ...contentColorProps,
-      ...contentLinkProps,
       className: styles.content,
       ...actionsPropsContext,
     },

@@ -15,6 +15,7 @@ import { IconHide, IconShow } from "@/components/Icon/components/icons";
 import clsx from "clsx";
 import { useLocalizedStringFormatter } from "@/components/TranslationProvider";
 import { UiComponentTunnelExit } from "@/components/UiComponentTunnel/UiComponentTunnelExit";
+import type { AlphaColor } from "@/lib/types/props";
 
 export interface TextFieldProps
   extends
@@ -23,6 +24,13 @@ export interface TextFieldProps
     FlowComponentProps<HTMLInputElement> {
   /** Whether a character count should be displayed inside the field description. */
   showCharacterCount?: boolean;
+  /**
+   * The color of the surface the field sits on. Colors the label and the
+   * description; the field keeps its own surface.
+   *
+   * @default "default"
+   */
+  color?: "default" | AlphaColor;
 }
 
 /** @flr-generate all */
@@ -36,6 +44,7 @@ export const TextField = flowComponent("TextField", (props) => {
     type: typeFromProps,
     children,
     onChange,
+    color: ignoredColor,
     ...rest
   } = useControlledHostValueProps(props, "");
 

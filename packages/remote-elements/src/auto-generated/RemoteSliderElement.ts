@@ -16,6 +16,7 @@ export class RemoteSliderElement extends FlowRemoteElement<RemoteSliderElementPr
       "aria-label": {},
       "aria-labelledby": {},
       className: {},
+      color: {},
       defaultValue: {},
       dir: {},
       formatOptions: {},

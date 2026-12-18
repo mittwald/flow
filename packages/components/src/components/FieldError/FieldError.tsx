@@ -15,6 +15,7 @@ import { Heading } from "@/components/Heading";
 import { FieldErrorRenderedContext } from "@/lib/hooks/fieldErrorRenderedContext";
 import { useObjectRef } from "react-aria";
 import { useSkeletonMode } from "@/components/SkeletonMode/skeletonModeContext";
+import type { AlphaColor } from "@/lib/types/props";
 
 export interface FieldErrorProps
   extends
@@ -24,6 +25,13 @@ export interface FieldErrorProps
   isFallback?: boolean;
   /** @internal */
   renderAlert?: boolean;
+  /**
+   * The color of the surface the error sits on. A colored error shows in the
+   * surface's content color instead of the danger color.
+   *
+   * @default "default"
+   */
+  color?: "default" | AlphaColor;
 }
 
 /** @flr-generate all */
@@ -34,6 +42,7 @@ export const FieldError = flowComponent("FieldError", (props) => {
     ref,
     isFallback: ignoredIsFallback,
     renderAlert,
+    color,
     ...rest
   } = props;
 
@@ -100,7 +109,9 @@ export const FieldError = flowComponent("FieldError", (props) => {
                 <Heading>{validationErrors}</Heading>
               </Alert>
             ) : (
-              <AlertText status="danger">{validationErrors}</AlertText>
+              <AlertText status="danger" color={color}>
+                {validationErrors}
+              </AlertText>
             );
           }}
         </Aria.FieldError>

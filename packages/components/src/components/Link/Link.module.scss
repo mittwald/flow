@@ -87,7 +87,7 @@
   /* AlertText Colors */
   @mixin status($status) {
     &:has(.alertText[class*="#{$status}"]) {
-      color: var(--alert-text--#{$status}-color);
+      color: var(--alert-text--color-#{$status});
     }
   }
 

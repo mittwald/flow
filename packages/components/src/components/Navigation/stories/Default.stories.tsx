@@ -13,13 +13,26 @@ import { ItemAction } from "@/components/ItemAction";
 import Label from "@/components/Label";
 import { Badge } from "@/components/Badge";
 import { CounterBadge } from "@/components/CounterBadge";
+import { alphaColors } from "@/lib/types/props";
+import { StoryBackground } from "@/lib/dev/StoryBackground";
 
 const meta: Meta<typeof Navigation> = {
   title: "Navigation/Navigation",
   component: Navigation,
-  parameters: {
-    controls: { disable: true },
+  args: { color: "default" },
+  argTypes: {
+    color: { control: "inline-radio", options: ["default", ...alphaColors] },
   },
+  parameters: {
+    controls: { include: ["color"] },
+  },
+  decorators: [
+    (Story, context) => (
+      <StoryBackground color={context.args.color} theme={context.globals.theme}>
+        <Story />
+      </StoryBackground>
+    ),
+  ],
 };
 
 export default meta;

@@ -9,6 +9,7 @@ import type {
   DataKeyValue,
 } from "@/components/CartesianChart/types";
 import { useDesignTokens } from "@/lib/theming";
+import { type AlphaColor, isAlphaColor } from "@/lib/types/props";
 
 export type XAxisProps<
   TData extends ChartDataValue = ChartDataValue,
@@ -32,6 +33,8 @@ export type XAxisProps<
     children?: never;
     dataKey?: TDataKey;
     tickFormatter?: (value: TDataKeyValue, index: number) => string;
+    /** The color of the surface the axis sits on. @default "default" */
+    color?: "default" | AlphaColor;
   };
 
 /**
@@ -45,9 +48,10 @@ export type XAxisProps<
  * @flr-ignore-props tickFormatter
  */
 export const XAxis = flowComponent("XAxis", (props) => {
-  const { type = "auto", ...rest } = props;
+  const { type = "auto", color, ...rest } = props;
 
   const tokens = useDesignTokens();
+  const alphaColor = color && isAlphaColor(color) ? color : undefined;
 
   return (
     <Recharts.XAxis
@@ -55,8 +59,13 @@ export const XAxis = flowComponent("XAxis", (props) => {
       type={type}
       fontSize={tokens.axis["font-size"].value}
       tick={{
-        fill: tokens.axis["color"].value,
+        fill: tokens.axis[
+          alphaColor ? (`color-${alphaColor}` as const) : "color"
+        ].value,
       }}
+      stroke={
+        alphaColor ? tokens.axis[`line-color-${alphaColor}`].value : undefined
+      }
       tickMargin={parseInt(tokens.axis.spacing.value)}
       tickSize={parseInt(tokens.axis["tick-size"].value)}
     />

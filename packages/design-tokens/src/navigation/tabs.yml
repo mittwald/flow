@@ -33,3 +33,19 @@ tabs:
       value: "{font-weight.bold}"
   spacing:
     value: "{size-rem.s}"
+
+  # dark
+  content-color-dark:
+    value: "{text.color-dark}"
+
+  # light
+  content-color-light:
+    value: "{text.color-light}"
+
+  # dark-static
+  content-color-dark-static:
+    value: "{text.color-dark-static}"
+
+  # light-static
+  content-color-light-static:
+    value: "{text.color-light-static}"

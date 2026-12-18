@@ -328,9 +328,9 @@
         padding-block: var(--button--padding-s-y);
         padding-inline: var(--button--padding-s-x);
         background-color: var(
-          --button--secondary-soft-background-color--default
+          --button--soft-background-color-secondary--default
         );
-        color: var(--button--secondary-soft-content-color--default);
+        color: var(--button--soft-content-color-secondary--default);
         font-family: var(--font-family--default);
         font-size: var(--button--font-size-s);
         font-weight: var(--font-weight--bold);
@@ -341,13 +341,13 @@
 
         &:hover {
           background-color: var(
-            --button--secondary-soft-background-color--hover
+            --button--soft-background-color-secondary--hover
           );
         }
 
         &:active {
           background-color: var(
-            --button--secondary-soft-background-color--pressed
+            --button--soft-background-color-secondary--pressed
           );
         }
       }

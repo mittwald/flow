@@ -14,8 +14,8 @@
 
   @mixin color($color) {
     &:where(.#{$color}) {
-      color: var(--inline-code--#{$color}-content-color);
-      background-color: var(--inline-code--#{$color}-background-color);
+      color: var(--inline-code--content-color-#{$color});
+      background-color: var(--inline-code--background-color-#{$color});
     }
   }
 

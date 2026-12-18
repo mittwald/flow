@@ -6,3 +6,27 @@ choice:
       value: "{primary.color.strong.200}"
     disabled:
       value: "{disabled.color.content.100}"
+  icon-color-dark:
+    value: "{dark.color.strong.300}"
+  icon-color-light:
+    value: "{light.color.strong.300}"
+  icon-color-dark-static:
+    value: "{dark-static.color.strong.300}"
+  icon-color-light-static:
+    value: "{light-static.color.strong.300}"
+  icon-color-selected-dark:
+    value: "{dark-plain-content-color}"
+  icon-color-selected-light:
+    value: "{light-plain-content-color}"
+  icon-color-selected-dark-static:
+    value: "{dark-static-plain-content-color}"
+  icon-color-selected-light-static:
+    value: "{light-static-plain-content-color}"
+  content-color-dark:
+    value: "{dark.color.strong.300}"
+  content-color-light:
+    value: "{light.color.strong.300}"
+  content-color-dark-static:
+    value: "{dark-static.color.strong.300}"
+  content-color-light-static:
+    value: "{light-static.color.strong.300}"

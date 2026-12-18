@@ -27,7 +27,7 @@ breadcrumb:
     pressed:
       value: "{link.color-dark.pressed}"
     current:
-      value: "{text.highlight-color.dark}"
+      value: "{text.highlight-color-dark}"
 
   # Light
   color-light:
@@ -38,7 +38,7 @@ breadcrumb:
     pressed:
       value: "{link.color-light.pressed}"
     current:
-      value: "{text.highlight-color.light}"
+      value: "{text.highlight-color-light}"
 
   # Dark Static
   color-dark-static:
@@ -49,7 +49,7 @@ breadcrumb:
     pressed:
       value: "{link.color-dark-static.pressed}"
     current:
-      value: "{text.highlight-color.dark-static}"
+      value: "{text.highlight-color-dark-static}"
 
   # Light Static
   color-light-static:
@@ -60,4 +60,4 @@ breadcrumb:
     pressed:
       value: "{link.color-light-static.pressed}"
     current:
-      value: "{text.highlight-color.light-static}"
+      value: "{text.highlight-color-light-static}"

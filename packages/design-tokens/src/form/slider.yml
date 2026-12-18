@@ -4,6 +4,14 @@ slider:
       value: "{neutral.color.strong.300}"
     disabled:
       value: "{disabled-plain-content-color}"
+  color-dark:
+    value: "{dark-plain-content-color}"
+  color-light:
+    value: "{light-plain-content-color}"
+  color-dark-static:
+    value: "{dark-static-plain-content-color}"
+  color-light-static:
+    value: "{light-static-plain-content-color}"
   spacing-x:
     value: "{size-rem.s}"
   spacing-y:
@@ -13,6 +21,14 @@ slider:
   # The value is bold, so it takes the highlight (#3739)
   value-color:
     value: "{text.highlight-color.default}"
+  value-color-dark:
+    value: "{text.highlight-color-dark}"
+  value-color-light:
+    value: "{text.highlight-color-light}"
+  value-color-dark-static:
+    value: "{text.highlight-color-dark-static}"
+  value-color-light-static:
+    value: "{text.highlight-color-light-static}"
 
   # Track
   track-color:
@@ -20,6 +36,14 @@ slider:
       value: "{form-control.background-color.default}"
     disabled:
       value: "{form-control.background-color.disabled}"
+  track-color-dark:
+    value: "{dark.color.quiet.100}"
+  track-color-light:
+    value: "{light.color.quiet.100}"
+  track-color-dark-static:
+    value: "{dark-static.color.quiet.100}"
+  track-color-light-static:
+    value: "{light-static.color.quiet.100}"
   track-height:
     value: "{size-px.s}"
   track-border-width:
@@ -31,6 +55,14 @@ slider:
       value: "{form-control.border-color.default}"
     disabled:
       value: "{form-control.border-color.disabled}"
+  track-border-color-dark:
+    value: "{dark.color.quiet.300}"
+  track-border-color-light:
+    value: "{light.color.quiet.300}"
+  track-border-color-dark-static:
+    value: "{dark-static.color.quiet.300}"
+  track-border-color-light-static:
+    value: "{light-static.color.quiet.300}"
   corner-radius:
     value: "{corner-radius.s}"
 
@@ -41,6 +73,14 @@ slider:
     value: "{size-rem.l}"
   handle-fill-color:
     value: "{elevation.color.100}"
+  handle-fill-color-dark:
+    value: "{light-plain-content-color}"
+  handle-fill-color-light:
+    value: "{dark-plain-content-color}"
+  handle-fill-color-dark-static:
+    value: "{light-static-plain-content-color}"
+  handle-fill-color-light-static:
+    value: "{dark-static-plain-content-color}"
   handle-border-width:
     value: "{border-width.300}"
 

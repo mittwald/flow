@@ -16,6 +16,7 @@ export class RemoteSeparatorElement extends FlowRemoteElement<RemoteSeparatorEle
       "aria-label": {},
       "aria-labelledby": {},
       className: {},
+      color: {},
       dir: {},
       elementType: {},
       hidden: {},

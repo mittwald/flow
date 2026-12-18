@@ -10,6 +10,7 @@ import type {
 } from "@/components/CartesianChart/types";
 import { useCartesianChartContext } from "@/components/CartesianChart/context";
 import { useDesignTokens } from "@/lib/theming";
+import { type AlphaColor, isAlphaColor } from "@/lib/types/props";
 import { useTickLabelWidth } from "@/components/CartesianChart/hooks/useTickLabelWidth";
 
 export type YAxisProps<
@@ -40,6 +41,8 @@ export type YAxisProps<
      * plot areas of synchronized charts.
      */
     width?: number | "auto";
+    /** The color of the surface the axis sits on. @default "default" */
+    color?: "default" | AlphaColor;
   };
 
 /**
@@ -53,7 +56,8 @@ export type YAxisProps<
  * @flr-ignore-props tickFormatter
  */
 export const YAxis = flowComponent("YAxis", (props) => {
-  const { domain, type = "auto", width, ...rest } = props;
+  const { domain, type = "auto", width, color, ...rest } = props;
+  const alphaColor = color && isAlphaColor(color) ? color : undefined;
 
   const tokens = useDesignTokens();
   const { layout } = useCartesianChartContext();
@@ -66,7 +70,8 @@ export const YAxis = flowComponent("YAxis", (props) => {
 
   const tickMargin = parseInt(tokens.axis.spacing.value);
   const tickSize = parseInt(tokens.axis["tick-size"].value);
-  const tickFill = tokens.axis["color"].value;
+  const tickFill =
+    tokens.axis[alphaColor ? (`color-${alphaColor}` as const) : "color"].value;
 
   /*
    * Recharts' own `"auto"` stays in charge until the labels are measured, so
@@ -107,6 +112,9 @@ export const YAxis = flowComponent("YAxis", (props) => {
       width={isAutoWidth ? autoWidth : width}
       fontSize={tokens.axis["font-size"].value}
       tick={isAutoWidth ? measuredTick : { fill: tickFill }}
+      stroke={
+        alphaColor ? tokens.axis[`line-color-${alphaColor}`].value : undefined
+      }
       tickMargin={tickMargin}
       tickSize={tickSize}
     />

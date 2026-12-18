@@ -82,8 +82,8 @@ test("backgroundNameFor swaps the content part of the last segment", () => {
     "primary-solid-background-color",
   );
   assert.equal(
-    backgroundNameFor("badge.blue-scope-content-color"),
-    "badge.blue-scope-background-color",
+    backgroundNameFor("badge.scope-content-color-blue"),
+    "badge.scope-background-color-blue",
   );
   assert.equal(
     backgroundNameFor("decorative.teal-content-accent-color"),
@@ -112,7 +112,7 @@ test("backdropFor reads the dark/light context from the name", () => {
   assert.equal(backdropFor("dark-soft-content-color"), "surface");
   assert.equal(backdropFor("light-soft-content-color"), "inverse-surface");
   assert.equal(backdropFor("link.color-light-static"), "black");
-  assert.equal(backdropFor("button.dark-static-plain-content-color"), "white");
+  assert.equal(backdropFor("button.plain-content-color-dark-static"), "white");
 });
 
 test("findPairs pairs states and falls back to default", () => {
@@ -253,11 +253,11 @@ test("findSurfaceChecks rates AccentBox content on its colored backgrounds", () 
     "elevation.color.100",
     "accent-box.background-color-blue",
     "accent-box.background-color-gradient-navy",
-    "text.color.dark",
+    "text.color-dark",
   ]);
   assert.deepEqual(
     checks
-      .filter((c) => c.content === "text.color.dark")
+      .filter((c) => c.content === "text.color-dark")
       .map((c) => c.background),
     [
       "(surface)",
@@ -275,11 +275,11 @@ test("auditTheme rates content on a gradient by its least contrasting stop", () 
       "accent-box.background-color-gradient-navy",
       "linear-gradient(to top right, #FFFFFF 0%, #606060 100%)",
     ],
-    ["text.color.dark", "#000000"],
+    ["text.color-dark", "#000000"],
   ]);
   const onGradient = auditTheme(tokens, "light").find(
     (r) =>
-      r.content === "text.color.dark" &&
+      r.content === "text.color-dark" &&
       r.background === "accent-box.background-color-gradient-navy",
   );
   assert.equal(onGradient?.colors?.background, "#606060");
