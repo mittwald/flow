@@ -13,7 +13,7 @@ import { ColumnLayout } from "@/components/ColumnLayout";
 import { Content } from "@/components/Content";
 
 const meta: Meta<typeof SkeletonMode> = {
-  title: "Content/SkeletonMode",
+  title: "Utilities/SkeletonMode",
   component: SkeletonMode,
   args: {
     isEnabled: true,

@@ -78,7 +78,7 @@ const ScopeContent = () => (
 );
 
 const meta: Meta<typeof ThemeScope> = {
-  title: "Structure/ThemeScope",
+  title: "Utilities/ThemeScope",
   component: ThemeScope,
   args: { theme: "dark" },
   argTypes: {
