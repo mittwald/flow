@@ -926,6 +926,7 @@ test.skipIf(crossVersion({ below: listComparableFrom })).each(testEnvironments)(
       Initials,
       Heading,
       Button,
+      CopyButton,
       ContextMenu,
       MenuItem,
       Text,
@@ -961,6 +962,7 @@ test.skipIf(crossVersion({ below: listComparableFrom })).each(testEnvironments)(
                   <Button variant="soft" color="secondary">
                     Verify
                   </Button>
+                  <CopyButton text={i.name} />
                 </Heading>
                 <Text>{i.role}</Text>
                 <ContextMenu>
