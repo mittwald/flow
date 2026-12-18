@@ -9,8 +9,17 @@ import {
   WizardStepList as AriaWizardStepList,
 } from "react-aria-components/Wizard";
 import { IconCheck } from "@/components/Icon/components/icons";
+import { useLocalizedStringFormatter } from "@/components/TranslationProvider";
+import { VisuallyHidden } from "react-aria";
+import locales from "../../locales/*.locale.json";
 import clsx from "clsx";
-import { useLayoutEffect, useRef, useState, type RefObject } from "react";
+import {
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type RefObject,
+} from "react";
 import styles from "../../Wizard.module.scss";
 
 /**
@@ -100,6 +109,8 @@ export const WizardStepListContent = flowComponent(
       "aria-label": ariaLabel,
     } = props;
 
+    const stringFormatter = useLocalizedStringFormatter(locales, "Wizard");
+    const idPrefix = useId();
     const listRef = useRef<HTMLDivElement>(null);
     const isCondensed = useIsCondensed(listRef, [
       steps.map((step) => `${step.id}:${step.title}`).join("\n"),
@@ -125,26 +136,55 @@ export const WizardStepListContent = flowComponent(
           aria-label={ariaLabel}
           className={clsx(styles.stepList, isCondensed && styles.condensed)}
         >
-          {steps.map((step) => (
-            <AriaWizardStep
-              key={step.id}
-              id={step.id}
-              className={styles.stepListItem}
-            >
-              {({ stepNumber, isCompleted, isCurrent }) => (
-                <>
-                  <span className={styles.stepNumber} aria-hidden>
-                    {isCompleted && !isCurrent ? (
-                      <IconCheck size="s" />
-                    ) : (
-                      stepNumber
+          {steps.map((step, index) => {
+            const stateId = `${idPrefix}-${index}-state`;
+            const titleId = `${idPrefix}-${index}-title`;
+            const isCurrent = step.id === currentStep;
+            const isCompleted = completedSteps.includes(step.id);
+            /*
+             * react-aria announces the state in English only. An aria-label
+             * suppresses its text, and aria-labelledby, which wins over the
+             * label, names the step with Flow's own.
+             */
+            const labelProps = isCurrent
+              ? {}
+              : {
+                  "aria-label": step.title,
+                  "aria-labelledby": `${stateId} ${titleId}`,
+                };
+            return (
+              <AriaWizardStep
+                key={step.id}
+                id={step.id}
+                className={styles.stepListItem}
+                {...labelProps}
+              >
+                {({ stepNumber }) => (
+                  <>
+                    {!isCurrent && (
+                      <VisuallyHidden elementType="span" id={stateId}>
+                        {stringFormatter.format(
+                          isCompleted
+                            ? "stepList.completed"
+                            : "stepList.notCompleted",
+                        )}
+                      </VisuallyHidden>
                     )}
-                  </span>
-                  <span className={styles.stepListItemTitle}>{step.title}</span>
-                </>
-              )}
-            </AriaWizardStep>
-          ))}
+                    <span className={styles.stepNumber} aria-hidden>
+                      {isCompleted && !isCurrent ? (
+                        <IconCheck size="s" />
+                      ) : (
+                        stepNumber
+                      )}
+                    </span>
+                    <span id={titleId} className={styles.stepListItemTitle}>
+                      {step.title}
+                    </span>
+                  </>
+                )}
+              </AriaWizardStep>
+            );
+          })}
         </AriaWizardStepList>
       </AriaWizard>
     );

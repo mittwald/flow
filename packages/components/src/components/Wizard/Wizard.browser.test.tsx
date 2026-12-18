@@ -15,6 +15,7 @@ import {
 } from "@/components/Wizard";
 import { Field, Form, SubmitButton } from "@/integrations/react-hook-form";
 import { use, useState, type FC } from "react";
+import { I18nProvider } from "react-aria";
 import { useForm } from "react-hook-form";
 import { render } from "vitest-browser-react";
 import { page, userEvent } from "vitest/browser";
@@ -248,6 +249,37 @@ test("with a step list, the step title is only there for screen readers", async 
   await screen.rerender(<App withStepList />);
   await expect.element(title).toHaveClass(styles.stepTitleHidden);
   await expect.element(title).toHaveAccessibleName("Crew");
+});
+
+test("the step list names each step's state in the user's language", async () => {
+  await render(
+    <I18nProvider locale="de-DE">
+      <Wizard>
+        <WizardStepList aria-label="Schritte" />
+        <WizardStep id="crew">
+          <WizardStepTitle>Crew</WizardStepTitle>
+          {next}
+        </WizardStep>
+        <WizardStep id="cargo">
+          <WizardStepTitle>Cargo</WizardStepTitle>
+        </WizardStep>
+        <WizardStep id="launch">
+          <WizardStepTitle>Launch</WizardStepTitle>
+        </WizardStep>
+      </Wizard>
+    </I18nProvider>,
+  );
+  await page.getByRole("button", { name: "Next" }).click();
+
+  const steps = page.getByRole("tablist").getByRole("tab");
+  await expect.element(steps.nth(0)).toHaveAccessibleName("Abgeschlossen Crew");
+  await expect.element(steps.nth(1)).toHaveAccessibleName("Cargo");
+  await expect
+    .element(steps.nth(2))
+    .toHaveAccessibleName("Nicht abgeschlossen Launch");
+  await expect
+    .element(page.getByRole("tablist"))
+    .not.toHaveTextContent(/Completed/);
 });
 
 test("a step with preventReturn cannot be returned to, nor any step before it", async () => {
