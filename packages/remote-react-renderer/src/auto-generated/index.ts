@@ -38,6 +38,7 @@ import { Combine as Combine } from "@mittwald/flow-react-components";
 import { ComboBox as ComboBox } from "@mittwald/flow-react-components";
 import { ComponentPropsContextProvider as ComponentPropsContextProvider } from "@mittwald/flow-react-components";
 import { Content as Content } from "@mittwald/flow-react-components";
+import { ContentColorScope as ContentColorScope } from "@mittwald/flow-react-components";
 import { ContextMenu as ContextMenu } from "@mittwald/flow-react-components";
 import { ContextMenuContent as ContextMenuContent } from "@mittwald/flow-react-components";
 import { ContextMenuSection as ContextMenuSection } from "@mittwald/flow-react-components";
@@ -225,6 +226,10 @@ export const flowComponents = {
     ComponentPropsContextProvider,
   ),
   "flr-content": createFlowRemoteComponentRenderer("Content", Content),
+  "flr-content-color-scope": createFlowRemoteComponentRenderer(
+    "ContentColorScope",
+    ContentColorScope,
+  ),
   "flr-context-menu": createFlowRemoteComponentRenderer(
     "ContextMenu",
     ContextMenu,

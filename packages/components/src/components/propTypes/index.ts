@@ -4,6 +4,7 @@ import type { ButtonProps } from "@/components/Button";
 import type { IconProps } from "@/components/Icon";
 import type { LabelProps } from "@/components/Label";
 import type { ContentProps } from "@/components/Content";
+import type { ContentColorScopeProps } from "@/components/ContentColorScope";
 import type { LayoutCardProps } from "@/components/LayoutCard";
 import type { LinkProps } from "@/components/Link";
 import type { LegendProps } from "@/components/Legend";
@@ -178,6 +179,7 @@ export interface FlowComponentPropsTypes {
   ColumnLayout: ColumnLayoutProps;
   ComboBox: ComboBoxProps;
   Content: ContentProps;
+  ContentColorScope: ContentColorScopeProps;
   ContextMenu: ContextMenuProps;
   ContextMenuSection: ContextMenuSectionProps;
   ContextMenuTrigger: ContextMenuTriggerProps;
@@ -313,6 +315,7 @@ const propsContextSupportingComponentsMap: Record<
   ColumnLayout: true,
   ComboBox: true,
   Content: true,
+  ContentColorScope: true,
   ContextMenu: true,
   ContextMenuSection: true,
   ContextMenuTrigger: true,

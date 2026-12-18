@@ -37,6 +37,7 @@ export * from "./Combine";
 export * from "./ComboBox";
 export * from "./ComponentPropsContextProvider";
 export * from "./Content";
+export * from "./ContentColorScope";
 export * from "./ContextMenu";
 export * from "./ContextMenuContent";
 export * from "./ContextMenuSection";

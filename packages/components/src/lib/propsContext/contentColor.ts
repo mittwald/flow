@@ -48,3 +48,33 @@ export const contentColored = (color: AlphaColor): PropsContext => {
 };
 
 export default contentColored;
+
+const scopeCache = new Map<AlphaColor, PropsContext>();
+
+const createContentColorScope = (color: AlphaColor): PropsContext => {
+  const colored = contentColored(color);
+  const link = { color } as const;
+
+  const entries: PropsContext = {
+    ...colored,
+    Link: link,
+    Text: { ...colored.Text, Link: link, color },
+    Heading: { ...colored, color },
+  };
+
+  return { ...entries, Content: entries };
+};
+
+/**
+ * Props context entries that put everything on a colored surface in `color`:
+ * text, headings and links, plus the neutral content of `contentColored`.
+ * Cached per color, so the props context stays referentially stable.
+ */
+export const contentColorScope = (color: AlphaColor): PropsContext => {
+  let entries = scopeCache.get(color);
+  if (!entries) {
+    entries = createContentColorScope(color);
+    scopeCache.set(color, entries);
+  }
+  return entries;
+};

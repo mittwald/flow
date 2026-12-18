@@ -37,6 +37,7 @@ export * from "./RemoteCombineElement";
 export * from "./RemoteComboBoxElement";
 export * from "./RemoteComponentPropsContextProviderElement";
 export * from "./RemoteContentElement";
+export * from "./RemoteContentColorScopeElement";
 export * from "./RemoteContextMenuElement";
 export * from "./RemoteContextMenuContentElement";
 export * from "./RemoteContextMenuSectionElement";
