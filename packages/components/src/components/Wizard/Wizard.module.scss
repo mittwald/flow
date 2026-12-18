@@ -62,6 +62,11 @@
 
 .stepNavigation {
   margin-block-end: var(--size-px--m);
+
+  /* Asks for no minimum width, so a parent that grows to its min-content
+     stays narrow and the list condenses; it still asks for its full width. */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 /* stylelint-disable selector-max-type -- consumer form, no class */

@@ -87,6 +87,27 @@ test.skipIf(crossVersion({ below: wizardSince })).each(testEnvironments)(
             <WizardStepTitle>Launch</WizardStepTitle>
           </WizardStep>
         </Wizard>
+        {/* A flex item grows to its content; the list condenses anyway. */}
+        <Flex>
+          <Wizard>
+            <WizardStepList aria-label="Configuration steps" />
+            <WizardStep id="hosting">
+              <WizardStepTitle>Choose a hosting plan</WizardStepTitle>
+            </WizardStep>
+            <WizardStep id="resources">
+              <WizardStepTitle>Configure the resources</WizardStepTitle>
+            </WizardStep>
+            <WizardStep id="domains">
+              <WizardStepTitle>Connect your domains</WizardStepTitle>
+            </WizardStep>
+            <WizardStep id="mailboxes">
+              <WizardStepTitle>Set up the mailboxes</WizardStepTitle>
+            </WizardStep>
+            <WizardStep id="summary">
+              <WizardStepTitle>Review your order</WizardStepTitle>
+            </WizardStep>
+          </Wizard>
+        </Flex>
       </Flex>,
     );
 
