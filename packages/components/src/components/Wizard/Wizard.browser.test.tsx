@@ -282,6 +282,58 @@ test("the step list names each step's state in the user's language", async () =>
     .not.toHaveTextContent(/Completed/);
 });
 
+test("a selectable step condensed to its number shows its title in a tooltip", async () => {
+  await render(
+    <div style={{ width: 240 }}>
+      <Wizard>
+        <WizardStepList aria-label="Steps" />
+        <WizardStep id="crew">
+          <WizardStepTitle>Assemble the crew</WizardStepTitle>
+          {next}
+        </WizardStep>
+        <WizardStep id="cargo">
+          <WizardStepTitle>Load the cargo</WizardStepTitle>
+        </WizardStep>
+        <WizardStep id="launch">
+          <WizardStepTitle>Launch the rocket</WizardStepTitle>
+        </WizardStep>
+      </Wizard>
+    </div>,
+  );
+  await page.getByRole("button", { name: "Next" }).click();
+  const steps = page.getByRole("tablist").getByRole("tab");
+
+  await userEvent.hover(steps.nth(0));
+  await expect
+    .element(page.getByRole("tooltip"))
+    .toHaveTextContent("Assemble the crew");
+  await userEvent.unhover(steps.nth(0));
+  await expect.element(page.getByRole("tooltip")).not.toBeInTheDocument();
+
+  (steps.nth(1).element() as HTMLElement).focus();
+  await userEvent.keyboard("{ArrowLeft}");
+  await expect.element(steps.nth(0)).toHaveFocus();
+  await expect.element(heading("Load the cargo")).toBeInTheDocument();
+  await expect
+    .element(page.getByRole("tooltip"))
+    .toHaveTextContent("Assemble the crew");
+  await userEvent.keyboard("{Escape}");
+  await expect.element(page.getByRole("tooltip")).not.toBeInTheDocument();
+  (steps.nth(0).element() as HTMLElement).blur();
+
+  // The current step keeps its title; a step not reached yet cannot be selected.
+  for (const index of [1, 2]) {
+    await userEvent.hover(steps.nth(index));
+    await new Promise((resolve) => setTimeout(resolve, 600));
+    await expect.element(page.getByRole("tooltip")).not.toBeInTheDocument();
+  }
+
+  await expect
+    .element(steps.nth(0))
+    .toHaveAccessibleName("Completed Assemble the crew");
+  await expect.element(steps.nth(0)).not.toHaveAttribute("aria-describedby");
+});
+
 test("a step with preventReturn cannot be returned to, nor any step before it", async () => {
   await render(
     <Wizard>

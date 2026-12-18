@@ -10,14 +10,19 @@ import {
 } from "react-aria-components/Wizard";
 import { IconCheck } from "@/components/Icon/components/icons";
 import { useLocalizedStringFormatter } from "@/components/TranslationProvider";
+import Tooltip from "@/components/Tooltip";
 import { VisuallyHidden } from "react-aria";
+import { TooltipTriggerStateContext } from "react-aria-components";
+import { useTooltipTriggerState } from "react-stately";
 import locales from "../../locales/*.locale.json";
 import clsx from "clsx";
 import {
+  useEffect,
   useId,
   useLayoutEffect,
   useRef,
   useState,
+  type ReactNode,
   type RefObject,
 } from "react";
 import styles from "../../Wizard.module.scss";
@@ -65,6 +70,62 @@ const useIsCondensed = (
   }, dependencies);
 
   return isCondensed;
+};
+
+/**
+ * Shows the title of a selectable step condensed to its number, so a user sees
+ * where it leads. Visual only: the step is already named by its title, so the
+ * tooltip is not tied to it for assistive technology.
+ */
+const StepNumber = (props: {
+  number: ReactNode;
+  title: string;
+  hasTooltip: boolean;
+  isHovered: boolean;
+  isFocusVisible: boolean;
+}) => {
+  const { number, title, hasTooltip, isHovered, isFocusVisible } = props;
+  const ref = useRef<HTMLSpanElement>(null);
+  const state = useTooltipTriggerState({ delay: 400 });
+
+  useEffect(() => {
+    if (hasTooltip && isFocusVisible) {
+      state.open(true);
+    } else if (hasTooltip && isHovered) {
+      state.open();
+    } else {
+      state.close(true);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- state is stable
+  }, [hasTooltip, isHovered, isFocusVisible]);
+
+  useEffect(() => {
+    if (!state.isOpen) {
+      return;
+    }
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        state.close(true);
+      }
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [state, state.isOpen]);
+
+  return (
+    <>
+      <span ref={ref} className={styles.stepNumber} aria-hidden>
+        {number}
+      </span>
+      {hasTooltip && (
+        <TooltipTriggerStateContext.Provider value={state}>
+          <Tooltip triggerRef={ref} aria-hidden>
+            {title}
+          </Tooltip>
+        </TooltipTriggerStateContext.Provider>
+      )}
+    </>
+  );
 };
 
 export interface WizardStepListContentStep {
@@ -159,7 +220,7 @@ export const WizardStepListContent = flowComponent(
                 className={styles.stepListItem}
                 {...labelProps}
               >
-                {({ stepNumber }) => (
+                {({ stepNumber, isHovered, isFocusVisible }) => (
                   <>
                     {!isCurrent && (
                       <VisuallyHidden elementType="span" id={stateId}>
@@ -170,13 +231,23 @@ export const WizardStepListContent = flowComponent(
                         )}
                       </VisuallyHidden>
                     )}
-                    <span className={styles.stepNumber} aria-hidden>
-                      {isCompleted && !isCurrent ? (
-                        <IconCheck size="s" />
-                      ) : (
-                        stepNumber
-                      )}
-                    </span>
+                    <StepNumber
+                      number={
+                        isCompleted && !isCurrent ? (
+                          <IconCheck size="s" />
+                        ) : (
+                          stepNumber
+                        )
+                      }
+                      title={step.title}
+                      hasTooltip={
+                        isCondensed &&
+                        !isCurrent &&
+                        selectableSteps.includes(step.id)
+                      }
+                      isHovered={isHovered}
+                      isFocusVisible={isFocusVisible}
+                    />
                     <span id={titleId} className={styles.stepListItemTitle}>
                       {step.title}
                     </span>
