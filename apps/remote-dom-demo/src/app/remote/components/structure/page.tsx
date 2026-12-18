@@ -10,6 +10,7 @@ import {
   ColumnLayout,
   Combine,
   Content,
+  ContentColorScope,
   Flex,
   Heading,
   Initials,
@@ -141,6 +142,24 @@ export default function Page() {
             General
           </Text>
         </Combine>
+      </Section>
+
+      <Section>
+        <Heading level={3}>ContentColorScope</Heading>
+        <AccentBox backgroundColor="#1d1e5b" color="default">
+          <ContentColorScope color="light-static">
+            <Section>
+              <Heading level={4}>Maintenance planned</Heading>
+              <Text>
+                The scope sets the content color on a custom background.
+              </Text>
+              <Link href="#">Learn more</Link>
+              <Button variant="outline" color="secondary">
+                Hide
+              </Button>
+            </Section>
+          </ContentColorScope>
+        </AccentBox>
       </Section>
 
       <Section>

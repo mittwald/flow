@@ -141,6 +141,10 @@
     "level": "stable",
     "isNew": false
   },
+  "@mittwald/flow-react-components#ContentColorScope": {
+    "level": "beta",
+    "isNew": true
+  },
   "@mittwald/flow-react-components#ContextMenu": {
     "level": "stable",
     "isNew": false

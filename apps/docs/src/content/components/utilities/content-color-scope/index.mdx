@@ -1,0 +1,28 @@
+---
+component: ContentColorScope
+description:
+  Der ContentColorScope setzt die Content-Farbe für alle Components in einem
+  Bereich mit eigenem farbigem Hintergrund.
+---
+
+<LiveCodeEditor />
+
+---
+
+# Best Practices
+
+- Verwende den ContentColorScope für eigene Flächen mit farbigem Hintergrund.
+  Die Inhalte darin müssen dann nicht einzeln eingefärbt werden.
+- Nutze für Flow-Flächen die [AccentBox](/components/structure/accent-box). Sie
+  setzt die Content-Farbe auf ihren farbigen Hintergründen selbst.
+- Wähle `light` oder `dark`, wenn der Hintergrund mit dem Theme wechselt, und
+  `light-static` oder `dark-static`, wenn er in beiden Themes gleich bleibt.
+- Setze `color` an einer einzelnen Component, wenn sie von der Content-Farbe
+  abweichen soll. Eine explizite Farbe gewinnt immer.
+- Der ContentColorScope zeichnet selbst keinen Hintergrund und keine Abstände.
+
+---
+
+# Properties
+
+<PropertiesTables />
