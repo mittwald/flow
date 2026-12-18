@@ -34,18 +34,28 @@ export const useAriaAnnounceActionState = (
   }, [actionState]);
 };
 
+let pendingSuspenseCount = 0;
+let suspenseAnnounceTimeout: ReturnType<typeof setTimeout> | undefined;
+
 export const useAriaAnnounceSuspense = () => {
   const formatter = useLocalizedStringFormatter(locales, "AriaAnnounce");
 
   useEffect(() => {
-    const timeout = setTimeout(() => {
-      const isPendingText = formatter.format("suspense.isPending");
-      announce(isPendingText, "polite");
-    }, 750);
+    pendingSuspenseCount++;
+
+    if (pendingSuspenseCount === 1) {
+      suspenseAnnounceTimeout = setTimeout(() => {
+        announce(formatter.format("suspense.isPending"), "polite");
+      }, 750);
+    }
 
     return () => {
-      clearTimeout(timeout);
+      pendingSuspenseCount--;
+      if (pendingSuspenseCount === 0) {
+        clearTimeout(suspenseAnnounceTimeout);
+        suspenseAnnounceTimeout = undefined;
+      }
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- announce once per mount
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- announce once per loading phase
   }, []);
 };
