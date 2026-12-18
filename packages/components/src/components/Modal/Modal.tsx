@@ -3,8 +3,11 @@ import {
   type PropsWithChildren,
   type ReactNode,
   Suspense,
+  useCallback,
+  useContext,
   useId,
   useLayoutEffect,
+  useMemo,
   useState,
 } from "react";
 import styles from "./Modal.module.scss";
@@ -33,6 +36,10 @@ import { useLocalizedStringFormatter } from "@/components/TranslationProvider";
 import { useVirtualKeyboardVisible } from "@/lib/hooks/dom/useVirtualKeyboardVisible";
 import useSelector from "@/lib/mobx/useSelector";
 import locales from "./locales/*.locale.json";
+import {
+  modalStandInTitleContext,
+  modalTitleContext,
+} from "@/components/Modal/lib/titleContext";
 
 type SupportedOverlayProps = Pick<
   OverlayProps,
@@ -74,14 +81,15 @@ export interface ModalProps
   confirmOnClose?: boolean;
 }
 
-const TitleRegistration: FC<{ onMountChange: (isMounted: boolean) => void }> = (
-  props,
-) => {
+const TitleRegistration: FC<{
+  onMountChange: (isMounted: boolean, isStandIn: boolean) => void;
+}> = (props) => {
   const { onMountChange } = props;
+  const isStandIn = useContext(modalStandInTitleContext);
   useLayoutEffect(() => {
-    onMountChange(true);
-    return () => onMountChange(false);
-  }, [onMountChange]);
+    onMountChange(true, isStandIn);
+    return () => onMountChange(false, isStandIn);
+  }, [onMountChange, isStandIn]);
   return null;
 };
 
@@ -126,7 +134,15 @@ export const Modal = flowComponent("Modal", (props) => {
 
   const headingTitleId = useId();
   const illustratedMessageHeadingId = useId();
-  const [hasTitle, setHasTitle] = useState(false);
+  const [hasOwnTitle, setHasOwnTitle] = useState(false);
+  const [hasStandInTitle, setHasStandInTitle] = useState(false);
+  const hasTitle = hasOwnTitle || hasStandInTitle;
+  const onTitleMountChange = useCallback(
+    (isMounted: boolean, isStandIn: boolean) =>
+      (isStandIn ? setHasStandInTitle : setHasOwnTitle)(isMounted),
+    [],
+  );
+  const titleContextValue = useMemo(() => ({ hasOwnTitle }), [hasOwnTitle]);
 
   const closeButtonClassName = clsx(
     styles.closeButton,
@@ -139,7 +155,7 @@ export const Modal = flowComponent("Modal", (props) => {
       <DivView id={headingTitleId} className={styles.headerTitle}>
         {children}
       </DivView>
-      <TitleRegistration onMountChange={setHasTitle} />
+      <TitleRegistration onMountChange={onTitleMountChange} />
       <ClearPropsContext>
         <ClearPropsContextView>
           <Action closeModal={{ bypassConfirmation: true }}>
@@ -246,11 +262,13 @@ export const Modal = flowComponent("Modal", (props) => {
       {...overlayProps}
     >
       <PropsContextProvider props={propsContext}>
-        <Wrap if={offCanvas}>
-          <Suspense fallback={<OffCanvasSuspenseFallback />}>
-            {children}
-          </Suspense>
-        </Wrap>
+        <modalTitleContext.Provider value={titleContextValue}>
+          <Wrap if={offCanvas}>
+            <Suspense fallback={<OffCanvasSuspenseFallback />}>
+              {children}
+            </Suspense>
+          </Wrap>
+        </modalTitleContext.Provider>
       </PropsContextProvider>
       <ConfirmUnsavedChangesModal />
     </Overlay>

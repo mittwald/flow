@@ -112,6 +112,14 @@ import type {
   MenuTriggerProps,
 } from "@/components/OverlayTrigger";
 import type { OverlayContentProps } from "@/components/Overlay";
+import type {
+  WizardProps,
+  WizardStepContentProps,
+  WizardStepListContentProps,
+  WizardStepListProps,
+  WizardStepProps,
+  WizardStepTitleProps,
+} from "@/components/Wizard";
 import type { ProgressBarProps } from "@/components/ProgressBar";
 import type { RangeCalendarProps } from "@/components/Calendar";
 import type { FileDropZoneProps } from "@/components/FileDropZone";
@@ -270,6 +278,12 @@ export interface FlowComponentPropsTypes {
   Tooltip: TooltipProps;
   TooltipTrigger: TooltipTriggerProps;
   Truncate: TruncateProps;
+  Wizard: WizardProps;
+  WizardStep: WizardStepProps;
+  WizardStepContent: WizardStepContentProps;
+  WizardStepList: WizardStepListProps;
+  WizardStepListContent: WizardStepListContentProps;
+  WizardStepTitle: WizardStepTitleProps;
 }
 
 const propsContextSupportingComponentsMap: Record<
@@ -406,6 +420,12 @@ const propsContextSupportingComponentsMap: Record<
   Tooltip: true,
   TooltipTrigger: true,
   Truncate: true,
+  Wizard: true,
+  WizardStep: true,
+  WizardStepContent: true,
+  WizardStepList: true,
+  WizardStepListContent: true,
+  WizardStepTitle: true,
 };
 
 export const propsContextSupportingComponents = Object.keys(

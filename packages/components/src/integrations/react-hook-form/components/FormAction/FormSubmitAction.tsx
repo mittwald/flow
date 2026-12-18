@@ -47,7 +47,7 @@ export const FormSubmitAction: FC<PropsWithChildren<SupportedActionProps>> = (
 
   if (onAfterSuccessFeedback) {
     return (
-      <Action onAction={onAfterSuccessFeedback}>
+      <Action onAction={onAfterSuccessFeedback} showFeedback={false}>
         <ActionBatch>{innerSubmitAction}</ActionBatch>
       </Action>
     );

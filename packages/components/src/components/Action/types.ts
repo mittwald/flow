@@ -45,6 +45,12 @@ export interface ActionProps extends PropsWithChildren, FlowComponentProps {
    */
   toggleModal?: boolean;
   /**
+   * Moves the surrounding `Wizard` to its next step, or back to the previous
+   * one. An action with `previous` is not rendered while there is nothing to
+   * return to, and gives its `Button` the look of a secondary action.
+   */
+  wizard?: "next" | "previous";
+  /**
    * Stops the execution here: parent actions are not executed.
    *
    * @default false

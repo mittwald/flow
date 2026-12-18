@@ -32,6 +32,11 @@ export * from "./overlays/LightBox";
 export * from "./overlays/Modal";
 export * from "./overlays/Popover";
 export * from "./overlays/triggers";
+/*
+ * Flow's `Wizard`, rebuilt like the overlays. Its step logic is `WizardState`
+ * from `@mittwald/flow-components-base`, the one React's wizard runs on.
+ */
+export * from "./wizard";
 export {
   createOverlayController,
   injectOverlayController,

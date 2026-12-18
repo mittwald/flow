@@ -1,0 +1,110 @@
+---
+component: Wizard
+description:
+  Ein Wizard führt Nutzer in aufeinanderfolgenden Schritten durch einen Vorgang
+  und zeigt mit nummerierten Schritten an, wo sie gerade stehen.
+---
+
+<LiveCodeEditor />
+
+---
+
+# Best Practices
+
+- Nutze den Wizard ab drei Schritten. Bei weniger Schritten bleibt der Vorgang
+  auch ohne Wizard übersichtlich.
+- Achte darauf, nicht zu viele Schritte einzuführen. Sonst verlieren Nutzer die
+  Motivation und die Orientierung.
+- Benenne jeden Schritt mit einem kurzen, eindeutigen Begriff. So bleiben alle
+  Labels nebeneinander lesbar.
+- Zeige Fehler im Formular des jeweiligen Schritts an. Der Nutzer korrigiert sie
+  dort, wo er sie gemacht hat.
+- Biete ab dem zweiten Schritt einen Zurück-Button an.
+
+---
+
+# Schritte wechseln
+
+Ein Wizard rendert nur den aktuellen WizardStep. Ein Schritt lädt seine Daten
+also erst, wenn er erreicht wird. Zwischen den Schritten wechselst du mit einer
+[Action](/components/actions/action): `wizard="next"` wechselt zum nächsten
+Schritt, `wizard="previous"` zum vorherigen.
+
+---
+
+# Zurückspringen verhindern
+
+Lässt sich ein Schritt nicht rückgängig machen, etwa eine Bestellung, setze
+`preventReturn` an diesem WizardStep. Sobald der Nutzer ihn verlassen hat, kann
+er weder zu ihm noch zu einem Schritt davor zurück. Der Zurück-Button wird dann
+ausgeblendet.
+
+<LiveCodeEditor example="prevent-return" editorCollapsed />
+
+---
+
+# Ohne WizardStepList
+
+Die WizardStepList ist optional. Ohne sie zeigt der Wizard nur den aktuellen
+Schritt.
+
+<LiveCodeEditor example="without-step-list" editorCollapsed />
+
+---
+
+# Controller
+
+Mit `useWizardController` steuerst du den Wizard auch von außerhalb: Der
+Controller liest den aktuellen Schritt (`useCurrentStep`), reagiert auf
+Schrittwechsel (`useOnStepChange`) und wechselt mit `next`, `previous`, `goTo`
+und `reset` den Schritt.
+
+<LiveCodeEditor example="controller" editorCollapsed />
+
+---
+
+# Kombiniere mit …
+
+## Modal
+
+Im [Modal](/components/overlays/modal) stehen die Schritte direkt unter der
+Überschrift. Lege Content und ActionGroup direkt in den WizardStep, ein Form
+darf dazwischen liegen. Nur dann ordnet das Modal sie wie seinen eigenen Inhalt
+und seine Fußleiste an.
+
+Hat das Modal keine eigene Heading und der Wizard keine WizardStepList, wird der
+WizardStepTitle des aktuellen Schritts zur Überschrift des Modals. So wechselt
+der Titel des Modals mit jedem Schritt.
+
+<LiveCodeEditor example="modal" editorCollapsed />
+
+## LayoutCard
+
+In einer [LayoutCard](/components/structure/layout-card), etwa im
+[Focus Task](/templates/app-shells/focus-task), stehen die Schritte am Anfang
+der Karte.
+
+<LiveCodeEditor example="layout-card" editorCollapsed />
+
+## React Hook Form
+
+Gib im `onSubmit` eines [Forms](/components/react-hook-form/form) `wizard.next`
+zurück, um nach dem erfolgreichen Absenden zum nächsten Schritt zu wechseln.
+
+Rufe `useForm` außerhalb des Wizards auf. Ein Schritt wird beim Verlassen
+entfernt, ein Formular darin verliert seine Eingaben, sobald der Nutzer
+zurückkehrt.
+
+<LiveCodeEditor example="form" editorCollapsed />
+
+---
+
+# Properties
+
+<PropertiesTables />
+
+---
+
+# Design Tokens
+
+<ComponentTokenTable />

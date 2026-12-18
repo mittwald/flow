@@ -139,6 +139,8 @@ import { TooltipTrigger as TooltipTrigger } from "@mittwald/flow-react-component
 import { TranslationProvider as TranslationProvider } from "@mittwald/flow-react-components";
 import { Truncate as Truncate } from "@mittwald/flow-react-components";
 import { TunnelEntry as TunnelEntry } from "@mittwald/flow-react-components";
+import { WizardStepContent as WizardStepContent } from "@mittwald/flow-react-components";
+import { WizardStepListContent as WizardStepListContent } from "@mittwald/flow-react-components";
 import { XAxis as XAxis } from "@mittwald/flow-react-components";
 import { YAxis as YAxis } from "@mittwald/flow-react-components";
 
@@ -505,6 +507,14 @@ export const flowComponents = {
   "flr-tunnel-entry": createFlowRemoteComponentRenderer(
     "TunnelEntry",
     TunnelEntry,
+  ),
+  "flr-wizard-step-content": createFlowRemoteComponentRenderer(
+    "WizardStepContent",
+    WizardStepContent,
+  ),
+  "flr-wizard-step-list-content": createFlowRemoteComponentRenderer(
+    "WizardStepListContent",
+    WizardStepListContent,
   ),
   "flr-x-axis": createFlowRemoteComponentRenderer("XAxis", XAxis),
   "flr-y-axis": createFlowRemoteComponentRenderer("YAxis", YAxis),

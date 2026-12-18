@@ -15,6 +15,8 @@ import {
 } from "@/auto-generated";
 import { IconClose } from "@/icons";
 import Action from "@/components/Action";
+import { Wizard } from "@/wizard/Wizard";
+import { WizardStep } from "@/wizard/WizardStep";
 import { useLanguage } from "@/composables/remoteContext";
 import { confirmCloseTexts } from "@/overlays/locales";
 import {
@@ -38,9 +40,12 @@ import {
 } from "@/overlays/overlayController";
 import type { AnyRecord } from "@/lib/types";
 import {
+  cloneVNode,
   defineComponent,
   h,
   onMounted,
+  provide,
+  shallowRef,
   useId,
   watch,
   type Component,
@@ -48,6 +53,7 @@ import {
   type VNode,
 } from "vue";
 import { composition } from "@/lib/composition";
+import { modalTitleKey } from "@/overlays/modalTitle";
 import { useComponentUsage } from "@/composables/useComponentUsage";
 
 export type ModalSize = "s" | "m" | "l";
@@ -318,6 +324,29 @@ export const Modal = defineComponent({
      */
     const headingTitleId = useId();
     const illustratedMessageHeadingId = useId();
+
+    /* A `WizardStepTitle` stands in for a heading the modal does not have. */
+    const hasOwnTitle = shallowRef(false);
+    const standInTitles = shallowRef(0);
+    provide(modalTitleKey, {
+      hasOwnTitle,
+      asTitle: (heading) =>
+        withHeaderChrome(
+          cloneVNode(heading, { class: styles.header, level: 2 }),
+          headingTitleId,
+          (language.value?.startsWith("de")
+            ? confirmCloseTexts["de-DE"]
+            : confirmCloseTexts["en-US"]
+          ).close,
+          props.showCloseButton,
+        ),
+      registerStandInTitle: () => {
+        standInTitles.value += 1;
+        return () => {
+          standInTitles.value -= 1;
+        };
+      },
+    });
     /*
      * Three ways to own the state, in Flow's order of precedence: a
      * controller the app passes, the controller of a surrounding trigger, or
@@ -405,6 +434,20 @@ export const Modal = defineComponent({
               : nestedHeadingRules(grandChild),
         };
       }
+      if (child.type === Wizard) {
+        /* Flow's props context passes through the wizard to each step. */
+        return {
+          children: (step) =>
+            step.type === WizardStep
+              ? {
+                  children: (grandChild) =>
+                    grandChild.type === Heading
+                      ? undefined
+                      : childRules(grandChild),
+                }
+              : undefined,
+        };
+      }
       if (child.type === ActionGroup) {
         /*
          * The footer is the deliberate way out, so its actions close
@@ -454,6 +497,7 @@ export const Modal = defineComponent({
           : child,
       );
       const hasHeading = children.some((child) => child.type === Heading);
+      hasOwnTitle.value = hasHeading;
 
       if (controller.value.confirmOnClose.value) {
         children.push(h(ConfirmCloseModal, { parent: controller.value }));
@@ -467,9 +511,10 @@ export const Modal = defineComponent({
             class: className,
             isOpen: props.isOpen ?? controller.value.isOpen.value,
             isDismissable: props.isDismissable,
-            "aria-labelledby": hasHeading
-              ? headingTitleId
-              : illustratedMessageHeadingId,
+            "aria-labelledby":
+              hasHeading || standInTitles.value > 0
+                ? headingTitleId
+                : illustratedMessageHeadingId,
             onOpenChange: controller.value.setOpen,
           },
           () => children,
