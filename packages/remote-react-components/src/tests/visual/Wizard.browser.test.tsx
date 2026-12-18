@@ -87,12 +87,16 @@ test.skipIf(crossVersion({ below: wizardSince })).each(testEnvironments)(
             <WizardStepTitle>Launch</WizardStepTitle>
           </WizardStep>
         </Wizard>
-        {/* A flex item grows to its content; the list condenses anyway. */}
+        {/* A flex item grows to its content; the list condenses anyway, and a
+            title too long on its own is truncated. */}
         <Flex>
           <Wizard>
             <WizardStepList aria-label="Configuration steps" />
             <WizardStep id="hosting">
-              <WizardStepTitle>Choose a hosting plan</WizardStepTitle>
+              <WizardStepTitle>
+                Choose a hosting plan with the CPU, the memory, the storage and
+                every other resource your project will ever need
+              </WizardStepTitle>
             </WizardStep>
             <WizardStep id="resources">
               <WizardStepTitle>Configure the resources</WizardStepTitle>
