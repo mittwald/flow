@@ -36,6 +36,13 @@ test.each(testEnvironments)(
           </LabeledValue>
           <LabeledValue>
             <Label>Label</Label>
+            <Text>
+              <InlineCode>InlineCode</InlineCode>
+            </Text>
+            <CopyButton text="InlineCode" />
+          </LabeledValue>
+          <LabeledValue>
+            <Label>Label</Label>
             <Link>Link</Link>
             <CopyButton text="Link" />
           </LabeledValue>
