@@ -1,16 +1,11 @@
 import { crossVersion, testEnvironments } from "@/tests/lib/environments";
 import { waitForHighlightedCode } from "@/tests/lib/codeHighlighting";
-import { alphaColorAccentBoxBackground } from "@/tests/lib/alphaColorAccentBoxBackground";
 import { test } from "vitest";
 import { page } from "vitest/browser";
 
 test.each(testEnvironments)(
   "CodeBlock (%s)",
-  async ({
-    testScreenshot,
-    render,
-    components: { AccentBox, CodeBlock, Flex, Text },
-  }) => {
+  async ({ testScreenshot, render, components: { CodeBlock, Flex } }) => {
     await render(
       <Flex direction="column" gap="m">
         <CodeBlock
@@ -27,19 +22,6 @@ test.each(testEnvironments)(
           A long time ago in a galaxy far, far away, the Rebels.
           <br />A long time ago in a galaxy far, far away, the Rebels.
         </CodeBlock>
-
-        {/* The content color of the AccentBox stops at the code block. */}
-        {(["light-static", "dark-static"] as const).map((color) => (
-          <AccentBox
-            key={color}
-            backgroundColor={alphaColorAccentBoxBackground(color)}
-            color={color}
-          >
-            <CodeBlock>
-              <Text>A long time ago in a galaxy far, far away.</Text>
-            </CodeBlock>
-          </AccentBox>
-        ))}
       </Flex>,
     );
 

@@ -1,4 +1,6 @@
-import { testEnvironments } from "@/tests/lib/environments";
+import { crossVersion, testEnvironments } from "@/tests/lib/environments";
+import { alphaColorSurfaces } from "@/tests/lib/alphaColorSurfaces";
+import { surfaceColorsSince } from "@/tests/lib/surfaceColorsSince";
 import { test } from "vitest";
 import { page } from "vitest/browser";
 
@@ -53,5 +55,23 @@ test.each(testEnvironments)(
     await decrement.click();
 
     await testScreenshot("Slider interaction - decremented");
+  },
+);
+
+// Older versions render these without their colors.
+test.skipIf(crossVersion({ below: surfaceColorsSince })).each(testEnvironments)(
+  "Slider colors (%s)",
+  async ({ testScreenshot, render, components }) => {
+    const { Slider, Label, FieldDescription } = components;
+    await render(
+      alphaColorSurfaces(components, () => (
+        <Slider defaultValue={20} showInitialMarker>
+          <Label>Label</Label>
+          <FieldDescription>FieldDescription</FieldDescription>
+        </Slider>
+      )),
+    );
+
+    await testScreenshot("Slider colors");
   },
 );

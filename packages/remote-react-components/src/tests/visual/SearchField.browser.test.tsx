@@ -1,4 +1,6 @@
-import { testEnvironments } from "@/tests/lib/environments";
+import { crossVersion, testEnvironments } from "@/tests/lib/environments";
+import { alphaColorSurfaces } from "@/tests/lib/alphaColorSurfaces";
+import { surfaceColorsSince } from "@/tests/lib/surfaceColorsSince";
 import { test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
@@ -61,5 +63,22 @@ test.each(testEnvironments)(
     await userEvent.type(input, "asdf");
 
     await testScreenshot("SearchField interaction - text entered");
+  },
+);
+
+test.skipIf(crossVersion({ below: surfaceColorsSince })).each(testEnvironments)(
+  "SearchField colors (%s)",
+  async ({ testScreenshot, render, components }) => {
+    const { SearchField, Label, FieldDescription } = components;
+    await render(
+      alphaColorSurfaces(components, () => (
+        <SearchField defaultValue="Value">
+          <Label>Label</Label>
+          <FieldDescription>FieldDescription</FieldDescription>
+        </SearchField>
+      )),
+    );
+
+    await testScreenshot("SearchField colors");
   },
 );

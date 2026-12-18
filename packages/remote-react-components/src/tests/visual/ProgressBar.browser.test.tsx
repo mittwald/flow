@@ -1,4 +1,6 @@
-import { testEnvironments } from "@/tests/lib/environments";
+import { crossVersion, testEnvironments } from "@/tests/lib/environments";
+import { alphaColorSurfaces } from "@/tests/lib/alphaColorSurfaces";
+import { surfaceColorsSince } from "@/tests/lib/surfaceColorsSince";
 import { test } from "vitest";
 
 const states = ["info", "success", "warning", "danger"] as const;
@@ -91,5 +93,27 @@ test.each(testEnvironments)(
     );
 
     await testScreenshot("ProgressBar");
+  },
+);
+
+// Older versions render these without their colors.
+test.skipIf(crossVersion({ below: surfaceColorsSince })).each(testEnvironments)(
+  "ProgressBar colors (%s)",
+  async ({ testScreenshot, render, components }) => {
+    const { ProgressBar, Label } = components;
+    await render(
+      alphaColorSurfaces(components, () => (
+        <ProgressBar
+          segments={[
+            { title: "Segment 1", value: 50 },
+            { title: "Segment 2", value: 25 },
+          ]}
+        >
+          <Label>Label</Label>
+        </ProgressBar>
+      )),
+    );
+
+    await testScreenshot("ProgressBar colors");
   },
 );

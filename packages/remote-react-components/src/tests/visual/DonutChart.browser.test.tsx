@@ -1,4 +1,6 @@
-import { testEnvironments } from "@/tests/lib/environments";
+import { crossVersion, testEnvironments } from "@/tests/lib/environments";
+import { alphaColorSurfaces } from "@/tests/lib/alphaColorSurfaces";
+import { surfaceColorsSince } from "@/tests/lib/surfaceColorsSince";
 import { test } from "vitest";
 
 const states = ["info", "success", "warning", "danger"] as const;
@@ -93,5 +95,26 @@ test.each(testEnvironments)(
     );
 
     await testScreenshot("DonutChart edge cases");
+  },
+);
+
+// Older versions render these without their colors.
+test.skipIf(crossVersion({ below: surfaceColorsSince })).each(testEnvironments)(
+  "DonutChart colors (%s)",
+  async ({ testScreenshot, render, components }) => {
+    const { DonutChart } = components;
+    await render(
+      alphaColorSurfaces(components, () => (
+        <DonutChart
+          aria-label="label"
+          segments={[
+            { title: "Segment 1", value: 50 },
+            { title: "Segment 2", value: 25 },
+          ]}
+        />
+      )),
+    );
+
+    await testScreenshot("DonutChart colors");
   },
 );

@@ -1,9 +1,12 @@
 import { crossVersion, testEnvironments } from "@/tests/lib/environments";
 import { test } from "vitest";
+import { alphaColorSurfaces } from "@/tests/lib/alphaColorSurfaces";
+import { surfaceColorsSince } from "@/tests/lib/surfaceColorsSince";
 
 test.each(testEnvironments)(
   "Checkbox states (%s)",
-  async ({ testScreenshot, render, components: { Flex, Checkbox, Text } }) => {
+  async ({ testScreenshot, render, components }) => {
+    const { Flex, Checkbox, Text } = components;
     await render(
       <Flex direction="column" gap="m">
         <Checkbox>Default</Checkbox>
@@ -25,6 +28,23 @@ test.each(testEnvironments)(
     );
 
     await testScreenshot("Checkbox states");
+  },
+);
+
+test.skipIf(crossVersion({ below: surfaceColorsSince })).each(testEnvironments)(
+  "Checkbox colors (%s)",
+  async ({ testScreenshot, render, components }) => {
+    const { Checkbox, Flex } = components;
+    await render(
+      alphaColorSurfaces(components, () => (
+        <Flex direction="column" gap="s">
+          <Checkbox>Default</Checkbox>
+          <Checkbox isSelected>Selected</Checkbox>
+        </Flex>
+      )),
+    );
+
+    await testScreenshot("Checkbox colors");
   },
 );
 

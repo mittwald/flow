@@ -1,4 +1,6 @@
-import { testEnvironments } from "@/tests/lib/environments";
+import { crossVersion, testEnvironments } from "@/tests/lib/environments";
+import { alphaColorSurfaces } from "@/tests/lib/alphaColorSurfaces";
+import { surfaceColorsSince } from "@/tests/lib/surfaceColorsSince";
 import { test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
@@ -106,5 +108,29 @@ test.each(testEnvironments)(
     );
 
     await testScreenshot("TextField edge cases");
+  },
+);
+
+// Older versions render these without their colors.
+test.skipIf(crossVersion({ below: surfaceColorsSince })).each(testEnvironments)(
+  "TextField colors (%s)",
+  async ({ testScreenshot, render, components }) => {
+    const { TextField, Label, FieldDescription, FieldError, Flex } = components;
+    await render(
+      alphaColorSurfaces(components, () => (
+        <Flex direction="column" gap="m">
+          <TextField defaultValue="Value">
+            <Label>Label</Label>
+            <FieldDescription>FieldDescription</FieldDescription>
+          </TextField>
+          <TextField type="password" placeholder="Placeholder" isInvalid>
+            <Label>Password</Label>
+            <FieldError>FieldError</FieldError>
+          </TextField>
+        </Flex>
+      )),
+    );
+
+    await testScreenshot("TextField colors");
   },
 );

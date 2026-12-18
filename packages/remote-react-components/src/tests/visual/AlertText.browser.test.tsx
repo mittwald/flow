@@ -1,4 +1,6 @@
-import { testEnvironments } from "@/tests/lib/environments";
+import { crossVersion, testEnvironments } from "@/tests/lib/environments";
+import { alphaColorSurfaces } from "@/tests/lib/alphaColorSurfaces";
+import { surfaceColorsSince } from "@/tests/lib/surfaceColorsSince";
 import { test } from "vitest";
 import { firstLetterToUppercase } from "@/tests/lib/firstLetterToUppercase";
 import { statusTypes } from "@mittwald/flow-react-components/internal";
@@ -44,5 +46,26 @@ test.each(testEnvironments)(
     );
 
     await testScreenshot("AlertText");
+  },
+);
+
+// Older versions render these without their colors.
+test.skipIf(crossVersion({ below: surfaceColorsSince })).each(testEnvironments)(
+  "AlertText colors (%s)",
+  async ({ testScreenshot, render, components }) => {
+    const { AlertText, Flex } = components;
+    await render(
+      alphaColorSurfaces(components, () => (
+        <Flex direction="column" gap="s">
+          {statusTypes.map((status) => (
+            <AlertText key={status} status={status}>
+              {firstLetterToUppercase(status)}
+            </AlertText>
+          ))}
+        </Flex>
+      )),
+    );
+
+    await testScreenshot("AlertText colors");
   },
 );

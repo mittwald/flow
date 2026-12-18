@@ -1,4 +1,6 @@
-import { testEnvironments } from "@/tests/lib/environments";
+import { crossVersion, testEnvironments } from "@/tests/lib/environments";
+import { alphaColorSurfaces } from "@/tests/lib/alphaColorSurfaces";
+import { surfaceColorsSince } from "@/tests/lib/surfaceColorsSince";
 import { test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
@@ -93,5 +95,22 @@ test.each(testEnvironments)(
     );
 
     await testScreenshot("TextArea - initial value");
+  },
+);
+
+test.skipIf(crossVersion({ below: surfaceColorsSince })).each(testEnvironments)(
+  "TextArea colors (%s)",
+  async ({ testScreenshot, render, components }) => {
+    const { TextArea, Label, FieldDescription } = components;
+    await render(
+      alphaColorSurfaces(components, () => (
+        <TextArea defaultValue="Value">
+          <Label>Label</Label>
+          <FieldDescription>FieldDescription</FieldDescription>
+        </TextArea>
+      )),
+    );
+
+    await testScreenshot("TextArea colors");
   },
 );

@@ -1,4 +1,6 @@
 import { crossVersion, testEnvironments } from "@/tests/lib/environments";
+import { alphaColorSurfaces } from "@/tests/lib/alphaColorSurfaces";
+import { surfaceColorsSince } from "@/tests/lib/surfaceColorsSince";
 import { expect, test } from "vitest";
 import { waitForFocusInTheScenario } from "@/tests/lib/scenarioFocus";
 import { page, userEvent } from "vitest/browser";
@@ -166,5 +168,50 @@ test.skipIf(crossVersion({ below: "1.9.0-next.15" })).each(testEnvironments)(
       .element(page.getByRole("button", { name: "Pin" }).first())
       .toHaveFocus();
     await testScreenshot("Navigation item actions - action focused");
+  },
+);
+
+test.skipIf(crossVersion({ below: surfaceColorsSince })).each(testEnvironments)(
+  "Navigation colors (%s)",
+  async ({ testScreenshot, render, components }) => {
+    const {
+      Navigation,
+      NavigationGroup,
+      Label,
+      Link,
+      Text,
+      IconStar,
+      CounterBadge,
+      Badge,
+    } = components;
+    await render(
+      alphaColorSurfaces(components, () => (
+        <Navigation aria-label="Navigation">
+          <Link>
+            <IconStar />
+            <Text>Link</Text>
+          </Link>
+          <Link aria-current="page">
+            <IconStar />
+            <Text>Current link</Text>
+          </Link>
+          <NavigationGroup>
+            <Label>NavigationGroup</Label>
+            <Link>
+              Link
+              <CounterBadge count={2} />
+            </Link>
+            <Link>
+              Link<Badge>Badge</Badge>
+            </Link>
+            <Link>
+              Link<Badge color="blue">Blue</Badge>
+            </Link>
+          </NavigationGroup>
+        </Navigation>
+      )),
+    );
+
+    await testScreenshot("Navigation colors");
   },
 );

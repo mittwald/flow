@@ -1,4 +1,6 @@
-import { testEnvironments } from "@/tests/lib/environments";
+import { crossVersion, testEnvironments } from "@/tests/lib/environments";
+import { alphaColorSurfaces } from "@/tests/lib/alphaColorSurfaces";
+import { surfaceColorsSince } from "@/tests/lib/surfaceColorsSince";
 import { test } from "vitest";
 
 test.each(testEnvironments)(
@@ -41,5 +43,29 @@ test.each(testEnvironments)(
     );
 
     await testScreenshot("Label");
+  },
+);
+
+test.skipIf(crossVersion({ below: surfaceColorsSince })).each(testEnvironments)(
+  "Label colors (%s)",
+  async ({ testScreenshot, render, components }) => {
+    const { Label, Text, ContextualHelpTrigger, Button, ContextualHelp, Flex } =
+      components;
+    await render(
+      alphaColorSurfaces(components, () => (
+        <Flex direction="column" gap="m">
+          <Label optional>Label</Label>
+          <Label>
+            <Text>Label</Text>
+            <ContextualHelpTrigger>
+              <Button />
+              <ContextualHelp />
+            </ContextualHelpTrigger>
+          </Label>
+        </Flex>
+      )),
+    );
+
+    await testScreenshot("Label colors");
   },
 );
