@@ -65,7 +65,7 @@
   /* Colors */
   @mixin color($color) {
     &.#{$color} {
-      color: var(--icon--#{$color}-color);
+      color: var(--icon--color-#{$color});
     }
   }
 

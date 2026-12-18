@@ -28,6 +28,23 @@
     color: var(--kbd--content-color-plain--default);
   }
 
+  @each $color in (dark, light, dark-static, light-static) {
+    &.#{$color} {
+      &.soft {
+        color: var(--kbd--content-color-#{$color});
+        background-color: var(--kbd--background-color-#{$color});
+        border-inline-start-color: var(--kbd--inner-shadow-color-#{$color});
+        border-inline-end-color: var(--kbd--inner-shadow-color-#{$color});
+        box-shadow: inset 0 calc(var(--kbd--inner-shadow-size-y-end) * -1) 0
+          var(--kbd--inner-shadow-color-#{$color});
+      }
+
+      &.plain {
+        color: var(--kbd--content-color-plain-#{$color});
+      }
+    }
+  }
+
   &.disabled {
     &.soft {
       color: var(--kbd--content-color--disabled);

@@ -24,6 +24,7 @@ export class RemoteTextFieldElement extends FlowRemoteElement<RemoteTextFieldEle
       autoCorrect: {},
       autoFocus: {},
       className: {},
+      color: {},
       defaultValue: {},
       dir: {},
       enterKeyHint: {},

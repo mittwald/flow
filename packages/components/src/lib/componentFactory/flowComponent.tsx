@@ -17,6 +17,9 @@ import { useProps } from "@/lib/hooks/useProps";
 import { useComponentPropsContext } from "@/lib/propsContext/propsContext";
 import { ComponentPropsContextProvider } from "@/components/ComponentPropsContextProvider";
 import { ClearPropsContext } from "@/components/ClearPropsContext";
+import { PropsContextProvider } from "@/lib/propsContext/components/PropsContextProvider";
+import { contentColorPassed } from "@/lib/propsContext/contentColor";
+import { isAlphaColor } from "@/lib/types/props";
 import ClearPropsContextView from "@/views/ClearPropsContextView";
 import { UiComponentTunnelProvider } from "@/components/UiComponentTunnel/UiComponentTunnelProvider";
 import { UiComponentTunnelEntry } from "@/components/UiComponentTunnel/UiComponentTunnelEntry";
@@ -60,6 +63,11 @@ export type FlowComponentProvisionType = "provider" | "ui" | "layout";
 interface Options {
   type?: FlowComponentProvisionType;
   isRemoteComponent?: boolean;
+  /**
+   * Lets the component's own alpha `color` reach its content through the
+   * cleared props context: its labels, buttons and text take that color.
+   */
+  passContentColor?: boolean;
 }
 
 export function flowComponent<C extends FlowComponentName>(
@@ -70,7 +78,11 @@ export function flowComponent<C extends FlowComponentName>(
   type Props = FlowComponentPropsOfName<C> &
     RefAttributesOf<FlowComponentPropsOfName<C>>;
 
-  const { type = "ui", isRemoteComponent = false } = options;
+  const {
+    type = "ui",
+    isRemoteComponent = false,
+    passContentColor = false,
+  } = options;
 
   const MemoizedImplementationComponentType = memo(ImplementationComponentType);
 
@@ -107,6 +119,22 @@ export function flowComponent<C extends FlowComponentName>(
         {element}
       </ComponentPropsContextProvider>
     );
+
+    const contentColor =
+      passContentColor &&
+      "color" in propsWithContext &&
+      typeof propsWithContext.color === "string" &&
+      isAlphaColor(propsWithContext.color)
+        ? propsWithContext.color
+        : undefined;
+
+    if (contentColor) {
+      element = (
+        <PropsContextProvider props={contentColorPassed(contentColor)}>
+          {element}
+        </PropsContextProvider>
+      );
+    }
 
     if (type === "ui") {
       /**

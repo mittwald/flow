@@ -19,6 +19,7 @@ import {
   useAccordionGroupContext,
 } from "@/components/AccordionGroup/context";
 import { SectionHeadingReset } from "@/components/Section/context";
+import { type AlphaColor, isAlphaColor } from "@/lib/types/props";
 
 export interface AccordionProps
   extends
@@ -37,6 +38,8 @@ export interface AccordionProps
    * @deprecated Use `AccordionGroup` or a `LayoutCard` to set accordions apart.
    */
   variant?: "default" | "outline";
+  /** The color of the surface the accordion sits on. @default "default" */
+  color?: "default" | AlphaColor;
 }
 
 /*
@@ -133,6 +136,7 @@ export const Accordion = flowComponent(
       id,
       defaultExpanded = false,
       variant,
+      color,
       ...rest
     } = props;
 
@@ -176,6 +180,7 @@ export const Accordion = flowComponent(
       styles.accordion,
       state.isExpanded && styles.expanded,
       group && styles.grouped,
+      color && isAlphaColor(color) && styles[color],
       className,
     );
 
@@ -199,6 +204,7 @@ export const Accordion = flowComponent(
   },
   {
     type: "layout",
+    passContentColor: true,
   },
 );
 

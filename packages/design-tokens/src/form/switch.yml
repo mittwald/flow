@@ -18,6 +18,50 @@ switch:
       value: "{disabled-solid-background-color}"
     selected:
       value: "{primary-solid-background-color.default}"
+  track-background-color-dark:
+    default:
+      value: "{dark.color.quiet.300}"
+    disabled:
+      value: "{disabled-solid-dark-background-color}"
+    selected:
+      value: "{dark-plain-content-color}"
+  handle-background-color-dark:
+    value: "{light-plain-content-color}"
+  handle-content-color-dark:
+    value: "{dark-plain-content-color}"
+  track-background-color-light:
+    default:
+      value: "{light.color.quiet.300}"
+    disabled:
+      value: "{disabled-solid-light-background-color}"
+    selected:
+      value: "{light-plain-content-color}"
+  handle-background-color-light:
+    value: "{dark-plain-content-color}"
+  handle-content-color-light:
+    value: "{light-plain-content-color}"
+  track-background-color-dark-static:
+    default:
+      value: "{dark-static.color.quiet.300}"
+    disabled:
+      value: "{disabled-solid-dark-static-background-color}"
+    selected:
+      value: "{dark-static-plain-content-color}"
+  handle-background-color-dark-static:
+    value: "{light-static-plain-content-color}"
+  handle-content-color-dark-static:
+    value: "{dark-static-plain-content-color}"
+  track-background-color-light-static:
+    default:
+      value: "{light-static.color.quiet.300}"
+    disabled:
+      value: "{disabled-solid-light-static-background-color}"
+    selected:
+      value: "{light-static-plain-content-color}"
+  handle-background-color-light-static:
+    value: "{dark-static-plain-content-color}"
+  handle-content-color-light-static:
+    value: "{light-static-plain-content-color}"
 
   # Handle
   handle-content-color:

@@ -63,29 +63,32 @@ test.each(testEnvironments)(
       Button,
     },
   }) => {
+    const content = (
+      <Section>
+        <Heading>
+          Heading
+          <Badge>Badge</Badge>
+        </Heading>
+        <Content>
+          <Text>
+            Text with <InlineCode>InlineCode</InlineCode>
+          </Text>
+        </Content>
+        <Badge>Badge</Badge>
+        <CopyButton text="InlineCode" />
+        <ActionGroup>
+          <Button color="secondary" variant="soft">
+            Secondary
+          </Button>
+          <Button>Primary</Button>
+        </ActionGroup>
+      </Section>
+    );
+
     await render(
       <ColumnLayout l={[1, 1, 1]}>
-        <AccentBox>
-          <Section>
-            <Heading>
-              Heading
-              <Badge>Badge</Badge>
-            </Heading>
-            <Content>
-              <Text>
-                Text with <InlineCode>InlineCode</InlineCode>
-              </Text>
-            </Content>
-            <Badge>Badge</Badge>
-            <CopyButton text="InlineCode" />
-            <ActionGroup>
-              <Button color="secondary" variant="soft">
-                Secondary
-              </Button>
-              <Button>Primary</Button>
-            </ActionGroup>
-          </Section>
-        </AccentBox>
+        <AccentBox>{content}</AccentBox>
+        <AccentBox backgroundColor="navy">{content}</AccentBox>
       </ColumnLayout>,
     );
 

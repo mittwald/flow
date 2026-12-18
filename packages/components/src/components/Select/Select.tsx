@@ -15,6 +15,7 @@ import { useOverlayController } from "@/lib/controller";
 import { useFieldComponent } from "@/lib/hooks/useFieldComponent";
 import { UiComponentTunnelExit } from "@/components/UiComponentTunnel/UiComponentTunnelExit";
 import { useWarnDeprecation } from "@/components/DeprecationWarningProvider";
+import type { AlphaColor } from "@/lib/types/props";
 
 export interface SelectProps
   extends
@@ -32,6 +33,13 @@ export interface SelectProps
   onSelectionChange?: (value: Key | Key[] | null) => void;
   /** Whether the component is read only. */
   isReadOnly?: boolean;
+  /**
+   * The color of the surface the field sits on. Colors the label and the
+   * description; the field keeps its own surface.
+   *
+   * @default "default"
+   */
+  color?: "default" | AlphaColor;
 }
 
 /** @flr-generate all */
@@ -43,6 +51,7 @@ export const Select = flowComponent("Select", (props) => {
     onSelectionChange,
     isReadOnly,
     ref,
+    color: ignoredColor,
     ...rest
   } = props;
 

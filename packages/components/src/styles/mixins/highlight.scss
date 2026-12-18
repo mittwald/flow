@@ -3,8 +3,8 @@
 @mixin highlight($color) {
   color: $color;
 
-  --text--color--dark: var(--text--highlight-color--dark);
-  --text--color--light: var(--text--highlight-color--light);
-  --text--color--dark-static: var(--text--highlight-color--dark-static);
-  --text--color--light-static: var(--text--highlight-color--light-static);
+  --text--color-dark: var(--text--highlight-color-dark);
+  --text--color-light: var(--text--highlight-color-light);
+  --text--color-dark-static: var(--text--highlight-color-dark-static);
+  --text--color-light-static: var(--text--highlight-color-light-static);
 }

@@ -12,4 +12,10 @@
       var(--separator--color);
     height: auto;
   }
+
+  @each $color in (dark, light, dark-static, light-static) {
+    &.#{$color} {
+      border-color: var(--separator--color-#{$color});
+    }
+  }
 }

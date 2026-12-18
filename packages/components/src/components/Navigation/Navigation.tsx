@@ -3,7 +3,11 @@ import { Children } from "react";
 import styles from "./Navigation.module.scss";
 import clsx from "clsx";
 import { dynamic, PropsContextProvider } from "@/lib/propsContext";
-import type { PropsWithClassName } from "@/lib/types/props";
+import {
+  type AlphaColor,
+  isAlphaColor,
+  type PropsWithClassName,
+} from "@/lib/types/props";
 import {
   flowComponent,
   type FlowComponentProps,
@@ -12,13 +16,17 @@ import type { ComponentPropsContext } from "@/lib/propsContext/types";
 import { LinkListTunnelExit } from "@/components/Navigation/components/LinkListTunnelExit/LinkListTunnelExit";
 import { containsTextChild } from "@/lib/react/remote";
 import { SkeletonTextContent } from "@/components/SkeletonMode/components/SkeletonTextContent";
+import { contentColored } from "@/lib/propsContext/contentColor";
 import { NavigationItem } from "@/components/Navigation/components/NavigationItem/NavigationItem";
 
 export interface NavigationProps
   extends
     PropsWithChildren<ComponentProps<"nav">>,
     PropsWithClassName,
-    FlowComponentProps<HTMLElement> {}
+    FlowComponentProps<HTMLElement> {
+  /** The color of the surface the navigation sits on. @default "default" */
+  color?: "default" | AlphaColor;
+}
 
 /**
  * A bare text node is an anonymous flex item that no rule can reach, so give
@@ -37,9 +45,15 @@ const wrapTextInLabel = (children: ReactNode): ReactNode =>
 
 /** @flr-generate all */
 export const Navigation = flowComponent("Navigation", (props) => {
-  const { className, children, ref, ...rest } = props;
+  const { className, children, ref, color, ...rest } = props;
 
-  const rootClassName = clsx(styles.navigation, className);
+  const alphaColor = color && isAlphaColor(color) ? color : undefined;
+
+  const rootClassName = clsx(
+    styles.navigation,
+    alphaColor && styles[alphaColor],
+    className,
+  );
 
   const linkPropsContext: ComponentPropsContext<"Link"> = {
     wrapWith: <NavigationItem />,
@@ -50,9 +64,15 @@ export const Navigation = flowComponent("Navigation", (props) => {
       className: styles.icon,
       size: "m",
     },
-    Badge: { className: styles.badge },
+    Badge: {
+      className: styles.badge,
+      ...(alphaColor && contentColored(alphaColor).Badge),
+    },
     AlertBadge: { className: styles.badge },
-    CounterBadge: { className: clsx(styles.badge, styles.counterBadge) },
+    CounterBadge: {
+      className: clsx(styles.badge, styles.counterBadge),
+      color: alphaColor,
+    },
     ItemAction: {
       className: styles.itemAction,
       tunnel: {
@@ -74,6 +94,7 @@ export const Navigation = flowComponent("Navigation", (props) => {
         },
         NavigationGroup: {
           Link: linkPropsContext,
+          Label: { color: alphaColor },
         },
       }}
     >

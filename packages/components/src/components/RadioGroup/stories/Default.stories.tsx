@@ -5,6 +5,8 @@ import { action } from "storybook/actions";
 import { FieldError } from "@/components/FieldError";
 import { Text } from "@/components/Text";
 import { Content } from "@/components/Content";
+import { alphaColors } from "@/lib/types/props";
+import { StoryBackground } from "@/lib/dev/StoryBackground";
 
 const meta: Meta<typeof RadioGroup> = {
   title: "Form Controls/RadioGroup",
@@ -14,10 +16,21 @@ const meta: Meta<typeof RadioGroup> = {
     isDisabled: false,
     isReadOnly: false,
     isRequired: false,
+    color: "default",
+  },
+  argTypes: {
+    color: { control: "inline-radio", options: ["default", ...alphaColors] },
   },
   parameters: {
     controls: { exclude: ["onChange"] },
   },
+  decorators: [
+    (Story, context) => (
+      <StoryBackground color={context.args.color} theme={context.globals.theme}>
+        <Story />
+      </StoryBackground>
+    ),
+  ],
   render: (props) => (
     <RadioGroup {...props} defaultValue="admin">
       <Label>Rank</Label>

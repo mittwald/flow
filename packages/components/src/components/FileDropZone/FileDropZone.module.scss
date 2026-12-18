@@ -27,7 +27,7 @@
   /* The icon carries this class instead of the IllustratedMessage's, so it
      takes the message color here, the same as the heading. */
   .icon {
-    color: var(--illustrated-message--dark-content-color);
+    color: var(--illustrated-message--content-color-dark);
   }
 
   &.disabled {

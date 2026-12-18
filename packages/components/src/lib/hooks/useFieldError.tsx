@@ -15,6 +15,7 @@ import { useProps } from "@/lib/hooks/useProps";
 import { UiComponentTunnelExit } from "@/components/UiComponentTunnel/UiComponentTunnelExit";
 import type { FlowComponentName } from "@/components/propTypes";
 import { FieldErrorRenderedContext } from "@/lib/hooks/fieldErrorRenderedContext";
+import type { AlphaColor } from "@/lib/types/props";
 
 export interface FieldErrorViewProps {
   /** Holds a fallback error back, e.g. while the field validates on its own. */
@@ -25,6 +26,7 @@ export interface UseFieldErrorOptions {
   fieldErrorId: string;
   tunnelId?: string;
   component: FlowComponentName;
+  color?: AlphaColor;
 }
 
 export const useFieldError = (options: UseFieldErrorOptions) => {
@@ -42,6 +44,7 @@ export const useFieldError = (options: UseFieldErrorOptions) => {
         component: options.component,
       })),
       className: formFieldStyles.fieldError,
+      color: options.color,
     },
   };
 
@@ -52,14 +55,14 @@ export const useFieldError = (options: UseFieldErrorOptions) => {
       return (
         <PropsContextProvider
           props={fieldErrorCapturePropsContext}
-          dependencies={[tunnelId]}
+          dependencies={[tunnelId, options.color]}
         >
           {props.children}
         </PropsContextProvider>
       );
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the props context is new each render and only changes with tunnelId
-    [tunnelId],
+    [tunnelId, options.color],
   );
 
   // Keep the component identity stable: a new one per render makes React

@@ -13,16 +13,29 @@ import { AlertIcon } from "@/components/AlertIcon";
 import { dummyText } from "@/lib/dev/dummyText";
 import { useEffect, useState } from "react";
 import type { Key } from "react-aria";
+import { alphaColors } from "@/lib/types/props";
+import { StoryBackground } from "@/lib/dev/StoryBackground";
 
 const meta: Meta<typeof Tabs> = {
   title: "Structure/Tabs",
   component: Tabs,
   parameters: {
-    controls: { disable: true },
+    controls: { include: ["color"] },
   },
   args: {
     "aria-label": "Mailbox settings",
+    color: "default",
   },
+  argTypes: {
+    color: { control: "inline-radio", options: ["default", ...alphaColors] },
+  },
+  decorators: [
+    (Story, context) => (
+      <StoryBackground color={context.args.color} theme={context.globals.theme}>
+        <Story />
+      </StoryBackground>
+    ),
+  ],
   render: (props) => {
     return (
       <Tabs {...props} disabledKeys={["spam"]}>

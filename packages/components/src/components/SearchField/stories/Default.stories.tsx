@@ -5,16 +5,33 @@ import { Label } from "@/components/Label";
 import FieldDescription from "@/components/FieldDescription";
 import { FieldError } from "@/components/FieldError";
 import { Kbd } from "@/components/Kbd";
+import { alphaColors } from "@/lib/types/props";
+import { StoryBackground } from "@/lib/dev/StoryBackground";
 
 const meta: Meta<typeof SearchField> = {
   title: "Form Controls/SearchField",
   component: SearchField,
-  args: { isDisabled: false, isReadOnly: false, isRequired: false },
+  args: {
+    isDisabled: false,
+    isReadOnly: false,
+    isRequired: false,
+    color: "default",
+  },
+  argTypes: {
+    color: { control: "inline-radio", options: ["default", ...alphaColors] },
+  },
   render: (props) => (
     <SearchField onChange={action("onChange")} {...props}>
       <Label>Search the Jedi Archives</Label>
     </SearchField>
   ),
+  decorators: [
+    (Story, context) => (
+      <StoryBackground color={context.args.color} theme={context.globals.theme}>
+        <Story />
+      </StoryBackground>
+    ),
+  ],
 };
 
 export default meta;

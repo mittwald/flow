@@ -16,25 +16,25 @@ inline-code:
     value: "{neutral-soft-content-highlight-color}"
 
   # Dark
-  dark-background-color:
+  background-color-dark:
     value: "{dark-soft-background-color.default}"
-  dark-content-color:
+  content-color-dark:
     value: "{dark-soft-content-color}"
 
   # Light
-  light-background-color:
+  background-color-light:
     value: "{light-soft-background-color.default}"
-  light-content-color:
+  content-color-light:
     value: "{light-soft-content-color}"
 
   # Dark Static
-  dark-static-background-color:
+  background-color-dark-static:
     value: "{dark-static-soft-background-color.default}"
-  dark-static-content-color:
+  content-color-dark-static:
     value: "{dark-static-soft-content-color}"
 
   # Light Static
-  light-static-background-color:
+  background-color-light-static:
     value: "{light-static-soft-background-color.default}"
-  light-static-content-color:
+  content-color-light-static:
     value: "{light-static-soft-content-color}"

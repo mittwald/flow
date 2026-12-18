@@ -1,4 +1,6 @@
 import { crossVersion, testEnvironments } from "@/tests/lib/environments";
+import { alphaColorSurfaces } from "@/tests/lib/alphaColorSurfaces";
+import { surfaceColorsSince } from "@/tests/lib/surfaceColorsSince";
 import { expect, onTestFinished, test } from "vitest";
 
 // Older versions have no `Bar`, so the host renders `undefined` as an
@@ -214,5 +216,31 @@ test.skipIf(crossVersion({ below: barSince })).each(testEnvironments)(
       .toBeGreaterThanOrEqual(0);
 
     await testScreenshot("CartesianChart with horizontal Bars under CSS zoom");
+  },
+);
+
+test.skipIf(crossVersion({ below: surfaceColorsSince })).each(testEnvironments)(
+  "CartesianChart colors (%s)",
+  async ({ testScreenshot, render, components }) => {
+    const { CartesianChart, ChartGrid, Area, XAxis, YAxis } = components;
+    await render(
+      alphaColorSurfaces(components, () => (
+        <CartesianChart
+          height="160px"
+          data={[
+            { name: "A", value: 40 },
+            { name: "B", value: 30 },
+            { name: "C", value: 60 },
+          ]}
+        >
+          <ChartGrid />
+          <Area dataKey="value" />
+          <XAxis dataKey="name" />
+          <YAxis />
+        </CartesianChart>
+      )),
+    );
+
+    await testScreenshot("CartesianChart colors");
   },
 );

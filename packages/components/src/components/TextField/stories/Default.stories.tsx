@@ -7,6 +7,8 @@ import { useState } from "react";
 import { TextField } from "../index";
 import { Button } from "@/components/Button";
 import { IconStar } from "@/components/Icon/components/icons";
+import { alphaColors } from "@/lib/types/props";
+import { StoryBackground } from "@/lib/dev/StoryBackground";
 
 const meta: Meta<typeof TextField> = {
   title: "Form Controls/TextField",
@@ -17,10 +19,21 @@ const meta: Meta<typeof TextField> = {
     isRequired: false,
     showCharacterCount: false,
     maxLength: 200,
+    color: "default",
+  },
+  argTypes: {
+    color: { control: "inline-radio", options: ["default", ...alphaColors] },
   },
   parameters: {
     controls: { exclude: ["maxLength"] },
   },
+  decorators: [
+    (Story, context) => (
+      <StoryBackground color={context.args.color} theme={context.globals.theme}>
+        <Story />
+      </StoryBackground>
+    ),
+  ],
   render: (props) => (
     <TextField onChange={action("onChange")} {...props}>
       <Label>First name</Label>

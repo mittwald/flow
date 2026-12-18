@@ -193,20 +193,20 @@
   @mixin variant($color, $variant) {
     &:where(.#{$color}.#{$variant}) {
       --button-background-color: var(
-        --button--#{$color}-#{$variant}-background-color--default
+        --button--#{$variant}-background-color-#{$color}--default
       );
 
-      color: var(--button--#{$color}-#{$variant}-content-color--default);
+      color: var(--button--#{$variant}-content-color-#{$color}--default);
 
       &:hover:where(:not([data-readonly])) {
         --button-background-color: var(
-          --button--#{$color}-#{$variant}-background-color--hover
+          --button--#{$variant}-background-color-#{$color}--hover
         );
       }
 
       &[data-pressed]:where(:not([data-readonly])) {
         --button-background-color: var(
-          --button--#{$color}-#{$variant}-background-color--pressed
+          --button--#{$variant}-background-color-#{$color}--pressed
         );
       }
 
@@ -217,10 +217,10 @@
       &.isFailed,
       &.isSucceeded {
         --button-background-color: var(
-          --button--#{$color}-#{$variant}-background-color--disabled
+          --button--#{$variant}-background-color-#{$color}--disabled
         );
 
-        color: var(--button--#{$color}-#{$variant}-content-color--disabled);
+        color: var(--button--#{$variant}-content-color-#{$color}--disabled);
       }
     }
   }
@@ -264,7 +264,7 @@
     &:where(.#{$color}.#{$variant}) {
       &.outline {
         --button-border-color: var(
-          --button--#{$color}-#{$variant}-border-color--default
+          --button--#{$variant}-border-color-#{$color}--default
         );
 
         &[disabled],
@@ -273,7 +273,7 @@
         &.isPending,
         &.isFailed {
           --button-border-color: var(
-            --button--#{$color}-#{$variant}-border-color--disabled
+            --button--#{$variant}-border-color-#{$color}--disabled
           );
         }
       }

@@ -1,4 +1,6 @@
-import { testEnvironments } from "@/tests/lib/environments";
+import { crossVersion, testEnvironments } from "@/tests/lib/environments";
+import { alphaColorSurfaces } from "@/tests/lib/alphaColorSurfaces";
+import { surfaceColorsSince } from "@/tests/lib/surfaceColorsSince";
 import { test } from "vitest";
 import { page } from "vitest/browser";
 
@@ -103,5 +105,23 @@ test.each(testEnvironments)(
     await option2.click();
 
     await testScreenshot("Select multiple - option selected");
+  },
+);
+
+test.skipIf(crossVersion({ below: surfaceColorsSince })).each(testEnvironments)(
+  "Select colors (%s)",
+  async ({ testScreenshot, render, components }) => {
+    const { Select, Option, Label, FieldDescription } = components;
+    await render(
+      alphaColorSurfaces(components, () => (
+        <Select value="1">
+          <Label>Label</Label>
+          <FieldDescription>FieldDescription</FieldDescription>
+          <Option value="1">Option</Option>
+        </Select>
+      )),
+    );
+
+    await testScreenshot("Select colors");
   },
 );

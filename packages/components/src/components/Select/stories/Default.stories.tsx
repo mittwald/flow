@@ -13,6 +13,8 @@ import { dummyText } from "@/lib/dev/dummyText";
 import { Button } from "@/components/Button";
 import { Text } from "@/components/Text";
 import { Badge } from "@/components/Badge";
+import { alphaColors } from "@/lib/types/props";
+import { StoryBackground } from "@/lib/dev/StoryBackground";
 
 const meta: Meta<typeof Select> = {
   title: "Form Controls/Select",
@@ -21,9 +23,11 @@ const meta: Meta<typeof Select> = {
     isDisabled: false,
     isReadOnly: false,
     isRequired: false,
+    color: "default",
     selectionMode: "single",
   },
   argTypes: {
+    color: { control: "inline-radio", options: ["default", ...alphaColors] },
     selectionMode: {
       control: "inline-radio",
       options: ["single", "multiple"],
@@ -42,7 +46,15 @@ const meta: Meta<typeof Select> = {
       <Option>Slave I</Option>
     </Select>
   ),
+  decorators: [
+    (Story, context) => (
+      <StoryBackground color={context.args.color} theme={context.globals.theme}>
+        <Story />
+      </StoryBackground>
+    ),
+  ],
 };
+
 export default meta;
 
 type Story = StoryObj<typeof Select>;

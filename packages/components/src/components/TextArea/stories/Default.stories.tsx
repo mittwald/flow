@@ -4,6 +4,8 @@ import { Label } from "@/components/Label";
 import { action } from "storybook/actions";
 import FieldDescription from "@/components/FieldDescription/FieldDescription";
 import { FieldError } from "@/components/FieldError";
+import { alphaColors } from "@/lib/types/props";
+import { StoryBackground } from "@/lib/dev/StoryBackground";
 
 const meta: Meta<typeof TextArea> = {
   title: "Form Controls/TextArea",
@@ -12,9 +14,11 @@ const meta: Meta<typeof TextArea> = {
     isDisabled: false,
     isReadOnly: false,
     isRequired: false,
+    color: "default",
     allowResize: false,
   },
   argTypes: {
+    color: { control: "inline-radio", options: ["default", ...alphaColors] },
     allowResize: {
       control: "inline-radio",
       options: [false, true, "horizontal", "vertical"],
@@ -25,6 +29,13 @@ const meta: Meta<typeof TextArea> = {
       <Label>Message to the Rebel Alliance</Label>
     </TextArea>
   ),
+  decorators: [
+    (Story, context) => (
+      <StoryBackground color={context.args.color} theme={context.globals.theme}>
+        <Story />
+      </StoryBackground>
+    ),
+  ],
 };
 
 export default meta;

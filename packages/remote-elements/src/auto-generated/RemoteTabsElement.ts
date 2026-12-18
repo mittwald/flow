@@ -16,6 +16,7 @@ export class RemoteTabsElement extends FlowRemoteElement<RemoteTabsElementProps>
       "aria-label": {},
       "aria-labelledby": {},
       className: {},
+      color: {},
       defaultSelectedKey: {},
       dir: {},
       disabledKeys: {},

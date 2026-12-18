@@ -10,3 +10,11 @@ label:
       value: "{content.color.200}"
     disabled:
       value: "{disabled-plain-content-color}"
+  color-dark:
+    value: "{dark.color.strong.300}"
+  color-light:
+    value: "{light.color.strong.300}"
+  color-dark-static:
+    value: "{dark-static.color.strong.300}"
+  color-light-static:
+    value: "{light-static.color.strong.300}"

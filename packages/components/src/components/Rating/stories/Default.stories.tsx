@@ -17,6 +17,8 @@ import {
   IconMoodSadFilled,
 } from "@tabler/icons-react";
 import { RatingSegment } from "@/components/Rating/components/RatingSegment";
+import { alphaColors } from "@/lib/types/props";
+import { StoryBackground } from "@/lib/dev/StoryBackground";
 
 const meta: Meta<typeof Rating> = {
   title: "Form Controls/Rating",
@@ -28,12 +30,21 @@ const meta: Meta<typeof Rating> = {
     isDisabled: false,
     isReadOnly: false,
     isRequired: false,
+    color: "default",
   },
   argTypes: {
     size: { control: "inline-radio", options: ["s", "m"] },
     fill: { control: "inline-radio", options: ["cumulative", "single"] },
     maxValue: { control: { type: "number", min: 1, max: 12 } },
+    color: { control: "inline-radio", options: ["default", ...alphaColors] },
   },
+  decorators: [
+    (Story, context) => (
+      <StoryBackground color={context.args.color} theme={context.globals.theme}>
+        <Story />
+      </StoryBackground>
+    ),
+  ],
   parameters: {
     controls: { exclude: ["iconEmpty", "iconFilled"] },
   },

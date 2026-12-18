@@ -56,7 +56,7 @@
   @mixin status($status) {
     &.#{$status} {
       .fill {
-        stroke: var(--donut-chart--#{$status}-fill-background-color);
+        stroke: var(--donut-chart--fill-background-color-#{$status});
       }
     }
   }
@@ -65,6 +65,14 @@
   @include status(success);
   @include status(danger);
   @include status(warning);
+
+  @each $color in (dark, light, dark-static, light-static) {
+    &.#{$color} {
+      .value {
+        color: var(--donut-chart--value-color-#{$color});
+      }
+    }
+  }
 
   /* SkeletonMode */
 

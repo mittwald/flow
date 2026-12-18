@@ -5,30 +5,30 @@ text:
   color:
     default:
       value: "{content.color.200}"
-    light:
-      value: "{light.color.strong.300}"
-    dark:
-      value: "{dark.color.strong.300}"
-    light-static:
-      value: "{light-static.color.strong.300}"
-    dark-static:
-      value: "{dark-static.color.strong.300}"
     disabled:
       value: "{disabled-plain-content-color}"
+  color-dark:
+    value: "{dark.color.strong.300}"
+  color-light:
+    value: "{light.color.strong.300}"
+  color-dark-static:
+    value: "{dark-static.color.strong.300}"
+  color-light-static:
+    value: "{light-static.color.strong.300}"
 
   # Emphasis (`<strong>`, `<b>`): highlight color, and bold, so it does not
   # rely on color alone (WCAG 1.4.1).
   highlight-color:
     default:
       value: "{content.color.300}"
-    light:
-      value: "{light-plain-content-color}"
-    dark:
-      value: "{dark-plain-content-color}"
-    light-static:
-      value: "{light-static-plain-content-color}"
-    dark-static:
-      value: "{dark-static-plain-content-color}"
+  highlight-color-dark:
+    value: "{dark-plain-content-color}"
+  highlight-color-light:
+    value: "{light-plain-content-color}"
+  highlight-color-dark-static:
+    value: "{dark-static-plain-content-color}"
+  highlight-color-light-static:
+    value: "{light-static-plain-content-color}"
 
   blockquote-border-width:
     value: "{border-width.300}"

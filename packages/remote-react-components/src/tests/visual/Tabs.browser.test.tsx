@@ -1,4 +1,6 @@
 import { crossVersion, testEnvironments } from "@/tests/lib/environments";
+import { alphaColorSurfaces } from "@/tests/lib/alphaColorSurfaces";
+import { surfaceColorsSince } from "@/tests/lib/surfaceColorsSince";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
@@ -168,5 +170,28 @@ test.skipIf(crossVersion({ below: "1.5.0" })).each(testEnvironments)(
       .toHaveFocus();
 
     await testScreenshot("Tabs panel overflow");
+  },
+);
+
+test.skipIf(crossVersion({ below: surfaceColorsSince })).each(testEnvironments)(
+  "Tabs colors (%s)",
+  async ({ testScreenshot, render, components }) => {
+    const { Tabs, Tab, TabTitle, Text } = components;
+    await render(
+      alphaColorSurfaces(components, () => (
+        <Tabs aria-label="Tabs">
+          <Tab id="1">
+            <TabTitle>Tab 1</TabTitle>
+            Content <Text>Text</Text>
+          </Tab>
+          <Tab id="2">
+            <TabTitle>Tab 2</TabTitle>
+            Content
+          </Tab>
+        </Tabs>
+      )),
+    );
+
+    await testScreenshot("Tabs colors");
   },
 );

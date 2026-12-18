@@ -3,20 +3,32 @@ import styles from "./LabeledValue.module.scss";
 import clsx from "clsx";
 import type { PropsContext } from "@/lib/propsContext";
 import { PropsContextProvider } from "@/lib/propsContext";
-import type { PropsWithClassName } from "@/lib/types/props";
+import {
+  type AlphaColor,
+  isAlphaColor,
+  type PropsWithClassName,
+} from "@/lib/types/props";
 import type { FlowComponentProps } from "@/lib/componentFactory/flowComponent";
 import { flowComponent } from "@/lib/componentFactory/flowComponent";
 
 export interface LabeledValueProps
-  extends PropsWithChildren, PropsWithClassName, FlowComponentProps {}
+  extends PropsWithChildren, PropsWithClassName, FlowComponentProps {
+  /** The color of the label and the value. @default "default" */
+  color?: "default" | AlphaColor;
+}
 
 /** @flr-generate all */
 export const LabeledValue = flowComponent(
   "LabeledValue",
   (props) => {
-    const { children, className, ref } = props;
+    const { children, className, color = "default", ref } = props;
 
-    const rootClassName = clsx(styles.labeledValue, className);
+    const contentColor = isAlphaColor(color) ? color : undefined;
+    const rootClassName = clsx(
+      styles.labeledValue,
+      contentColor && styles[contentColor],
+      className,
+    );
 
     const labelId = useId();
 
@@ -36,7 +48,11 @@ export const LabeledValue = flowComponent(
         size: "s",
       },
       Link: {
+        color: contentColor,
         inline: true,
+      },
+      Text: {
+        color: contentColor,
       },
     };
 
@@ -53,7 +69,7 @@ export const LabeledValue = flowComponent(
       </div>
     );
   },
-  { type: "layout" },
+  { type: "layout", passContentColor: true },
 );
 
 export default LabeledValue;

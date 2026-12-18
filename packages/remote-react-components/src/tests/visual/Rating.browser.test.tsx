@@ -1,6 +1,8 @@
 import { crossVersion, testEnvironments } from "@/tests/lib/environments";
 import { test } from "vitest";
 import { page } from "vitest/browser";
+import { alphaColorSurfaces } from "@/tests/lib/alphaColorSurfaces";
+import { surfaceColorsSince } from "@/tests/lib/surfaceColorsSince";
 import {
   IconMoodEmpty,
   IconMoodEmptyFilled,
@@ -33,7 +35,8 @@ const moods = [
 
 test.each(testEnvironments)(
   "Rating states (%s)",
-  async ({ testScreenshot, render, components: { Flex, Rating, Label } }) => {
+  async ({ testScreenshot, render, components }) => {
+    const { Flex, Rating, Label } = components;
     await render(
       <Flex direction="column" gap="m">
         <Rating>
@@ -55,6 +58,22 @@ test.each(testEnvironments)(
     );
 
     await testScreenshot("Rating states");
+  },
+);
+
+test.skipIf(crossVersion({ below: surfaceColorsSince })).each(testEnvironments)(
+  "Rating colors (%s)",
+  async ({ testScreenshot, render, components }) => {
+    const { Label, Rating } = components;
+    await render(
+      alphaColorSurfaces(components, () => (
+        <Rating value={3}>
+          <Label>Rating</Label>
+        </Rating>
+      )),
+    );
+
+    await testScreenshot("Rating colors");
   },
 );
 

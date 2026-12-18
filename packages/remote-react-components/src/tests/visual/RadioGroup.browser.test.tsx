@@ -1,4 +1,6 @@
-import { testEnvironments } from "@/tests/lib/environments";
+import { crossVersion, testEnvironments } from "@/tests/lib/environments";
+import { alphaColorSurfaces } from "@/tests/lib/alphaColorSurfaces";
+import { surfaceColorsSince } from "@/tests/lib/surfaceColorsSince";
 import { test } from "vitest";
 import { page } from "vitest/browser";
 
@@ -174,5 +176,27 @@ test.each(testEnvironments)(
     );
 
     await testScreenshot("RadioGroup edge cases");
+  },
+);
+
+// Older versions render these without their colors.
+test.skipIf(crossVersion({ below: surfaceColorsSince })).each(testEnvironments)(
+  "RadioGroup colors (%s)",
+  async ({ testScreenshot, render, components }) => {
+    const { RadioGroup, Radio, Label, FieldDescription, Flex } = components;
+    await render(
+      alphaColorSurfaces(components, () => (
+        <Flex direction="column" gap="m">
+          <RadioGroup defaultValue="1">
+            <Label>Radio</Label>
+            <Radio value="1">Option 1</Radio>
+            <Radio value="2">Option 2</Radio>
+            <FieldDescription>FieldDescription</FieldDescription>
+          </RadioGroup>
+        </Flex>
+      )),
+    );
+
+    await testScreenshot("RadioGroup colors");
   },
 );

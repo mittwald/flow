@@ -1,4 +1,6 @@
-import { testEnvironments } from "@/tests/lib/environments";
+import { crossVersion, testEnvironments } from "@/tests/lib/environments";
+import { alphaColorSurfaces } from "@/tests/lib/alphaColorSurfaces";
+import { surfaceColorsSince } from "@/tests/lib/surfaceColorsSince";
 import { test } from "vitest";
 
 test.each(testEnvironments)(
@@ -74,35 +76,49 @@ test.each(testEnvironments)(
   },
 );
 
-test.each(testEnvironments)(
-  "LabeledValue on colored backgrounds (%s)",
-  async ({
-    testScreenshot,
-    render,
-    components: { Flex, AccentBox, Label, LabeledValue, Content, Text },
-  }) => {
+test.skipIf(crossVersion({ below: surfaceColorsSince })).each(testEnvironments)(
+  "LabeledValue colors (%s)",
+  async ({ testScreenshot, render, components }) => {
+    const {
+      LabeledValue,
+      Label,
+      Content,
+      CopyButton,
+      ContextualHelpTrigger,
+      Button,
+      ContextualHelp,
+      InlineCode,
+      Link,
+      Flex,
+    } = components;
     await render(
-      <Flex direction="column" gap="m">
-        {(["neutral", "salmon", "gradient-lilac"] as const).map((color) => (
-          <AccentBox key={color} backgroundColor={color}>
-            <Flex gap="l">
-              <LabeledValue>
-                <Label>Label</Label>
-                <Content>Content</Content>
-              </LabeledValue>
-              <LabeledValue>
-                <Label>Label</Label>
-                <Text>Text</Text>
-              </LabeledValue>
-              <Text>
-                Body text with <strong>emphasis</strong>
-              </Text>
-            </Flex>
-          </AccentBox>
-        ))}
-      </Flex>,
+      alphaColorSurfaces(components, () => (
+        <Flex direction="column" gap="m">
+          <LabeledValue>
+            <Label>
+              Content
+              <ContextualHelpTrigger>
+                <Button />
+                <ContextualHelp />
+              </ContextualHelpTrigger>
+            </Label>
+            <Content>Millennium Falcon</Content>
+            <CopyButton text="Millennium Falcon" />
+          </LabeledValue>
+          <LabeledValue>
+            <Label>InlineCode</Label>
+            <InlineCode>127.0.0.1</InlineCode>
+            <CopyButton text="127.0.0.1" />
+          </LabeledValue>
+          <LabeledValue>
+            <Label>Link</Label>
+            <Link>https://mittwald.de</Link>
+            <CopyButton text="https://mittwald.de" />
+          </LabeledValue>
+        </Flex>
+      )),
     );
 
-    await testScreenshot("LabeledValue on colored backgrounds");
+    await testScreenshot("LabeledValue colors");
   },
 );

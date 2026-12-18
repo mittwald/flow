@@ -33,7 +33,7 @@ button:
     value: "{corner-radius.s}"
 
   # Success Solid
-  success-solid-background-color:
+  solid-background-color-success:
     default:
       value: "{success-solid-background-color.default}"
     hover:
@@ -42,14 +42,14 @@ button:
       value: "{success-solid-background-color.pressed}"
     disabled:
       value: "{disabled-solid-background-color}"
-  success-solid-content-color:
+  solid-content-color-success:
     default:
       value: "{success-solid-content-color}"
     disabled:
       value: "{disabled-solid-content-color}"
 
   # Success Plain
-  success-plain-background-color:
+  plain-background-color-success:
     default:
       value: "{success-plain-background-color.default}"
     hover:
@@ -58,14 +58,14 @@ button:
       value: "{success-plain-background-color.pressed}"
     disabled:
       value: "{disabled-plain-background-color}"
-  success-plain-content-color:
+  plain-content-color-success:
     default:
       value: "{success-plain-content-color}"
     disabled:
       value: "{disabled-plain-content-color}"
 
   # Success Soft
-  success-soft-background-color:
+  soft-background-color-success:
     default:
       value: "{success-soft-background-color.default}"
     hover:
@@ -74,14 +74,14 @@ button:
       value: "{success-soft-background-color.pressed}"
     disabled:
       value: "{disabled-soft-background-color}"
-  success-soft-content-color:
+  soft-content-color-success:
     default:
       value: "{success-soft-content-color}"
     disabled:
       value: "{disabled-soft-content-color}"
 
   # Success Outline
-  success-outline-background-color:
+  outline-background-color-success:
     default:
       value: "{success-outline-background-color.default}"
     hover:
@@ -90,19 +90,19 @@ button:
       value: "{success-outline-background-color.pressed}"
     disabled:
       value: "{disabled-outline-background-color}"
-  success-outline-content-color:
+  outline-content-color-success:
     default:
       value: "{success-outline-content-color}"
     disabled:
       value: "{disabled-outline-content-color}"
-  success-outline-border-color:
+  outline-border-color-success:
     default:
       value: "{success-outline-border-color}"
     disabled:
       value: "{disabled-outline-border-color}"
 
   # Primary Solid
-  primary-solid-background-color:
+  solid-background-color-primary:
     default:
       value: "{primary-solid-background-color.default}"
     hover:
@@ -111,14 +111,14 @@ button:
       value: "{primary-solid-background-color.pressed}"
     disabled:
       value: "{disabled-solid-background-color}"
-  primary-solid-content-color:
+  solid-content-color-primary:
     default:
       value: "{primary-solid-content-color}"
     disabled:
       value: "{disabled-solid-content-color}"
 
   # Primary Plain
-  primary-plain-background-color:
+  plain-background-color-primary:
     default:
       value: "{primary-plain-background-color.default}"
     hover:
@@ -127,14 +127,14 @@ button:
       value: "{primary-plain-background-color.pressed}"
     disabled:
       value: "{disabled-plain-background-color}"
-  primary-plain-content-color:
+  plain-content-color-primary:
     default:
       value: "{primary-plain-content-color}"
     disabled:
       value: "{disabled-plain-content-color}"
 
   # Primary Soft
-  primary-soft-background-color:
+  soft-background-color-primary:
     default:
       value: "{primary-soft-background-color.default}"
     hover:
@@ -143,14 +143,14 @@ button:
       value: "{primary-soft-background-color.pressed}"
     disabled:
       value: "{disabled-soft-background-color}"
-  primary-soft-content-color:
+  soft-content-color-primary:
     default:
       value: "{primary-soft-content-color}"
     disabled:
       value: "{disabled-soft-content-color}"
 
   # Primary Outline
-  primary-outline-background-color:
+  outline-background-color-primary:
     default:
       value: "{primary-outline-background-color.default}"
     hover:
@@ -159,19 +159,19 @@ button:
       value: "{primary-outline-background-color.pressed}"
     disabled:
       value: "{disabled-outline-background-color}"
-  primary-outline-content-color:
+  outline-content-color-primary:
     default:
       value: "{primary-outline-content-color}"
     disabled:
       value: "{disabled-outline-content-color}"
-  primary-outline-border-color:
+  outline-border-color-primary:
     default:
       value: "{primary-outline-border-color}"
     disabled:
       value: "{disabled-outline-border-color}"
 
   # Secondary Solid
-  secondary-solid-background-color:
+  solid-background-color-secondary:
     default:
       value: "{neutral-solid-background-color.default}"
     hover:
@@ -180,14 +180,14 @@ button:
       value: "{neutral-solid-background-color.pressed}"
     disabled:
       value: "{disabled-solid-background-color}"
-  secondary-solid-content-color:
+  solid-content-color-secondary:
     default:
       value: "{neutral-solid-content-color}"
     disabled:
       value: "{disabled-solid-content-color}"
 
   # Secondary Plain
-  secondary-plain-background-color:
+  plain-background-color-secondary:
     default:
       value: "{neutral-plain-background-color.default}"
     hover:
@@ -196,14 +196,14 @@ button:
       value: "{neutral-plain-background-color.pressed}"
     disabled:
       value: "{disabled-plain-background-color}"
-  secondary-plain-content-color:
+  plain-content-color-secondary:
     default:
       value: "{neutral-plain-content-color}"
     disabled:
       value: "{disabled-plain-content-color}"
 
   # Secondary Soft
-  secondary-soft-background-color:
+  soft-background-color-secondary:
     default:
       value: "{neutral-soft-background-color.default}"
     hover:
@@ -212,14 +212,14 @@ button:
       value: "{neutral-soft-background-color.pressed}"
     disabled:
       value: "{disabled-soft-background-color}"
-  secondary-soft-content-color:
+  soft-content-color-secondary:
     default:
       value: "{neutral-soft-content-color}"
     disabled:
       value: "{disabled-soft-content-color}"
 
   # Secondary Outline
-  secondary-outline-background-color:
+  outline-background-color-secondary:
     default:
       value: "{neutral-outline-background-color.default}"
     hover:
@@ -228,19 +228,19 @@ button:
       value: "{neutral-outline-background-color.pressed}"
     disabled:
       value: "{disabled-outline-background-color}"
-  secondary-outline-content-color:
+  outline-content-color-secondary:
     default:
       value: "{neutral-outline-content-color}"
     disabled:
       value: "{disabled-outline-content-color}"
-  secondary-outline-border-color:
+  outline-border-color-secondary:
     default:
       value: "{neutral-outline-border-color}"
     disabled:
       value: "{disabled-outline-border-color}"
 
   # Danger Solid
-  danger-solid-background-color:
+  solid-background-color-danger:
     default:
       value: "{danger-solid-background-color.default}"
     hover:
@@ -249,14 +249,14 @@ button:
       value: "{danger-solid-background-color.pressed}"
     disabled:
       value: "{disabled-solid-background-color}"
-  danger-solid-content-color:
+  solid-content-color-danger:
     default:
       value: "{danger-solid-content-color}"
     disabled:
       value: "{disabled-solid-content-color}"
 
   # Danger Plain
-  danger-plain-background-color:
+  plain-background-color-danger:
     default:
       value: "{danger-plain-background-color.default}"
     hover:
@@ -265,14 +265,14 @@ button:
       value: "{danger-plain-background-color.pressed}"
     disabled:
       value: "{disabled-plain-background-color}"
-  danger-plain-content-color:
+  plain-content-color-danger:
     default:
       value: "{danger-plain-content-color}"
     disabled:
       value: "{disabled-plain-content-color}"
 
   # Danger Soft
-  danger-soft-background-color:
+  soft-background-color-danger:
     default:
       value: "{danger-soft-background-color.default}"
     hover:
@@ -281,14 +281,14 @@ button:
       value: "{danger-soft-background-color.pressed}"
     disabled:
       value: "{disabled-soft-background-color}"
-  danger-soft-content-color:
+  soft-content-color-danger:
     default:
       value: "{danger-soft-content-color}"
     disabled:
       value: "{disabled-soft-content-color}"
 
   # Danger Outline
-  danger-outline-background-color:
+  outline-background-color-danger:
     default:
       value: "{danger-outline-background-color.default}"
     hover:
@@ -297,19 +297,19 @@ button:
       value: "{danger-outline-background-color.pressed}"
     disabled:
       value: "{disabled-outline-background-color}"
-  danger-outline-content-color:
+  outline-content-color-danger:
     default:
       value: "{danger-outline-content-color}"
     disabled:
       value: "{disabled-outline-content-color}"
-  danger-outline-border-color:
+  outline-border-color-danger:
     default:
       value: "{danger-outline-border-color}"
     disabled:
       value: "{disabled-outline-border-color}"
 
   # Dark Solid
-  dark-solid-background-color:
+  solid-background-color-dark:
     default:
       value: "{dark-solid-background-color.default}"
     hover:
@@ -318,14 +318,14 @@ button:
       value: "{dark-solid-background-color.pressed}"
     disabled:
       value: "{disabled-solid-dark-background-color}"
-  dark-solid-content-color:
+  solid-content-color-dark:
     default:
       value: "{dark-solid-content-color}"
     disabled:
       value: "{disabled-solid-dark-content-color}"
 
   # Dark Plain
-  dark-plain-background-color:
+  plain-background-color-dark:
     default:
       value: "{dark-plain-background-color.default}"
     hover:
@@ -334,14 +334,14 @@ button:
       value: "{dark-plain-background-color.pressed}"
     disabled:
       value: "{disabled-plain-background-color}"
-  dark-plain-content-color:
+  plain-content-color-dark:
     default:
       value: "{dark-plain-content-color}"
     disabled:
       value: "{disabled-plain-dark-content-color}"
 
   # Dark Soft
-  dark-soft-background-color:
+  soft-background-color-dark:
     default:
       value: "{dark-soft-background-color.default}"
     hover:
@@ -350,14 +350,14 @@ button:
       value: "{dark-soft-background-color.pressed}"
     disabled:
       value: "{disabled-soft-dark-background-color}"
-  dark-soft-content-color:
+  soft-content-color-dark:
     default:
       value: "{dark-soft-content-color}"
     disabled:
       value: "{disabled-soft-dark-content-color}"
 
   # Dark Outline
-  dark-outline-background-color:
+  outline-background-color-dark:
     default:
       value: "{dark-outline-background-color.default}"
     hover:
@@ -366,19 +366,19 @@ button:
       value: "{dark-outline-background-color.pressed}"
     disabled:
       value: "{disabled-outline-dark-background-color}"
-  dark-outline-content-color:
+  outline-content-color-dark:
     default:
       value: "{dark-outline-content-color}"
     disabled:
       value: "{disabled-outline-dark-content-color}"
-  dark-outline-border-color:
+  outline-border-color-dark:
     default:
       value: "{dark-outline-border-color}"
     disabled:
       value: "{disabled-outline-dark-border-color}"
 
   # Light Solid
-  light-solid-background-color:
+  solid-background-color-light:
     default:
       value: "{light-solid-background-color.default}"
     hover:
@@ -387,14 +387,14 @@ button:
       value: "{light-solid-background-color.pressed}"
     disabled:
       value: "{disabled-solid-light-background-color}"
-  light-solid-content-color:
+  solid-content-color-light:
     default:
       value: "{light-solid-content-color}"
     disabled:
       value: "{disabled-solid-light-content-color}"
 
   # Light Plain
-  light-plain-background-color:
+  plain-background-color-light:
     default:
       value: "{light-plain-background-color.default}"
     hover:
@@ -403,14 +403,14 @@ button:
       value: "{light-plain-background-color.pressed}"
     disabled:
       value: "{disabled-plain-background-color}"
-  light-plain-content-color:
+  plain-content-color-light:
     default:
       value: "{light-plain-content-color}"
     disabled:
       value: "{disabled-plain-light-content-color}"
 
   # Light Soft
-  light-soft-background-color:
+  soft-background-color-light:
     default:
       value: "{light-soft-background-color.default}"
     hover:
@@ -419,14 +419,14 @@ button:
       value: "{light-soft-background-color.pressed}"
     disabled:
       value: "{disabled-soft-light-background-color}"
-  light-soft-content-color:
+  soft-content-color-light:
     default:
       value: "{light-soft-content-color}"
     disabled:
       value: "{disabled-soft-light-content-color}"
 
   # Light Outline
-  light-outline-background-color:
+  outline-background-color-light:
     default:
       value: "{light-outline-background-color.default}"
     hover:
@@ -435,19 +435,19 @@ button:
       value: "{light-outline-background-color.pressed}"
     disabled:
       value: "{disabled-outline-light-background-color}"
-  light-outline-content-color:
+  outline-content-color-light:
     default:
       value: "{light-outline-content-color}"
     disabled:
       value: "{disabled-outline-light-content-color}"
-  light-outline-border-color:
+  outline-border-color-light:
     default:
       value: "{light-outline-border-color}"
     disabled:
       value: "{disabled-outline-light-border-color}"
 
   # Dark Static Solid
-  dark-static-solid-background-color:
+  solid-background-color-dark-static:
     default:
       value: "{dark-static-solid-background-color.default}"
     hover:
@@ -456,14 +456,14 @@ button:
       value: "{dark-static-solid-background-color.pressed}"
     disabled:
       value: "{disabled-solid-dark-static-background-color}"
-  dark-static-solid-content-color:
+  solid-content-color-dark-static:
     default:
       value: "{dark-static-solid-content-color}"
     disabled:
       value: "{disabled-solid-dark-static-content-color}"
 
   # Dark Static Plain
-  dark-static-plain-background-color:
+  plain-background-color-dark-static:
     default:
       value: "{dark-static-plain-background-color.default}"
     hover:
@@ -472,14 +472,14 @@ button:
       value: "{dark-static-plain-background-color.pressed}"
     disabled:
       value: "{disabled-plain-background-color}"
-  dark-static-plain-content-color:
+  plain-content-color-dark-static:
     default:
       value: "{dark-static-plain-content-color}"
     disabled:
       value: "{disabled-plain-dark-static-content-color}"
 
   # Dark Static Soft
-  dark-static-soft-background-color:
+  soft-background-color-dark-static:
     default:
       value: "{dark-static-soft-background-color.default}"
     hover:
@@ -488,14 +488,14 @@ button:
       value: "{dark-static-soft-background-color.pressed}"
     disabled:
       value: "{disabled-soft-dark-static-background-color}"
-  dark-static-soft-content-color:
+  soft-content-color-dark-static:
     default:
       value: "{dark-static-soft-content-color}"
     disabled:
       value: "{disabled-soft-dark-static-content-color}"
 
   # Dark Static Outline
-  dark-static-outline-background-color:
+  outline-background-color-dark-static:
     default:
       value: "{dark-static-outline-background-color.default}"
     hover:
@@ -504,19 +504,19 @@ button:
       value: "{dark-static-outline-background-color.pressed}"
     disabled:
       value: "{disabled-outline-dark-static-background-color}"
-  dark-static-outline-content-color:
+  outline-content-color-dark-static:
     default:
       value: "{dark-static-outline-content-color}"
     disabled:
       value: "{disabled-outline-dark-static-content-color}"
-  dark-static-outline-border-color:
+  outline-border-color-dark-static:
     default:
       value: "{dark-static-outline-border-color}"
     disabled:
       value: "{disabled-outline-dark-static-border-color}"
 
   # Light Static Solid
-  light-static-solid-background-color:
+  solid-background-color-light-static:
     default:
       value: "{light-static-solid-background-color.default}"
     hover:
@@ -525,14 +525,14 @@ button:
       value: "{light-static-solid-background-color.pressed}"
     disabled:
       value: "{disabled-solid-light-static-background-color}"
-  light-static-solid-content-color:
+  solid-content-color-light-static:
     default:
       value: "{light-static-solid-content-color}"
     disabled:
       value: "{disabled-solid-light-static-content-color}"
 
   # Light Static Plain
-  light-static-plain-background-color:
+  plain-background-color-light-static:
     default:
       value: "{light-static-plain-background-color.default}"
     hover:
@@ -541,14 +541,14 @@ button:
       value: "{light-static-plain-background-color.pressed}"
     disabled:
       value: "{disabled-plain-background-color}"
-  light-static-plain-content-color:
+  plain-content-color-light-static:
     default:
       value: "{light-static-plain-content-color}"
     disabled:
       value: "{disabled-plain-light-static-content-color}"
 
   # Light Static Soft
-  light-static-soft-background-color:
+  soft-background-color-light-static:
     default:
       value: "{light-static-soft-background-color.default}"
     hover:
@@ -557,14 +557,14 @@ button:
       value: "{light-static-soft-background-color.pressed}"
     disabled:
       value: "{disabled-soft-light-static-background-color}"
-  light-static-soft-content-color:
+  soft-content-color-light-static:
     default:
       value: "{light-static-soft-content-color}"
     disabled:
       value: "{disabled-soft-light-static-content-color}"
 
   # Light Static Outline
-  light-static-outline-background-color:
+  outline-background-color-light-static:
     default:
       value: "{light-static-outline-background-color.default}"
     hover:
@@ -573,12 +573,12 @@ button:
       value: "{light-static-outline-background-color.pressed}"
     disabled:
       value: "{disabled-outline-light-static-background-color}"
-  light-static-outline-content-color:
+  outline-content-color-light-static:
     default:
       value: "{light-static-outline-content-color}"
     disabled:
       value: "{disabled-outline-light-static-content-color}"
-  light-static-outline-border-color:
+  outline-border-color-light-static:
     default:
       value: "{light-static-outline-border-color}"
     disabled:

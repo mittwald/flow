@@ -1,5 +1,10 @@
 import type { PropsWithChildren } from "react";
-import type { PropsWithClassName, PropsWithStatus } from "@/lib/types/props";
+import {
+  type AlphaColor,
+  isAlphaColor,
+  type PropsWithClassName,
+  type PropsWithStatus,
+} from "@/lib/types/props";
 import clsx from "clsx";
 import styles from "./AlertText.module.scss";
 import { AlertIcon } from "@/components/AlertIcon";
@@ -16,20 +21,33 @@ export interface AlertTextProps
     PropsWithClassName,
     PropsWithChildren,
     FlowComponentProps<HTMLSpanElement>,
-    PropsWithStatus {}
+    PropsWithStatus {
+  /**
+   * The color of the text and the icon. An alpha color replaces the status
+   * color, the icon still shows the status. @default "default"
+   */
+  color?: "default" | AlphaColor;
+}
 
 /** @flr-generate all */
 export const AlertText = flowComponent("AlertText", (props) => {
-  const { className, children, status = "info", ...rest } = props;
+  const { className, children, status = "info", color, ...rest } = props;
+
+  const alphaColor = color && isAlphaColor(color) ? color : undefined;
 
   const isSkeleton = useSkeletonMode();
 
-  const rootClassName = clsx(styles.alertText, styles[status], className);
+  const rootClassName = clsx(
+    styles.alertText,
+    styles[status],
+    alphaColor && styles[alphaColor],
+    className,
+  );
 
   return (
     <span {...rest} className={rootClassName} inert={isSkeleton || undefined}>
       <PropsContextProvider props={{ Icon: { size: "s" } }}>
-        <AlertIcon status={status} className={styles.icon} />
+        <AlertIcon status={status} color={alphaColor} className={styles.icon} />
       </PropsContextProvider>
 
       <SkeletonTextContent defaultWidth="8em">{children}</SkeletonTextContent>

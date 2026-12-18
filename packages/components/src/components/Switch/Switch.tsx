@@ -10,6 +10,7 @@ import { type PropsContext, PropsContextProvider } from "@/lib/propsContext";
 import labelStyles from "@/components/Label/Label.module.scss";
 import { useObjectRef } from "react-aria";
 import { SkeletonRawText } from "@/components/SkeletonMode/components/SkeletonRawText";
+import { type AlphaColor, isAlphaColor } from "@/lib/types/props";
 
 export interface SwitchProps
   extends
@@ -20,70 +21,85 @@ export interface SwitchProps
    * "trailing"
    */
   labelPosition?: "leading" | "trailing";
+  /** The color of the switch and its label. @default "default" */
+  color?: "default" | AlphaColor;
 }
 
 /** @flr-generate all */
-export const Switch = flowComponent("Switch", (props) => {
-  const {
-    children,
-    className,
-    labelPosition = "trailing",
-    ref,
-    ...rest
-  } = props;
+export const Switch = flowComponent(
+  "Switch",
+  (props) => {
+    const {
+      children,
+      className,
+      labelPosition = "trailing",
+      ref,
+      color,
+      ...rest
+    } = props;
 
-  const rootClassName = clsx(
-    styles.switch,
-    labelPosition !== "trailing" && styles[`label-${labelPosition}`],
-    className,
-  );
+    const alphaColor = color && isAlphaColor(color) ? color : undefined;
 
-  const objectRef = useObjectRef(ref);
+    const rootClassName = clsx(
+      styles.switch,
+      labelPosition !== "trailing" && styles[`label-${labelPosition}`],
+      alphaColor && styles[alphaColor],
+      className,
+    );
 
-  const {
-    FieldErrorView,
-    FieldErrorCaptureContext,
-    fieldPropsContext,
-    wrapperProps,
-    controlProps,
-    skeletonProps,
-  } = useFieldComponent(props, "Switch");
+    const objectRef = useObjectRef(ref);
 
-  const propsContext: PropsContext = {
-    ...fieldPropsContext,
-    Label: {
-      ...fieldPropsContext.Label,
-      optional: false,
-      className: styles.label,
-    },
-  };
+    const {
+      FieldErrorView,
+      FieldErrorCaptureContext,
+      fieldPropsContext,
+      wrapperProps,
+      controlProps,
+      skeletonProps,
+    } = useFieldComponent(props, "Switch");
 
-  return (
-    <div {...skeletonProps} className={wrapperProps.className}>
-      <FieldErrorCaptureContext>
-        <Aria.Switch
-          {...rest}
-          aria-describedby={controlProps["aria-describedby"]}
-          className={rootClassName}
-          inputRef={objectRef}
-        >
-          {({ isSelected }) => (
-            <PropsContextProvider props={propsContext}>
-              <div className={styles.track}>
-                <div className={styles.handle}>
-                  {isSelected ? <IconCheck size="s" /> : <IconClose size="s" />}
+    const propsContext: PropsContext = {
+      ...fieldPropsContext,
+      Label: {
+        ...fieldPropsContext.Label,
+        optional: false,
+        className: styles.label,
+        color: alphaColor,
+      },
+    };
+
+    return (
+      <div {...skeletonProps} className={wrapperProps.className}>
+        <FieldErrorCaptureContext>
+          <Aria.Switch
+            {...rest}
+            aria-describedby={controlProps["aria-describedby"]}
+            className={rootClassName}
+            inputRef={objectRef}
+          >
+            {({ isSelected }) => (
+              <PropsContextProvider props={propsContext}>
+                <div className={styles.track}>
+                  <div className={styles.handle}>
+                    {isSelected ? (
+                      <IconCheck size="s" />
+                    ) : (
+                      <IconClose size="s" />
+                    )}
+                  </div>
                 </div>
-              </div>
-              <div className={labelStyles.label}>
-                <SkeletonRawText>{children}</SkeletonRawText>
-              </div>
-            </PropsContextProvider>
-          )}
-        </Aria.Switch>
-      </FieldErrorCaptureContext>
-      <FieldErrorView />
-    </div>
-  );
-});
+                <div className={labelStyles.label}>
+                  <SkeletonRawText>{children}</SkeletonRawText>
+                </div>
+              </PropsContextProvider>
+            )}
+          </Aria.Switch>
+        </FieldErrorCaptureContext>
+        <FieldErrorView />
+      </div>
+    );
+  },
+  { passContentColor: true },
+);
 
 export default Switch;

@@ -17,6 +17,7 @@ export class RemoteRadioElement extends FlowRemoteElement<RemoteRadioElementProp
       "aria-labelledby": {},
       autoFocus: {},
       className: {},
+      color: {},
       dir: {},
       hidden: {},
       id: {},

@@ -1,10 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { DonutChart } from "../index";
+import { alphaColors } from "@/lib/types/props";
+import { StoryBackground } from "@/lib/dev/StoryBackground";
 
 const meta: Meta<typeof DonutChart> = {
   title: "Data Visualisation/DonutChart",
   component: DonutChart,
-  args: { size: "m", status: "info" },
+  args: { size: "m", status: "info", color: "default" },
   argTypes: {
     status: {
       control: "inline-radio",
@@ -18,7 +20,15 @@ const meta: Meta<typeof DonutChart> = {
       control: "inline-radio",
       options: ["top", "right", "bottom", "left"],
     },
+    color: { control: "inline-radio", options: ["default", ...alphaColors] },
   },
+  decorators: [
+    (Story, context) => (
+      <StoryBackground color={context.args.color} theme={context.globals.theme}>
+        <Story />
+      </StoryBackground>
+    ),
+  ],
   parameters: {
     controls: { exclude: ["segments"] },
   },

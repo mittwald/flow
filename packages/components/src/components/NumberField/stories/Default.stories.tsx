@@ -10,6 +10,8 @@ import {
 } from "@/components/ContextualHelp";
 import { Button } from "@/components/Button";
 import { Text } from "@/components/Text";
+import { alphaColors } from "@/lib/types/props";
+import { StoryBackground } from "@/lib/dev/StoryBackground";
 
 const meta: Meta<typeof NumberField> = {
   title: "Form Controls/NumberField",
@@ -18,12 +20,23 @@ const meta: Meta<typeof NumberField> = {
     isDisabled: false,
     isReadOnly: false,
     isRequired: false,
+    color: "default",
+  },
+  argTypes: {
+    color: { control: "inline-radio", options: ["default", ...alphaColors] },
   },
   render: (props) => (
     <NumberField onChange={action("onChange")} {...props}>
       <Label>Age</Label>
     </NumberField>
   ),
+  decorators: [
+    (Story, context) => (
+      <StoryBackground color={context.args.color} theme={context.globals.theme}>
+        <Story />
+      </StoryBackground>
+    ),
+  ],
 };
 
 export default meta;

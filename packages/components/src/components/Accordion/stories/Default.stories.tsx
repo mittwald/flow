@@ -6,11 +6,23 @@ import { Text } from "@/components/Text";
 import { Badge } from "@/components/Badge";
 import { AlertBadge } from "@/components/AlertBadge";
 import { Label } from "@/components/Label";
+import { alphaColors } from "@/lib/types/props";
+import { StoryBackground } from "@/lib/dev/StoryBackground";
 
 const meta: Meta<typeof Accordion> = {
   title: "Structure/Accordion",
   component: Accordion,
-  args: { defaultExpanded: true },
+  args: { defaultExpanded: true, color: "default" },
+  argTypes: {
+    color: { control: "inline-radio", options: ["default", ...alphaColors] },
+  },
+  decorators: [
+    (Story, context) => (
+      <StoryBackground color={context.args.color} theme={context.globals.theme}>
+        <Story />
+      </StoryBackground>
+    ),
+  ],
   render: (props) => (
     <Accordion {...props}>
       <Heading>The Death Star</Heading>

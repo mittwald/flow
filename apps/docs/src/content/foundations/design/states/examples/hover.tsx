@@ -4,7 +4,7 @@ import { Button } from "@mittwald/flow-react-components";
   isReadOnly
   style={{
     backgroundColor:
-      "var(--button--primary-solid-background-color--hover)",
+      "var(--button--solid-background-color-primary--hover)",
   }}
 >
   Button

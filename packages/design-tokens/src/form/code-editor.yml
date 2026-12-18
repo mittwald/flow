@@ -14,11 +14,11 @@ code-editor:
   # A hint looks like an info.
   lint-color:
     error:
-      value: "{icon.danger-color}"
+      value: "{icon.color-danger}"
     warning:
-      value: "{icon.warning-color}"
+      value: "{icon.color-warning}"
     info:
-      value: "{icon.info-color}"
+      value: "{icon.color-info}"
   lint-marker-size:
     value: "{size-px.m}"
   lint-tooltip-icon-size:

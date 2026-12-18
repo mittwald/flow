@@ -13,6 +13,10 @@ declare const classNames: {
   readonly success: "success";
   readonly danger: "danger";
   readonly warning: "warning";
+  readonly dark: "dark";
+  readonly light: "light";
+  readonly "dark-static": "dark-static";
+  readonly "light-static": "light-static";
   readonly skeleton: "skeleton";
 };
 export default classNames;

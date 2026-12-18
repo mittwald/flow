@@ -9,7 +9,7 @@
   /* Colors */
   @mixin status($status) {
     &:where(.#{$status}) {
-      color: var(--alert-text--#{$status}-color);
+      color: var(--alert-text--color-#{$status});
     }
   }
 
@@ -18,4 +18,10 @@
   @include status(warning);
   @include status(info);
   @include status(unavailable);
+
+  @each $color in (dark, light, dark-static, light-static) {
+    &.#{$color} {
+      color: var(--alert-text--color-#{$color});
+    }
+  }
 }

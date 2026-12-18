@@ -13,6 +13,7 @@ export class RemoteYAxisElement extends FlowRemoteElement<RemoteYAxisElementProp
     return {
       allowDecimals: {},
       className: {},
+      color: {},
       dataKey: {},
       domain: {},
       hide: {},

@@ -96,6 +96,18 @@
     }
   }
 
+  @each $color in (dark, light, dark-static, light-static) {
+    &.#{$color} {
+      .empty {
+        color: var(--rating--star-color-#{$color});
+      }
+
+      .filled {
+        color: var(--rating--star-filled-color-#{$color});
+      }
+    }
+  }
+
   &:disabled,
   &[data-disabled],
   [aria-disabled] & {

@@ -10,6 +10,8 @@ import ChartGrid from "@/components/CartesianChart/components/ChartGrid/ChartGri
 import YAxis from "@/components/CartesianChart/components/YAxis/YAxis";
 import XAxis from "@/components/CartesianChart/components/XAxis/XAxis";
 import ChartLegend from "@/components/CartesianChart/components/ChartLegend/ChartLegend";
+import { alphaColors } from "@/lib/types/props";
+import { StoryBackground } from "@/lib/dev/StoryBackground";
 
 const chartData = [
   {
@@ -62,14 +64,22 @@ const meta: Meta<typeof CartesianChart> = {
   title: "Data Visualisation/CartesianChart",
   component: CartesianChart,
   parameters: {
-    controls: {
-      disable: true,
-    },
+    controls: { include: ["color"] },
   },
   args: {
     data: chartData,
+    color: "default",
   },
-  argTypes: {},
+  argTypes: {
+    color: { control: "inline-radio", options: ["default", ...alphaColors] },
+  },
+  decorators: [
+    (Story, context) => (
+      <StoryBackground color={context.args.color} theme={context.globals.theme}>
+        <Story />
+      </StoryBackground>
+    ),
+  ],
 };
 
 export default meta;

@@ -68,6 +68,27 @@
     }
   }
 
+  @each $color in (dark, light, dark-static, light-static) {
+    &.#{$color}:not([data-disabled]) {
+      .track {
+        background-color: var(
+          --switch--track-background-color-#{$color}--default
+        );
+      }
+
+      .handle {
+        background-color: var(--switch--handle-background-color-#{$color});
+        color: var(--switch--handle-content-color-#{$color});
+      }
+
+      &[data-selected] .track {
+        background-color: var(
+          --switch--track-background-color-#{$color}--selected
+        );
+      }
+    }
+  }
+
   &[data-disabled] {
     .track {
       background-color: var(--switch--track-background-color--disabled);
@@ -76,6 +97,13 @@
 
     .handle {
       color: var(--switch--handle-content-color--disabled);
+    }
+  }
+
+  @each $color in (dark, light, dark-static, light-static) {
+    &.#{$color}[data-disabled] .track {
+      background-color: var(--switch--track-background-color-#{$color}--disabled);
+      color: var(--switch--track-background-color-#{$color}--disabled);
     }
   }
 

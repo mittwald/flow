@@ -17,6 +17,7 @@ import { useLocalizedStringFormatter } from "@/components/TranslationProvider/us
 import locales from "./locales/*.locale.json";
 import { FieldDescription } from "@/components/FieldDescription";
 import { useWarnDeprecation } from "@/components/DeprecationWarningProvider";
+import type { AlphaColor } from "@/lib/types/props";
 
 export interface TextAreaProps
   extends
@@ -36,6 +37,13 @@ export interface TextAreaProps
   allowHorizontalResize?: boolean;
   /** @deprecated Use `allowResize` instead. */
   allowVerticalResize?: boolean;
+  /**
+   * The color of the surface the field sits on. Colors the label and the
+   * description; the field keeps its own surface.
+   *
+   * @default "default"
+   */
+  color?: "default" | AlphaColor;
 }
 
 /** @flr-generate all */
@@ -54,6 +62,7 @@ export const TextArea = flowComponent("TextArea", (props) => {
     onChange,
     isReadOnly,
     value,
+    color: ignoredColor,
     ...rest
   } = useControlledHostValueProps(props, "");
 

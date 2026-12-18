@@ -1,5 +1,7 @@
 import { test } from "vitest";
 import { crossVersion, testEnvironments } from "@/tests/lib/environments";
+import { alphaColorSurfaces } from "@/tests/lib/alphaColorSurfaces";
+import { surfaceColorsSince } from "@/tests/lib/surfaceColorsSince";
 import { page } from "vitest/browser";
 
 test.each(testEnvironments)(
@@ -87,6 +89,23 @@ test.each(testEnvironments)(
     await click.click();
 
     await testScreenshot("Accordion - collapsed");
+  },
+);
+
+test.skipIf(crossVersion({ below: surfaceColorsSince })).each(testEnvironments)(
+  "Accordion colors (%s)",
+  async ({ testScreenshot, render, components }) => {
+    const { Accordion, Heading, Content } = components;
+    await render(
+      alphaColorSurfaces(components, () => (
+        <Accordion defaultExpanded>
+          <Heading>Accordion</Heading>
+          <Content>Content</Content>
+        </Accordion>
+      )),
+    );
+
+    await testScreenshot("Accordion colors");
   },
 );
 

@@ -16,6 +16,7 @@ export class RemoteDonutChartElement extends FlowRemoteElement<RemoteDonutChartE
       "aria-label": {},
       "aria-labelledby": {},
       className: {},
+      color: {},
       dir: {},
       formatOptions: {},
       hidden: {},

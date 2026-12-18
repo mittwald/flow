@@ -1,4 +1,6 @@
 import { crossVersion, testEnvironments } from "@/tests/lib/environments";
+import { alphaColorSurfaces } from "@/tests/lib/alphaColorSurfaces";
+import { surfaceColorsSince } from "@/tests/lib/surfaceColorsSince";
 import { test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
@@ -122,5 +124,22 @@ test.each(testEnvironments)(
     await increment.click();
 
     await testScreenshot("NumberField interaction - increment clicked");
+  },
+);
+
+test.skipIf(crossVersion({ below: surfaceColorsSince })).each(testEnvironments)(
+  "NumberField colors (%s)",
+  async ({ testScreenshot, render, components }) => {
+    const { NumberField, Label, FieldDescription } = components;
+    await render(
+      alphaColorSurfaces(components, () => (
+        <NumberField defaultValue={42}>
+          <Label>Label</Label>
+          <FieldDescription>FieldDescription</FieldDescription>
+        </NumberField>
+      )),
+    );
+
+    await testScreenshot("NumberField colors");
   },
 );

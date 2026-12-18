@@ -24,6 +24,7 @@ export class RemoteSearchFieldElement extends FlowRemoteElement<RemoteSearchFiel
       autoCorrect: {},
       autoFocus: {},
       className: {},
+      color: {},
       defaultValue: {},
       dir: {},
       enterKeyHint: {},
