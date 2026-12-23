@@ -7,6 +7,16 @@ import type { MigrationEntry } from "./catalog/types.js";
 /** Every migration, newest first. Bodies live in `src/migrations`. */
 export const migrations: Omit<MigrationEntry, "body">[] = [
   {
+    id: "markdown-remote-plugin-props-removed",
+    since: "1.9.3",
+    title: "Markdown: plugin props removed from the remote package",
+    kind: "migration",
+    action: "manual",
+    remotePackage: true,
+    apply:
+      "In code that imports `Markdown` from `@mittwald/flow-remote-react-components` or `@mittwald/flow-remote-vue-components`, delete the `remarkRehypeOptions`, `rehypePlugins` and `remarkPlugins` props. The host ignores them. `Markdown` from `@mittwald/flow-react-components` keeps all three: leave it unchanged.",
+  },
+  {
     id: "color-deprecated",
     since: "1.9.0",
     title: "Color deprecated",

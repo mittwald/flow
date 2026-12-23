@@ -9,3 +9,14 @@ test("Markdown is rendered", async () => {
     `"<p class="flow--text flow--text--align-start">This is <strong>important</strong></p>"`,
   );
 });
+
+test("remarkRehypeOptions set on the remote element do not reach the host", async () => {
+  const dom = await renderRemoteTest("undeclaredRemarkRehypeOptions");
+  const markdown = dom.getByTestId("markdown");
+  await expect.element(dom.getByTestId("status")).toHaveTextContent("sent");
+
+  expect(markdown.element().querySelector("iframe")).toBeNull();
+  expect(markdown.element().querySelector("#footnote-label")?.tagName).toBe(
+    "H2",
+  );
+});
