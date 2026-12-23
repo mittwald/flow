@@ -207,7 +207,9 @@ export const flowComponents = {
     "ClearPropsContext",
     ClearPropsContext,
   ),
-  "flr-coach-mark": createFlowRemoteComponentRenderer("CoachMark", CoachMark),
+  "flr-coach-mark": createFlowRemoteComponentRenderer("CoachMark", CoachMark, {
+    ignoredProps: ["anchorRef"],
+  }),
   "flr-code-block": createFlowRemoteComponentRenderer("CodeBlock", CodeBlock),
   "flr-code-editor": createFlowRemoteComponentRenderer(
     "CodeEditor",
@@ -223,6 +225,7 @@ export const flowComponents = {
   "flr-component-props-context-provider": createFlowRemoteComponentRenderer(
     "ComponentPropsContextProvider",
     ComponentPropsContextProvider,
+    { ignoredProps: ["componentProps"] },
   ),
   "flr-content": createFlowRemoteComponentRenderer("Content", Content),
   "flr-context-menu": createFlowRemoteComponentRenderer(
@@ -371,7 +374,14 @@ export const flowComponents = {
     "LoadingSpinner",
     LoadingSpinner,
   ),
-  "flr-markdown": createFlowRemoteComponentRenderer("Markdown", Markdown),
+  "flr-markdown": createFlowRemoteComponentRenderer("Markdown", Markdown, {
+    ignoredProps: [
+      "components",
+      "rehypePlugins",
+      "remarkPlugins",
+      "remarkRehypeOptions",
+    ],
+  }),
   "flr-markdown-editor": createFlowRemoteComponentRenderer(
     "MarkdownEditor",
     MarkdownEditor,
@@ -415,6 +425,7 @@ export const flowComponents = {
   "flr-popover-content": createFlowRemoteComponentRenderer(
     "PopoverContent",
     PopoverContent,
+    { ignoredProps: ["modality"] },
   ),
   "flr-progress-bar": createFlowRemoteComponentRenderer(
     "ProgressBar",
@@ -505,9 +516,14 @@ export const flowComponents = {
   "flr-tunnel-entry": createFlowRemoteComponentRenderer(
     "TunnelEntry",
     TunnelEntry,
+    { ignoredProps: ["providerId"] },
   ),
-  "flr-x-axis": createFlowRemoteComponentRenderer("XAxis", XAxis),
-  "flr-y-axis": createFlowRemoteComponentRenderer("YAxis", YAxis),
+  "flr-x-axis": createFlowRemoteComponentRenderer("XAxis", XAxis, {
+    ignoredProps: ["tickFormatter"],
+  }),
+  "flr-y-axis": createFlowRemoteComponentRenderer("YAxis", YAxis, {
+    ignoredProps: ["tickFormatter"],
+  }),
 } as const;
 
 export default flowComponents;
