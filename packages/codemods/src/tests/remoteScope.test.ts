@@ -68,6 +68,7 @@ const targets: Record<string, string[]> = {
   ],
   "form-resets-after-modal-close": ["Form"],
   "image-rounded-corners-default": ["Image"],
+  "markdown-remote-plugin-props-removed": ["Markdown"],
   "accordion-variant-deprecated": ["Accordion"],
   "overlay-controller-add-on-close-return-type": ["OverlayController"],
   "cartesian-chart-empty-view": ["CartesianChart"],

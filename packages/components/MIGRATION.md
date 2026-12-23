@@ -28,6 +28,34 @@ The CLI's own output does detect it and prints the right form.
 
 ---
 
+<a id="markdown-remote-plugin-props-removed"></a>
+
+## Markdown: plugin props removed from the remote package
+
+**Since `1.9.3`** · migration · manual change · also applies to
+`@mittwald/flow-remote-react-components`
+
+The remote `Markdown` no longer accepts `remarkRehypeOptions`, `rehypePlugins`
+and `remarkPlugins`. They let an extension choose elements and attributes the
+host rendered into its own document. The host now drops all three, whatever the
+version of the remote packages, so a footnote label customised through
+`remarkRehypeOptions` renders with the defaults again.
+
+`Markdown` from `@mittwald/flow-react-components` is unchanged.
+
+```diff
+- <Markdown remarkRehypeOptions={{ footnoteLabel: "Notes" }}>{text}</Markdown>
++ <Markdown>{text}</Markdown>
+```
+
+**Apply:** In code that imports `Markdown` from
+`@mittwald/flow-remote-react-components` or
+`@mittwald/flow-remote-vue-components`, delete the `remarkRehypeOptions`,
+`rehypePlugins` and `remarkPlugins` props. The host ignores them. `Markdown`
+from `@mittwald/flow-react-components` keeps all three: leave it unchanged.
+
+---
+
 <a id="color-deprecated"></a>
 
 ## Color deprecated
