@@ -1,8 +1,12 @@
 /* prettier-ignore */
 /* This file is auto-generated with the remote-components-generator */
 import { FlowRemoteElement } from "@/lib/FlowRemoteElement";
-import type { PopoverContentProps as RemotePopoverContentElementProps } from "@mittwald/flow-react-components";
-export type { PopoverContentProps as RemotePopoverContentElementProps } from "@mittwald/flow-react-components";
+import type { OmitIgnoredProps } from "@/lib/OmitIgnoredProps";
+import type { PopoverContentProps } from "@mittwald/flow-react-components";
+export type RemotePopoverContentElementProps = OmitIgnoredProps<
+  PopoverContentProps,
+  "modality"
+>;
 
 export class RemotePopoverContentElement extends FlowRemoteElement<RemotePopoverContentElementProps> {
   static override get remoteAttributes() {

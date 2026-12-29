@@ -1,15 +1,19 @@
 import type { StringIndexedObject } from "react-docgen-typescript/lib/parser";
 
+export const tagListOf = (
+  tags: StringIndexedObject<string> = {},
+  key: string,
+) =>
+  (tags[`flr-${key}`] ?? "")
+    .split(",")
+    .map((v) => v.trim())
+    .filter((v) => v !== "");
+
 export const checkTagListIncludes = (
   tags: StringIndexedObject<string> = {},
   key: string,
   ...search: string[]
-) => {
-  return (tags[`flr-${key}`] ?? "")
-    .split(",")
-    .map((v) => v.trim())
-    .some((v) => search.includes(v));
-};
+) => tagListOf(tags, key).some((v) => search.includes(v));
 
 export const checkTagIsSet = (
   tags: StringIndexedObject<string> = {},

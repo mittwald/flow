@@ -2,6 +2,14 @@ import type { ComponentDoc } from "react-docgen-typescript";
 import { componentModulePathOf } from "../lib/componentModulePathOf";
 import { remoteElementTagNameOf } from "../lib/remoteElementTagNameOf";
 import { remoteComponentBaseNameOf } from "../lib/remoteComponentBaseNameOf";
+import { tagListOf } from "../lib/docTags";
+
+const rendererOptionsOf = (component: ComponentDoc) => {
+  const ignoredProps = tagListOf(component.tags, "ignore-props");
+  return ignoredProps.length > 0
+    ? `, { ignoredProps: ${JSON.stringify(ignoredProps)} }`
+    : "";
+};
 
 export function generateRemoteReactRendererComponentsFile(
   components: ComponentDoc[],
@@ -17,7 +25,7 @@ export function generateRemoteReactRendererComponentsFile(
     mapEntries: components
       .map(
         (c) => `\
-          "${remoteElementTagNameOf(c)}": createFlowRemoteComponentRenderer("${remoteComponentBaseNameOf(c)}", ${remoteComponentBaseNameOf(c)}),`,
+          "${remoteElementTagNameOf(c)}": createFlowRemoteComponentRenderer("${remoteComponentBaseNameOf(c)}", ${remoteComponentBaseNameOf(c)}${rendererOptionsOf(c)}),`,
       )
       .join("\n"),
   };

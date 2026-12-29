@@ -44,7 +44,7 @@ export interface MarkdownProps
 
 /**
  * @flr-generate all
- * @flr-ignore-props components
+ * @flr-ignore-props components, rehypePlugins, remarkPlugins, remarkRehypeOptions
  */
 export const Markdown = flowComponent("Markdown", (props) => {
   const {

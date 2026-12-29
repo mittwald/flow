@@ -315,6 +315,12 @@ component. The global ignore list lives in
 `children`, and `wrapWith`. A component can additionally exclude one of its own
 props with a `@flr-ignore-props` JSDoc tag.
 
+A per-component `@flr-ignore-props` list binds both sides. The generator leaves
+the props out of the remote surface, its props type included, and writes the
+list into the host's renderer map, where `createFlowRemoteComponentRenderer`
+drops them and reports each one through `useWarnDeprecation`. The remote side
+belongs to the extension, so only the host can enforce it.
+
 Three of these deserve a specific explanation, because they look like they
 should cross the boundary and deliberately don't:
 

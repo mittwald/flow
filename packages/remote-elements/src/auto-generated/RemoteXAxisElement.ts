@@ -1,8 +1,12 @@
 /* prettier-ignore */
 /* This file is auto-generated with the remote-components-generator */
 import { FlowRemoteElement } from "@/lib/FlowRemoteElement";
-import type { XAxisProps as RemoteXAxisElementProps } from "@mittwald/flow-react-components";
-export type { XAxisProps as RemoteXAxisElementProps } from "@mittwald/flow-react-components";
+import type { OmitIgnoredProps } from "@/lib/OmitIgnoredProps";
+import type { XAxisProps } from "@mittwald/flow-react-components";
+export type RemoteXAxisElementProps = OmitIgnoredProps<
+  XAxisProps,
+  "tickFormatter"
+>;
 
 export class RemoteXAxisElement extends FlowRemoteElement<RemoteXAxisElementProps> {
   static override get remoteAttributes() {
