@@ -3,6 +3,19 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.10.0-next.3](https://github.com/mittwald/flow/compare/1.10.0-next.2...1.10.0-next.3) (2026-12-29)
+
+### Bug Fixes
+
+* **Markdown:** drop plugin props sent by a remote ([8dde671](https://github.com/mittwald/flow/commit/8dde671e7175e9838b2aa556bc31aef584738835))
+* **remote-elements:** take [@flr-ignore-props](https://github.com/flr-ignore-props) props out of the remote types ([4bdd121](https://github.com/mittwald/flow/commit/4bdd12119adfe7799680f7b2f05f3f603075984c))
+
+## [1.9.2](https://github.com/mittwald/flow/compare/1.10.0-next.1...1.9.2) (2026-12-17)
+
+### Miscellaneous Chores
+
+* **release:** bump version to 1.9.2 ([22beabf](https://github.com/mittwald/flow/commit/22beabf8a3ae298a138aae9302fb0eb34cbf1979))
+
 ## [1.10.0-next.2](https://github.com/mittwald/flow/compare/1.10.0-next.1...1.10.0-next.2) (2026-12-17)
 
 **Note:** Version bump only for package @mittwald/flow-remote-elements
