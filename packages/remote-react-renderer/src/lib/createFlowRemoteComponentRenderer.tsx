@@ -5,6 +5,7 @@ import { createRemoteComponentRenderer } from "@mittwald/remote-dom-react/host";
 import { FlowRemoteElement } from "@mittwald/flow-remote-elements";
 import type { FlowRemoteElementMetaData } from "@mittwald/flow-remote-elements";
 import { Version } from "@mittwald/flow-remote-core";
+import { useWarnDeprecation } from "@mittwald/flow-react-components";
 import { type ComponentType } from "react";
 import { mapValues, omit } from "remeda";
 
@@ -33,6 +34,15 @@ export const createFlowRemoteComponentRenderer = <P extends object>(
   const { ignoredProps = [] } = options;
 
   function HostComponent(props: P & FlowRemoteElementMetaData) {
+    const warnDeprecation = useWarnDeprecation();
+    for (const ignoredProp of ignoredProps) {
+      if ((props as Record<string, unknown>)[ignoredProp] !== undefined) {
+        warnDeprecation(
+          `The '${ignoredProp}' prop of '${name}' is not available to remote components and is ignored. Remove it.`,
+        );
+      }
+    }
+
     const hostComponentProps = omit(
       filterRemoteProps(mapValues(props, (v, k) => mapProperty(v, k))),
       ignoredProps,

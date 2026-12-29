@@ -316,8 +316,9 @@ component. The global ignore list lives in
 props with a `@flr-ignore-props` JSDoc tag.
 
 A per-component `@flr-ignore-props` list binds both sides. The generator leaves
-the props out of the remote surface and writes the list into the host's renderer
-map, where `createFlowRemoteComponentRenderer` drops them. The remote side
+the props out of the remote surface, its props type included, and writes the
+list into the host's renderer map, where `createFlowRemoteComponentRenderer`
+drops them and reports each one through `useWarnDeprecation`. The remote side
 belongs to the extension, so only the host can enforce it.
 
 Three of these deserve a specific explanation, because they look like they
