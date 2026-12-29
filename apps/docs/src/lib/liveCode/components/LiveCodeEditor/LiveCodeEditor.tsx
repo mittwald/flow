@@ -6,7 +6,7 @@ import {
   LiveError,
   LivePreview,
   LiveProvider,
-} from "@mfalkenberg/react-live-ssr";
+} from "@/lib/liveCode/reactLive";
 import { extractEditorScope } from "@/lib/liveCode/components/LiveCodeEditor/lib/extractEditorScope";
 import { transformCode } from "@/lib/liveCode/components/LiveCodeEditor/lib/transformCode";
 import styles from "./LiveCodeEditor.module.css";

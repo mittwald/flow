@@ -10,7 +10,6 @@ overrides:
   '@mittwald/flow-demo-remote-dom>typescript': npm:typescript@^7.0.2
 
 patchedDependencies:
-  '@mfalkenberg/react-live-ssr@4.1.7': 4688fd61ef0f26b38ba8e29f0e067d751d3b319d277479cc82e859d9bd734e6d
   '@mittwald/remote-dom-react@1.2.2-mittwald.10': 62bb2b92626b650b153b1449552015402f58b6a1956688c2ab90b415c4f6e94c
   '@quilted/threads@3.3.1': fa797cdfb8346ba050fd5d6367ccd451df47806c6ea34421e45e8cc760faf812
   '@sigstore/sign@4.1.1': 6ae6ce79a0d5087118f5c3569ba3256c50c873f0e5f829338045aa4983088864
@@ -135,9 +134,6 @@ importers:
       '@internationalized/date':
         specifier: ^3.12.3
         version: 3.12.4
-      '@mfalkenberg/react-live-ssr':
-        specifier: ^4.1.7
-        version: 4.1.7(patch_hash=4688fd61ef0f26b38ba8e29f0e067d751d3b319d277479cc82e859d9bd734e6d)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@mittwald/flow-design-tokens':
         specifier: workspace:*
         version: link:../../packages/design-tokens
@@ -243,9 +239,15 @@ importers:
       slugify:
         specifier: ^1.6.9
         version: 1.6.9
+      sucrase:
+        specifier: ^3.35.1
+        version: 3.35.1
       tsx:
         specifier: ^4.23.12
         version: 4.23.15
+      use-editable:
+        specifier: ^2.3.3
+        version: 2.3.3(react@19.3.1)
       webpack:
         specifier: ^5.107.2
         version: 5.113.0(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@25.9.12))(uglify-js@3.19.3)
@@ -3367,13 +3369,6 @@ packages:
     peerDependencies:
       '@types/react': '>=16'
       react: '>=16'
-
-  '@mfalkenberg/react-live-ssr@4.1.7':
-    resolution: {integrity: sha512-H9esR00KcLhWaJbRNxb+E/HA+9583rw0Ri+ATer1bCJqc9R3TKIE7QrCWS0DIZ1wHVqj/XPgriVu4dJo71O/Rg==}
-    engines: {node: '>= 0.12.0', npm: '>= 2.0.0'}
-    peerDependencies:
-      react: '>=18.0.0'
-      react-dom: '>=18.0.0'
 
   '@microsoft/api-extractor-model@7.33.8':
     resolution: {integrity: sha512-aIcoQggPyer3B6Ze3usz0YWC/oBwUHfRH5ETUsr+oT2BRA6SfTJl7IKPcPZkX4UR+PohowzW4uMxsvjrn8vm+w==}
@@ -12833,14 +12828,6 @@ snapshots:
       '@types/mdx': 2.0.14
       '@types/react': 19.3.3
       react: 19.3.1
-
-  '@mfalkenberg/react-live-ssr@4.1.7(patch_hash=4688fd61ef0f26b38ba8e29f0e067d751d3b319d277479cc82e859d9bd734e6d)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
-    dependencies:
-      prism-react-renderer: 2.4.1(react@19.3.1)
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
-      sucrase: 3.35.1
-      use-editable: 2.3.3(react@19.3.1)
 
   '@microsoft/api-extractor-model@7.33.8(@types/node@25.9.12)':
     dependencies:

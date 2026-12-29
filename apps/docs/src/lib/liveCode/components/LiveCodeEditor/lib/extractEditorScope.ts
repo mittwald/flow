@@ -1,6 +1,6 @@
 import { getDynamicComponent } from "../../../getDynamicComponent";
 import type { ComponentProps } from "react";
-import type { LiveProvider } from "@mfalkenberg/react-live-ssr";
+import type { LiveProvider } from "@/lib/liveCode/reactLive";
 import { extractRawImports } from "@/lib/liveCode/extractImports";
 
 type Scope = ComponentProps<typeof LiveProvider>["scope"];

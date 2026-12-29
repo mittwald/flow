@@ -24,7 +24,6 @@
     "@fortawesome/free-solid-svg-icons": "^7.3.1",
     "@fortawesome/react-fontawesome": "^3.5.0",
     "@internationalized/date": "^3.12.3",
-    "@mfalkenberg/react-live-ssr": "^4.1.7",
     "@mittwald/flow-design-tokens": "workspace:*",
     "@mittwald/flow-icons-pro": "workspace:*",
     "@mittwald/flow-react-components": "workspace:*",
@@ -60,7 +59,9 @@
     "remeda": "^2.43.0",
     "sass": "^1.103.1",
     "slugify": "^1.6.9",
+    "sucrase": "^3.35.1",
     "tsx": "^4.23.12",
+    "use-editable": "^2.3.3",
     "webpack": "^5.107.2"
   },
   "devDependencies": {
