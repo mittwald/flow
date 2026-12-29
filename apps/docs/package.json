@@ -15,6 +15,7 @@
     "start": "pnpx serve@latest out",
     "test:compile": "tsc --noEmit",
     "test:links": "tsx --test 'src/**/*.node.test.ts'",
+    "test:redirects": "tsx dev/checkMovedPages.ts",
     "test:unit": "vitest run"
   },
   "dependencies": {

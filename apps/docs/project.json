@@ -56,6 +56,20 @@
       "cache": true,
       "inputs": ["default"]
     },
+    "test:redirects": {
+      "cache": true,
+      "inputs": [
+        "{projectRoot}/src/content/**/*",
+        "{projectRoot}/src/app/**/page.tsx",
+        "{projectRoot}/nginx.conf",
+        "{projectRoot}/dev/checkMovedPages.ts",
+        "{projectRoot}/src/lib/content/pagePaths.ts",
+        "{projectRoot}/src/lib/links/scanDocs.ts",
+        "{projectRoot}/src/lib/redirects/*.ts",
+        { "env": "NX_BASE" },
+        { "runtime": "git merge-base HEAD origin/main" }
+      ]
+    },
     "test:unit": {
       "cache": true,
       "dependsOn": ["^build", "build:scss-types", "build:component-tokens"]
