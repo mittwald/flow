@@ -28,7 +28,7 @@
   "dependencies": {
     "@internationalized/date": "^3.12.3",
     "@lit-labs/ssr-dom-shim": "^1.6.0",
-    "@mittwald/remote-dom-core": "1.7.0-mittwald.10",
+    "@mittwald/remote-dom-core": "workspace:*",
     "@quilted/threads": "^3.3.1",
     "@types/invariant": "^2.2.37",
     "invariant": "^2.2.4",

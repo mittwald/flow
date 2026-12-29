@@ -6,9 +6,9 @@ Connection + serialization layer between host (mStudio) and remote apps
 [docs/remote-ui.md](../../docs/remote-ui.md).
 
 - Built on `@quilted/threads` (patched via `patches/`) and a fork of
-  [Shopify remote-dom](https://github.com/Shopify/remote-dom). The fork lives at
-  <https://github.com/mfal/remote-dom>, branch `publish/mittwald` (published as
-  `@mittwald/remote-dom-*`).
+  [Shopify remote-dom](https://github.com/Shopify/remote-dom). The fork lives in
+  this repository: [`packages/remote-dom-core`](../remote-dom-core/AGENTS.md)
+  and `packages/remote-dom-react` (published as `@mittwald/remote-dom-*`).
 - The connection protocol is **versioned**: the host reacts to different remote
   versions at connection time. **Changes here must stay backwards compatible** —
   extensions in the wild connect with older versions.

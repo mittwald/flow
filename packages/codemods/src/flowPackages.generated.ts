@@ -17,4 +17,6 @@ export const flowPackages: string[] = [
   "@mittwald/flow-stylesheet",
   "@mittwald/mstudio-ext-react-components",
   "@mittwald/react-tunnel",
+  "@mittwald/remote-dom-core",
+  "@mittwald/remote-dom-react",
 ];

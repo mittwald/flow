@@ -1,0 +1,7 @@
+{
+  "compilerOptions": {
+    // Same declarations contract as @mittwald/remote-dom-core.
+    "stripInternal": false
+  },
+  "extends": "../typescript-config/react-library.json"
+}

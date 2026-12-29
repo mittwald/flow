@@ -1,0 +1,20 @@
+export {
+  createRemoteConnection,
+  type RemoteConnectionHandler,
+} from "./connection";
+
+export * from "./types";
+export {
+  ROOT_ID,
+  NODE_TYPE_COMMENT,
+  NODE_TYPE_ELEMENT,
+  NODE_TYPE_ROOT,
+  NODE_TYPE_TEXT,
+  MUTATION_TYPE_INSERT_CHILD,
+  MUTATION_TYPE_REMOVE_CHILD,
+  MUTATION_TYPE_UPDATE_TEXT,
+  MUTATION_TYPE_UPDATE_PROPERTY,
+  UPDATE_PROPERTY_TYPE_PROPERTY,
+  UPDATE_PROPERTY_TYPE_EVENT_LISTENER,
+  UPDATE_PROPERTY_TYPE_ATTRIBUTE,
+} from "./constants";

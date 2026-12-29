@@ -56,7 +56,7 @@
     "@mittwald/flow-react-components": "workspace:*",
     "@mittwald/flow-remote-core": "workspace:*",
     "@mittwald/flow-remote-elements": "workspace:*",
-    "@mittwald/remote-dom-react": "1.2.2-mittwald.10",
+    "@mittwald/remote-dom-react": "workspace:*",
     "@types/react": "^19.2",
     "react-error-boundary": "^6.1.3"
   },
