@@ -2,6 +2,7 @@ import type {
   CoachMark,
   ComboBox,
   ContextMenu,
+  Markdown,
   RangeCalendar,
   TableColumn,
   TextField,
@@ -50,3 +51,11 @@ function testPropWithoutModelIsNotBindable() {
     "onUpdate:width": () => undefined,
   };
 }
+
+/* `@flr-ignore-props` takes a prop off the remote surface, types included. */
+expectTypeOf<PropsOf<typeof Markdown>>().not.toHaveProperty(
+  "remarkRehypeOptions",
+);
+expectTypeOf<PropsOf<typeof Markdown>>().not.toHaveProperty("rehypePlugins");
+expectTypeOf<PropsOf<typeof Markdown>>().not.toHaveProperty("remarkPlugins");
+expectTypeOf<PropsOf<typeof Markdown>>().toHaveProperty("headingOffset");

@@ -1,8 +1,12 @@
 /* prettier-ignore */
 /* This file is auto-generated with the remote-components-generator */
 import { FlowRemoteElement } from "@/lib/FlowRemoteElement";
-import type { CoachMarkProps as RemoteCoachMarkElementProps } from "@mittwald/flow-react-components";
-export type { CoachMarkProps as RemoteCoachMarkElementProps } from "@mittwald/flow-react-components";
+import type { OmitIgnoredProps } from "@/lib/OmitIgnoredProps";
+import type { CoachMarkProps } from "@mittwald/flow-react-components";
+export type RemoteCoachMarkElementProps = OmitIgnoredProps<
+  CoachMarkProps,
+  "anchorRef"
+>;
 
 export class RemoteCoachMarkElement extends FlowRemoteElement<RemoteCoachMarkElementProps> {
   static override get remoteAttributes() {

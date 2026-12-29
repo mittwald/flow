@@ -3,6 +3,7 @@ import { componentModulePathOf } from "../lib/componentModulePathOf";
 import { isAttribute, isEvent, isProp, isSlot } from "../lib/propClassifiers";
 import { remoteElementTagNameOf } from "../lib/remoteElementTagNameOf";
 import { remoteComponentNameOf } from "../lib/remoteComponentNameOf";
+import { tagListOf } from "../lib/docTags";
 
 export function generateRemoteElementFile(c: ComponentDoc) {
   const componentProps = c.props;
@@ -44,10 +45,20 @@ export function generateRemoteElementFile(c: ComponentDoc) {
       .join(","),
   };
 
+  const ignoredProps = tagListOf(c.tags, "ignore-props");
+  const propsTypeImport =
+    ignoredProps.length > 0
+      ? `\
+    import type { OmitIgnoredProps } from "@/lib/OmitIgnoredProps";
+    import type { ${t.propsType} } from "@mittwald/flow-react-components${t.exportPath}";
+    export type ${t.propsAliasType} = OmitIgnoredProps<${t.propsType}, ${ignoredProps.map((prop) => JSON.stringify(prop)).join(" | ")}>;`
+      : `\
+    import type { ${t.propsType} as ${t.propsAliasType} } from "@mittwald/flow-react-components${t.exportPath}";
+    export type { ${t.propsType} as ${t.propsAliasType} } from "@mittwald/flow-react-components${t.exportPath}";`;
+
   return `\
     import { FlowRemoteElement } from "@/lib/FlowRemoteElement";
-    import type { ${t.propsType} as ${t.propsAliasType} } from "@mittwald/flow-react-components${t.exportPath}";
-    export type { ${t.propsType} as ${t.propsAliasType} } from "@mittwald/flow-react-components${t.exportPath}";
+${propsTypeImport}
     
     export class ${t.element} extends FlowRemoteElement<${t.propsAliasType}> {
       static override get remoteAttributes() {
